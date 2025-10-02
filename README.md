@@ -61,7 +61,7 @@ This project relies on [flutter_localizations][flutter_localizations_link] and f
 
 ### Adding Strings
 
-1. To add a new localizable string, open the `app_id.arb` file at `lib/l10n/arb/app_id.arb`.
+1. To add a new localizable string, open the `app_en.arb` file at `lib/l10n/arb/app_en.arb`.
 
 ```arb
 {
@@ -124,12 +124,12 @@ Update the `CFBundleLocalizations` array in the `Info.plist` at `ios/Runner/Info
 ```
 ├── l10n
 │   ├── arb
-│   │   ├── app_id.arb
+│   │   ├── app_en.arb
 ```
 
 2. Add the translated strings to each `.arb` file:
 
-`app_id.arb`
+`app_en.arb`
 
 ```arb
 {

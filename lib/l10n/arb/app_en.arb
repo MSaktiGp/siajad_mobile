@@ -4,5 +4,5 @@
   "cancel": "Batal",
   "emptyValidatorMessage": "Field tidak boleh kosong",
   "invalidEmail": "Alamat email tidak valid",
-  "passwordConfirmationError": "Konfirmasi password tidak sesuai"
+  "passwordConfirmationError": "Konfirmasi password tidak sesuai",
 }
