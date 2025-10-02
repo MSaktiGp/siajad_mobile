@@ -8,6 +8,7 @@ class Styles {
   static const double xsPadding = 8;
   static const double xxsPadding = 4;
 
+  static const double xxlSpacing = 32;
   static const double xlSpacing = 24;
   static const double lgSpacing = 20;
   static const double mdSpacing = 16;

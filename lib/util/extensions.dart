@@ -46,7 +46,7 @@ extension CustomThemeExtension on BuildContext {
             ),
             child: const Center(
               child: Icon(
-                IconsaxPlusBold.info_circle,
+                IconsaxPlusLinear.info_circle,
                 color: ColorValues.white,
                 size: 16,
               ),

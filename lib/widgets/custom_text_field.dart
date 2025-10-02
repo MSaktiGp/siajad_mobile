@@ -2,6 +2,7 @@ import 'package:siajad_mobile/core/color_values.dart';
 import 'package:siajad_mobile/core/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
+import 'package:siajad_mobile/util/extensions.dart';
 
 class CustomTextField extends StatefulWidget {
   const CustomTextField({
@@ -54,7 +55,7 @@ class CustomTextField extends StatefulWidget {
 class _CustomTextFieldState extends State<CustomTextField> {
   bool _isShowPassword = true;
 
-  InputBorder _getBorder({Color color = ColorValues.grey10}) {
+  InputBorder _getBorder({Color color = ColorValues.base60}) {
     return widget.isRounded
         ? OutlineInputBorder(
             borderRadius: BorderRadius.circular(Styles.mdRadius),
@@ -74,14 +75,16 @@ class _CustomTextFieldState extends State<CustomTextField> {
           RichText(
             text: TextSpan(
               text: widget.label,
-              style: Theme.of(context).textTheme.displaySmall,
-              children: [
-                if (widget.isRequired)
-                  const TextSpan(
-                    text: '*',
-                    style: TextStyle(color: ColorValues.danger50),
-                  ),
-              ],
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                color: ColorValues.base100,
+              ),
+              // children: [
+              //   if (widget.isRequired)
+              //     const TextSpan(
+              //       text: '*',
+              //       style: TextStyle(color: ColorValues.danger50),
+              //     ),
+              // ],
             ),
           ),
         if (widget.label != null) const SizedBox(height: 8),
@@ -102,22 +105,25 @@ class _CustomTextFieldState extends State<CustomTextField> {
         onChanged: widget.onChanged,
         controller: widget.controller,
         validator: widget.validator,
-        style: Theme.of(context).textTheme.displaySmall,
+        style: context.textTheme.bodyLarge,
         obscureText: widget.isPassword ? _isShowPassword : false,
         keyboardType: widget.textInputType ?? TextInputType.text,
         decoration: InputDecoration(
+          contentPadding: const EdgeInsets.only(left: Styles.mdPadding),
           hintText: widget.hint,
-          hintStyle: Theme.of(context)
+          hintStyle: context
               .textTheme
-              .bodySmall
-              ?.copyWith(color: ColorValues.grey50),
+              .bodyLarge
+              ?.copyWith(
+              color: ColorValues.base60,
+              fontWeight: FontWeight.w500,
+          ),
           filled: true,
           fillColor: widget.fillColor ?? Colors.white,
           border: _getBorder(),
           isDense: widget.isDense,
           focusedBorder: _getBorder(
-            color:
-                widget.isRounded ? ColorValues.primary50 : Colors.transparent,
+            color: widget.isRounded ? ColorValues.primary50 : Colors.transparent,
           ),
           enabledBorder: _getBorder(),
           disabledBorder: _getBorder(),
@@ -128,7 +134,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
               : Icon(
                   widget.icon,
                   size: 16,
-                  color: ColorValues.grey50,
+                  color: ColorValues.base60,
                 ),
           prefixIconConstraints: const BoxConstraints(
             minWidth: 60,
@@ -137,7 +143,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
               ? Icon(
                   widget.suffixIcon,
                   size: 16,
-                  color: ColorValues.grey30,
+                  color: ColorValues.base100,
                 )
               : widget.isPassword
                   ? GestureDetector(
@@ -149,9 +155,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
                       child: Icon(
                         size: 16,
                         _isShowPassword
-                            ? IconsaxPlusBold.eye_slash
-                            : IconsaxPlusBold.eye,
-                        color: ColorValues.grey50,
+                            ? IconsaxPlusLinear.eye_slash
+                            : IconsaxPlusLinear.eye,
+                        color: ColorValues.base100,
                       ),
                     )
                   : null,

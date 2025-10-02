@@ -39,7 +39,7 @@ class AppThemeData {
         showUnselectedLabels: true,
         type: BottomNavigationBarType.fixed,
         selectedItemColor: ColorValues.text50,
-        unselectedItemColor: ColorValues.grey20,
+        unselectedItemColor: ColorValues.base70,
         selectedIconTheme: IconThemeData(
           size: 6.w,
           color: ColorValues.primary50,
@@ -50,12 +50,12 @@ class AppThemeData {
           fontWeight: FontWeight.bold,
         ),
         unselectedLabelStyle: GoogleFonts.poppins(
-          color: ColorValues.grey20,
+          color: ColorValues.base70,
           fontSize: 13,
           fontWeight: FontWeight.normal,
         ),
       ),
-      iconTheme: IconThemeData(size: 6.w, color: ColorValues.grey50),
+      iconTheme: IconThemeData(size: 6.w, color: ColorValues.base100),
       navigationBarTheme: NavigationBarThemeData(
         elevation: 0,
         indicatorColor: Colors.transparent,
@@ -72,7 +72,7 @@ class AppThemeData {
             );
           }
           return const TextStyle(
-            color: ColorValues.grey20,
+            color: ColorValues.base70,
             fontSize: 13,
             height: 0,
           );
@@ -81,7 +81,7 @@ class AppThemeData {
           if (states.contains(WidgetState.selected)) {
             return const IconThemeData(color: ColorValues.primary50);
           }
-          return const IconThemeData(color: ColorValues.grey20);
+          return const IconThemeData(color: ColorValues.base70);
         }),
       ),
       textTheme: TextTheme(
@@ -108,12 +108,12 @@ class AppThemeData {
         headlineMedium: GoogleFonts.poppins(
           color: ColorValues.text50,
           fontSize: 20,
-          fontWeight: FontWeight.w700,
+          fontWeight: FontWeight.w500,
         ),
         headlineSmall: GoogleFonts.poppins(
           color: ColorValues.text50,
           fontSize: 18,
-          fontWeight: FontWeight.w700,
+          fontWeight: FontWeight.w500,
         ),
         titleLarge: GoogleFonts.poppins(
           color: ColorValues.text50,
@@ -128,24 +128,24 @@ class AppThemeData {
         bodyLarge: GoogleFonts.poppins(
           color: ColorValues.text50,
           fontSize: 16,
-          fontWeight: FontWeight.w400,
+          fontWeight: FontWeight.w500,
           letterSpacing: 0.4,
         ),
         bodySmall: GoogleFonts.poppins(
           color: ColorValues.text50,
           fontSize: 14,
-          fontWeight: FontWeight.w400,
+          fontWeight: FontWeight.w500,
           letterSpacing: 0.4,
         ),
         labelLarge: GoogleFonts.poppins(
           color: ColorValues.text50,
           fontSize: 12,
-          fontWeight: FontWeight.w400,
+          fontWeight: FontWeight.w500,
         ),
         labelSmall: GoogleFonts.poppins(
           color: ColorValues.text50,
           fontSize: 10,
-          fontWeight: FontWeight.w400,
+          fontWeight: FontWeight.w500,
           letterSpacing: 0.4,
         ),
       ),
