@@ -21,5 +21,10 @@ class AppRouter extends RootStackRouter {
       path: '/sign-up',
       transitionsBuilder: TransitionsBuilders.fadeIn,
     ),
+    CustomRoute<void>(
+      page: LoginRoute.page,
+      path: '/login',
+      transitionsBuilder: TransitionsBuilders.fadeIn,
+    ),
   ];
 }

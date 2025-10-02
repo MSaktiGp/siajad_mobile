@@ -4,7 +4,8 @@ class ColorValues {
   static const white = Color(0xFFFFFFFF);
   static const black = Color(0xFF000000);
 
-  static const primary60 = Color(0xFF16325B);
+  static const primary70 = Color(0xFF16325B);
+  static const primary60 = Color(0xFF023879);
   static const primary50 = Color(0xFF227B94);
   static const primary40 = Color(0xFF227B94);
 

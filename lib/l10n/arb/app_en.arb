@@ -17,5 +17,12 @@
   "confirmPasswordHint": "Confirm password",
   "agreeToTerms": "I have agreed to all <span>terms and conditions</span>",
   "or": "Or",
-  "alreadyHaveAccount": "Already have an account? <span>Sign In</span>"
+  "alreadyHaveAccount": "Already have an account? <span>Sign In</span>",
+  "login": "Login",
+  "loginSubtitle": "Login to your account",
+  "welcomeBack": "Welcome Back",
+  "rememberMe": "Remember me",
+  "forgotPassword": "Forgot password?",
+  "signIn": "Sign In",
+  "dontHaveAccount": "Don't have an account? <span>Create Account</span>"
 }

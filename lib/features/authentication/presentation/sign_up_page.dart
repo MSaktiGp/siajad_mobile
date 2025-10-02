@@ -1,9 +1,11 @@
 import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:siajad_mobile/core/color_values.dart';
 import 'package:siajad_mobile/core/styles.dart';
 import 'package:siajad_mobile/l10n/l10n.dart';
+import 'package:siajad_mobile/routes/router.dart';
 import 'package:siajad_mobile/util/extensions.dart';
 import 'package:siajad_mobile/util/validator.dart';
 import 'package:siajad_mobile/widgets/custom_button.dart';
@@ -64,7 +66,7 @@ class _SignUpPageState extends State<SignUpPage> {
         Text(
           context.l10n.signUpSubtitle,
           style: context.textTheme.headlineSmall?.copyWith(
-            color: ColorValues.primary50,
+            color: ColorValues.primary60,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -127,11 +129,10 @@ class _SignUpPageState extends State<SignUpPage> {
                         TextSpan(
                           text: linkText,
                           style: context.textTheme.labelLarge?.copyWith(
-                            color: ColorValues.primary60,
+                            color: ColorValues.primary70,
+                            fontWeight: FontWeight.w600
                           ),
-                          recognizer: TapGestureRecognizer()
-                            ..onTap = () {
-                            },
+                          recognizer: TapGestureRecognizer()..onTap = () {},
                         ),
                       ],
                     )
@@ -144,16 +145,19 @@ class _SignUpPageState extends State<SignUpPage> {
             onPressed: () {
             },
           ),
-          Row(
-            spacing: Styles.smSpacing,
-            children: [
-              const Expanded(child: Divider(color: ColorValues.text50, thickness: 1)),
-              Text(
-                context.l10n.or.toUpperCase(),
-                style: context.textTheme.headlineMedium,
-              ),
-              const Expanded(child: Divider(color: ColorValues.text50, thickness: 1)),
-            ],
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Styles.xlPadding),
+            child: Row(
+              spacing: Styles.smSpacing,
+              children: [
+                const Expanded(child: Divider(color: ColorValues.text50, thickness: 1)),
+                Text(
+                  context.l10n.or.toUpperCase(),
+                  style: context.textTheme.headlineMedium,
+                ),
+                const Expanded(child: Divider(color: ColorValues.text50, thickness: 1)),
+              ],
+            ),
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -161,11 +165,11 @@ class _SignUpPageState extends State<SignUpPage> {
             children: [
               InkWell(
                 onTap: () {},
-                child: Image.asset('assets/authentication/ic_google.png', width: 10.w),
+                child: Image.asset('assets/authentication/ic_google.png', width: 8.w),
               ),
               InkWell(
                 onTap: () {},
-                child: Image.asset('assets/authentication/ic_facebook.png', width: 10.w),
+                child: Image.asset('assets/authentication/ic_facebook.png', width: 8.w),
               ),
             ],
           ),
@@ -187,10 +191,12 @@ class _SignUpPageState extends State<SignUpPage> {
             TextSpan(
               text: linkText,
               style: context.textTheme.labelLarge?.copyWith(
-                color: ColorValues.primary60,
+                color: ColorValues.primary70,
+                fontWeight: FontWeight.w600
               ),
-              recognizer: TapGestureRecognizer()
-                ..onTap = () {},
+              recognizer: TapGestureRecognizer()..onTap = () {
+                context.router.replace(const LoginRoute());
+              },
             ),
           ],
         )
