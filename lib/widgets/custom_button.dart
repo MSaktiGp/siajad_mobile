@@ -50,7 +50,7 @@ class _CustomButtonState extends State<CustomButton> {
           backgroundColor:
               widget.isWhiteButton ? Colors.white : widget.backgroundColor,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(Styles.largeBorder),
+            borderRadius: BorderRadius.circular(Styles.mdRadius),
             side: BorderSide(
               color: widget.borderColor ??
                   (widget.isWhiteButton
@@ -76,7 +76,7 @@ class _CustomButtonState extends State<CustomButton> {
                   height: 18,
                 ),
               if (widget.prefixIcon != null || widget.prefixImage != null)
-                const SizedBox(width: Styles.smallerSpacing),
+                const SizedBox(width: Styles.xxsSpacing),
               Text(
                 widget.buttonText,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(

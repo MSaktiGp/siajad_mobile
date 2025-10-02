@@ -57,7 +57,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
   InputBorder _getBorder({Color color = ColorValues.grey10}) {
     return widget.isRounded
         ? OutlineInputBorder(
-            borderRadius: BorderRadius.circular(Styles.defaultBorder),
+            borderRadius: BorderRadius.circular(Styles.mdRadius),
             borderSide: BorderSide(color: color),
           )
         : const UnderlineInputBorder(
