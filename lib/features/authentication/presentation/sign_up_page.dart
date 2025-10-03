@@ -143,6 +143,7 @@ class _SignUpPageState extends State<SignUpPage> {
           CustomButton(
             buttonText: context.l10n.signUp,
             onPressed: () {
+              context.router.replace(const DashboardRoute());
             },
           ),
           Padding(

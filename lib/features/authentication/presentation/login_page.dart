@@ -133,6 +133,7 @@ class _LoginPageState extends State<LoginPage> {
           CustomButton(
             buttonText: context.l10n.signIn,
             onPressed: () {
+              context.router.replace(const DashboardRoute());
             },
           ),
           Padding(

@@ -32,5 +32,10 @@
   "forgotYourPassword": "Forgot your Password?",
   "forgotYourPasswordDesc": "Enter your email and we’ll send you a link to get back into your account?",
   "next": "Next",
-  "backToLogin": "Back to Login"
+  "backToLogin": "Back to Login",
+  "home":  "Home",
+  "calendar": "Calendar",
+  "reminder": "Reminder",
+  "focus": "Focus",
+  "profile": "Profile"
 }
