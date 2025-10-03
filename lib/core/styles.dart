@@ -23,6 +23,7 @@ class Styles {
   static const double mdRadius = 12;
   static const double smRadius = 4;
 
+  static const double xlIcon = 48;
   static const double lgIcon = 32;
   static const double mdIcon = 24;
   static const double smIcon = 20;
