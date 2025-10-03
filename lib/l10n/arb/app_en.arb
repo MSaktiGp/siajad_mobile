@@ -37,5 +37,15 @@
   "calendar": "Calendar",
   "reminder": "Reminder",
   "focus": "Focus",
-  "profile": "Profile"
+  "profile": "Profile",
+  "task": "Task",
+  "myTask": "My Task",
+  "priorityTask": "Priority Task",
+  "upcomingTask": "Upcoming Task",
+  "overdueTask": "Overdue Task",
+  "pendingTask": "Pending Task",
+  "upcomingTomorrow": "Upcoming Tomorrow",
+  "openTasks": "Open Tasks",
+  "urgent": "Urgent",
+  "welcome": "Welcome"
 }

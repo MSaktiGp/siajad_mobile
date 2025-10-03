@@ -8,6 +8,7 @@ class Styles {
   static const double xsPadding = 8;
   static const double xxsPadding = 4;
 
+  static const double xxxlSpacing = 48;
   static const double xxlSpacing = 32;
   static const double xlSpacing = 24;
   static const double lgSpacing = 20;
@@ -20,6 +21,7 @@ class Styles {
   static const double xlRadius = 20;
   static const double lgRadius = 16;
   static const double mdRadius = 12;
+  static const double smRadius = 4;
 
   static const double lgIcon = 32;
   static const double mdIcon = 24;
