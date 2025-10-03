@@ -13,7 +13,6 @@ class AppRouter extends RootStackRouter {
     CustomRoute<void>(
       page: SplashRoute.page,
       path: '/splash',
-      initial: true,
       transitionsBuilder: TransitionsBuilders.fadeIn,
     ),
     CustomRoute<void>(
@@ -24,6 +23,12 @@ class AppRouter extends RootStackRouter {
     CustomRoute<void>(
       page: LoginRoute.page,
       path: '/login',
+      transitionsBuilder: TransitionsBuilders.fadeIn,
+    ),
+    CustomRoute<void>(
+      page: VerificationSuccessRoute.page,
+      path: '/verification-success',
+      initial: true,
       transitionsBuilder: TransitionsBuilders.fadeIn,
     ),
   ];

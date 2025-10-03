@@ -57,3 +57,19 @@ class SplashRoute extends PageRouteInfo<void> {
     },
   );
 }
+
+/// generated route for
+/// [VerificationSuccessPage]
+class VerificationSuccessRoute extends PageRouteInfo<void> {
+  const VerificationSuccessRoute({List<PageRouteInfo>? children})
+    : super(VerificationSuccessRoute.name, initialChildren: children);
+
+  static const String name = 'VerificationSuccessRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const VerificationSuccessPage();
+    },
+  );
+}

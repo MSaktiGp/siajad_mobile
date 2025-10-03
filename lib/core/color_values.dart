@@ -7,9 +7,9 @@ class ColorValues {
   static const primary70 = Color(0xFF16325B);
   static const primary60 = Color(0xFF023879);
   static const primary50 = Color(0xFF227B94);
-  static const primary40 = Color(0xFF227B94);
 
   static const base100 = Color(0xFF696A6F);
+  static const base90 = Color(0xFF757575);
   static const base70 = Color(0xFFBABABA);
   static const base60 = Color(0xFFC4C4C4);
 

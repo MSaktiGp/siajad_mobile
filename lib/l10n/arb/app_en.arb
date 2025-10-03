@@ -24,5 +24,8 @@
   "rememberMe": "Remember me",
   "forgotPassword": "Forgot password?",
   "signIn": "Sign In",
-  "dontHaveAccount": "Don't have an account? <span>Create Account</span>"
+  "dontHaveAccount": "Don't have an account? <span>Create Account</span>",
+  "verificationSuccessful": "Verification Successful",
+  "congratulations": "Congratulations!",
+  "yourAccountHasBeenVerified": "Your account has been successfully verified"
 }
