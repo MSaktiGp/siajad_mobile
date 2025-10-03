@@ -36,5 +36,32 @@ class AppRouter extends RootStackRouter {
       path: '/forgot-password',
       transitionsBuilder: TransitionsBuilders.fadeIn,
     ),
+    CustomRoute<void>(
+        page: DashboardRoute.page,
+        path: '/dashboard',
+        transitionsBuilder: TransitionsBuilders.fadeIn,
+        durationInMilliseconds: 300,
+        children: [
+          CustomRoute<void>(
+              page: HomeRoute.page,
+              path: 'home',
+              transitionsBuilder: TransitionsBuilders.fadeIn),
+          CustomRoute<void>(
+              page: CalendarRoute.page,
+              path: 'calendar',
+              transitionsBuilder: TransitionsBuilders.fadeIn),
+          CustomRoute<void>(
+              page: ReminderRoute.page,
+              path: 'reminder',
+              transitionsBuilder: TransitionsBuilders.fadeIn),
+          CustomRoute<void>(
+              page: FocusRoute.page,
+              path: 'focus',
+              transitionsBuilder: TransitionsBuilders.fadeIn),
+          CustomRoute<void>(
+              page: ProfileRoute.page,
+              path: 'profile',
+              transitionsBuilder: TransitionsBuilders.fadeIn),
+        ]),
   ];
 }
