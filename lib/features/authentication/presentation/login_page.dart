@@ -117,7 +117,9 @@ class _LoginPageState extends State<LoginPage> {
               ),
               const Spacer(),
               InkWell(
-                onTap: () {},
+                onTap: () {
+                  context.router.navigate(const ForgotPasswordRoute());
+                },
                 child: Text(
                   context.l10n.forgotPassword,
                   style: context.textTheme.labelLarge?.copyWith(

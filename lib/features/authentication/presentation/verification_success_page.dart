@@ -55,7 +55,7 @@ class _VerificationSuccessPageState extends State<VerificationSuccessPage> {
                       textAlign: TextAlign.center,
                       style: context.textTheme.titleSmall?.copyWith(
                         color: ColorValues.base90,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ],
