@@ -47,5 +47,12 @@
   "upcomingTomorrow": "Upcoming Tomorrow",
   "openTasks": "Open Tasks",
   "urgent": "Urgent",
-  "welcome": "Welcome"
+  "welcome": "Welcome",
+  "editProfile": "Edit Profile",
+  "studyHabits": "Study Habits",
+  "studyHabitsDesc": "Tell us your study habits so SIAJAD can adapt to you.",
+  "goalsAndAiPreferences": "Goals and AI Preferences",
+  "goalsAndAiPreferencesDesc": "Help SIAJAD understand your goals and how you'd like to be assisted.",
+  "changePassword": "Change Password",
+  "logout": "Logout"
 }

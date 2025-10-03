@@ -29,9 +29,15 @@ class AppThemeData {
       scaffoldBackgroundColor: ColorValues.white,
       canvasColor: ColorValues.white,
       brightness: Brightness.light,
-      appBarTheme: const AppBarTheme(
-        centerTitle: false,
+      appBarTheme: AppBarTheme(
+        toolbarHeight: 48,
+        centerTitle: true,
         surfaceTintColor: Colors.transparent,
+        titleTextStyle: GoogleFonts.poppins(
+          color: ColorValues.text50,
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+        ),
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
         elevation: 0,
