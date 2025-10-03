@@ -39,23 +39,23 @@ class AppThemeData {
         showUnselectedLabels: true,
         type: BottomNavigationBarType.fixed,
         selectedItemColor: ColorValues.text50,
-        unselectedItemColor: ColorValues.grey20,
+        unselectedItemColor: ColorValues.base70,
         selectedIconTheme: IconThemeData(
           size: 6.w,
           color: ColorValues.primary50,
         ),
-        selectedLabelStyle: GoogleFonts.plusJakartaSans(
+        selectedLabelStyle: GoogleFonts.poppins(
           color: ColorValues.text50,
           fontSize: 13,
           fontWeight: FontWeight.bold,
         ),
-        unselectedLabelStyle: GoogleFonts.plusJakartaSans(
-          color: ColorValues.grey20,
+        unselectedLabelStyle: GoogleFonts.poppins(
+          color: ColorValues.base70,
           fontSize: 13,
           fontWeight: FontWeight.normal,
         ),
       ),
-      iconTheme: IconThemeData(size: 6.w, color: ColorValues.grey50),
+      iconTheme: IconThemeData(size: 6.w, color: ColorValues.base100),
       navigationBarTheme: NavigationBarThemeData(
         elevation: 0,
         indicatorColor: Colors.transparent,
@@ -72,7 +72,7 @@ class AppThemeData {
             );
           }
           return const TextStyle(
-            color: ColorValues.grey20,
+            color: ColorValues.base70,
             fontSize: 13,
             height: 0,
           );
@@ -81,75 +81,72 @@ class AppThemeData {
           if (states.contains(WidgetState.selected)) {
             return const IconThemeData(color: ColorValues.primary50);
           }
-          return const IconThemeData(color: ColorValues.grey20);
+          return const IconThemeData(color: ColorValues.base70);
         }),
       ),
       textTheme: TextTheme(
-        displayLarge: GoogleFonts.plusJakartaSans(
+        displayLarge: GoogleFonts.poppins(
           color: ColorValues.text50,
-          fontSize: 22,
-          fontWeight: FontWeight.bold,
+          fontSize: 32,
+          fontWeight: FontWeight.w800,
         ),
-        displayMedium: GoogleFonts.plusJakartaSans(
-          color: ColorValues.text50,
-          fontSize: 19,
-          fontWeight: FontWeight.w300,
-        ),
-        displaySmall: GoogleFonts.plusJakartaSans(
-          color: ColorValues.text50,
-          fontSize: 13,
-          fontWeight: FontWeight.bold,
-        ),
-        headlineMedium: GoogleFonts.plusJakartaSans(
+        displayMedium: GoogleFonts.poppins(
           color: ColorValues.text50,
           fontSize: 28,
-          fontWeight: FontWeight.w400,
+          fontWeight: FontWeight.w700,
         ),
-        headlineSmall: GoogleFonts.plusJakartaSans(
+        displaySmall: GoogleFonts.poppins(
           color: ColorValues.text50,
           fontSize: 24,
-          fontWeight: FontWeight.w400,
+          fontWeight: FontWeight.w700,
         ),
-        titleLarge: GoogleFonts.plusJakartaSans(
+        headlineLarge: GoogleFonts.poppins(
+          color: ColorValues.text50,
+          fontSize: 22,
+          fontWeight: FontWeight.w700,
+        ),
+        headlineMedium: GoogleFonts.poppins(
           color: ColorValues.text50,
           fontSize: 20,
-          fontWeight: FontWeight.bold,
+          fontWeight: FontWeight.w500,
         ),
-        titleMedium: GoogleFonts.plusJakartaSans(
+        headlineSmall: GoogleFonts.poppins(
           color: ColorValues.text50,
           fontSize: 18,
-          fontWeight: FontWeight.bold,
+          fontWeight: FontWeight.w500,
         ),
-        titleSmall: GoogleFonts.plusJakartaSans(
-          color: ColorValues.text50,
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-        ),
-        bodyLarge: GoogleFonts.plusJakartaSans(
-          color: ColorValues.text50,
-          fontSize: 19,
-          fontWeight: FontWeight.w400,
-        ),
-        bodyMedium: GoogleFonts.plusJakartaSans(
-          color: ColorValues.text50,
-          fontSize: 14,
-          fontWeight: FontWeight.w400,
-        ),
-        labelLarge: GoogleFonts.plusJakartaSans(
+        titleLarge: GoogleFonts.poppins(
           color: ColorValues.text50,
           fontSize: 16,
-          fontWeight: FontWeight.bold,
+          fontWeight: FontWeight.w700,
         ),
-        bodySmall: GoogleFonts.plusJakartaSans(
+        titleSmall: GoogleFonts.poppins(
+          color: ColorValues.text50,
+          fontSize: 14,
+          fontWeight: FontWeight.w700,
+        ),
+        bodyLarge: GoogleFonts.poppins(
+          color: ColorValues.text50,
+          fontSize: 16,
+          fontWeight: FontWeight.w500,
+          letterSpacing: 0.4,
+        ),
+        bodySmall: GoogleFonts.poppins(
+          color: ColorValues.text50,
+          fontSize: 14,
+          fontWeight: FontWeight.w500,
+          letterSpacing: 0.4,
+        ),
+        labelLarge: GoogleFonts.poppins(
           color: ColorValues.text50,
           fontSize: 12,
-          fontWeight: FontWeight.normal,
+          fontWeight: FontWeight.w500,
         ),
-        labelSmall: GoogleFonts.plusJakartaSans(
+        labelSmall: GoogleFonts.poppins(
           color: ColorValues.text50,
           fontSize: 10,
-          fontWeight: FontWeight.w400,
-          letterSpacing: 0,
+          fontWeight: FontWeight.w500,
+          letterSpacing: 0.4,
         ),
       ),
     );

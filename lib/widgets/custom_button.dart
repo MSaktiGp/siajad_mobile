@@ -1,6 +1,7 @@
 import 'package:siajad_mobile/core/color_values.dart';
 import 'package:siajad_mobile/core/styles.dart';
 import 'package:flutter/material.dart';
+import 'package:siajad_mobile/util/extensions.dart';
 
 class CustomButton extends StatefulWidget {
   const CustomButton({
@@ -16,7 +17,7 @@ class CustomButton extends StatefulWidget {
     this.textColor,
     this.borderColor,
     this.padding,
-    this.minHeight = 48,
+    this.minHeight = 56,
   });
 
   final VoidCallback? onPressed;
@@ -50,11 +51,11 @@ class _CustomButtonState extends State<CustomButton> {
           backgroundColor:
               widget.isWhiteButton ? Colors.white : widget.backgroundColor,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(Styles.largeBorder),
+            borderRadius: BorderRadius.circular(Styles.mdRadius),
             side: BorderSide(
               color: widget.borderColor ??
                   (widget.isWhiteButton
-                      ? ColorValues.grey10
+                      ? ColorValues.base60
                       : Theme.of(context).primaryColor),
             ),
           ),
@@ -67,7 +68,7 @@ class _CustomButtonState extends State<CustomButton> {
                   widget.prefixIcon,
                   size: 18,
                   color:
-                      widget.isWhiteButton ? ColorValues.grey50 : Colors.white,
+                      widget.isWhiteButton ? ColorValues.base60 : Colors.white,
                 ),
               if (widget.prefixImage != null)
                 Image.asset(
@@ -76,11 +77,12 @@ class _CustomButtonState extends State<CustomButton> {
                   height: 18,
                 ),
               if (widget.prefixIcon != null || widget.prefixImage != null)
-                const SizedBox(width: Styles.smallerSpacing),
+                const SizedBox(width: Styles.xxsSpacing),
               Text(
                 widget.buttonText,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontSize: widget.fontSize ?? 14,
+                style: context.textTheme.headlineSmall?.copyWith(
+                      fontSize: widget.fontSize ?? 18,
+                      fontWeight: FontWeight.w600,
                       color: widget.textColor ?? (widget.isWhiteButton
                           ? ColorValues.text50
                           : Colors.white),

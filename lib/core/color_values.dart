@@ -4,20 +4,16 @@ class ColorValues {
   static const white = Color(0xFFFFFFFF);
   static const black = Color(0xFF000000);
 
-  static const primary50 = Color(0xFF009183);
-  static const primary40 = Color(0xFF33A79C);
-  static const primary30 = Color(0xFF66BDB5);
-  static const primary20 = Color(0xFF99D3CD);
-  static const primary10 = Color(0xFFCCE9E6);
+  static const primary70 = Color(0xFF16325B);
+  static const primary60 = Color(0xFF023879);
+  static const primary50 = Color(0xFF227B94);
 
-  static const grey70 = Color(0xFF393B3D);
-  static const grey50 = Color(0xFF5F6265);
-  static const grey30 = Color(0xFF9FA1A3);
-  static const grey20 = Color(0xFFBFC0C1);
-  static const grey10 = Color(0xFFDFE0E0);
-  static const grey05 = Color(0xFFF5F5F5);
+  static const base100 = Color(0xFF696A6F);
+  static const base90 = Color(0xFF757575);
+  static const base70 = Color(0xFFBABABA);
+  static const base60 = Color(0xFFC4C4C4);
 
-  static const text50 = Color(0xFF131414);
+  static const text50 = Color(0xFF000000);
   static const text20 = Color(0xFFA5A5A5);
 
   static const danger90 = Color(0xFF2F0B08);

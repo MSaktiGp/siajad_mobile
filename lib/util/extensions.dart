@@ -1,9 +1,9 @@
 import 'package:another_flushbar/flushbar.dart';
-import 'package:siajad_mobile/core/color_values.dart';
-import 'package:siajad_mobile/core/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:intl/intl.dart';
+import 'package:siajad_mobile/core/color_values.dart';
+import 'package:siajad_mobile/core/styles.dart';
 
 extension CustomThemeExtension on BuildContext {
 
@@ -28,11 +28,11 @@ extension CustomThemeExtension on BuildContext {
       flushbarPosition: isTop ? FlushbarPosition.TOP : FlushbarPosition.BOTTOM,
       duration: const Duration(seconds: 3),
       margin: const EdgeInsets.symmetric(
-        vertical: Styles.defaultPadding,
-        horizontal: Styles.bigSpacing,
+        vertical: Styles.mdPadding,
+        horizontal: Styles.xlSpacing,
       ),
       padding: const EdgeInsets.all(8),
-      borderRadius: BorderRadius.circular(Styles.defaultBorder),
+      borderRadius: BorderRadius.circular(Styles.lgRadius),
       backgroundColor: backgroundColor,
       borderColor: borderColor,
       messageText: Row(
@@ -40,13 +40,13 @@ extension CustomThemeExtension on BuildContext {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(Styles.smallerBorder),
+              borderRadius: BorderRadius.circular(Styles.mdRadius),
               color: color,
               border: Border.all(color: borderColor),
             ),
             child: const Center(
               child: Icon(
-                IconsaxPlusBold.info_circle,
+                IconsaxPlusLinear.info_circle,
                 color: ColorValues.white,
                 size: 16,
               ),
@@ -55,7 +55,7 @@ extension CustomThemeExtension on BuildContext {
           Expanded(
             child: Padding(
               padding:
-                  const EdgeInsets.symmetric(horizontal: Styles.defaultPadding),
+                  const EdgeInsets.symmetric(horizontal: Styles.mdPadding),
               child:
                   Text(message, style: Theme.of(context).textTheme.bodySmall),
             ),
@@ -68,7 +68,7 @@ extension CustomThemeExtension on BuildContext {
               color: ColorValues.text50,
             ),
           ),
-          const SizedBox(width: Styles.defaultSpacing,),
+          const SizedBox(width: Styles.smSpacing,),
         ],
       ),
     )
