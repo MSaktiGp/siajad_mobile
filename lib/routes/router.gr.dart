@@ -11,6 +11,22 @@
 part of 'router.dart';
 
 /// generated route for
+/// [AddReminderPage]
+class AddReminderRoute extends PageRouteInfo<void> {
+  const AddReminderRoute({List<PageRouteInfo>? children})
+    : super(AddReminderRoute.name, initialChildren: children);
+
+  static const String name = 'AddReminderRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const AddReminderPage();
+    },
+  );
+}
+
+/// generated route for
 /// [AddTasksPage]
 class AddTasksRoute extends PageRouteInfo<void> {
   const AddTasksRoute({List<PageRouteInfo>? children})

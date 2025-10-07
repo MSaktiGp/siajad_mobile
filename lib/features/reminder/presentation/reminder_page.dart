@@ -1,10 +1,12 @@
 import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:siajad_mobile/core/color_values.dart';
 import 'package:siajad_mobile/core/shared_code.dart';
 import 'package:siajad_mobile/core/styles.dart';
 import 'package:siajad_mobile/features/reminder/presentation/widgets/course_schedule.dart';
 import 'package:siajad_mobile/l10n/l10n.dart';
+import 'package:siajad_mobile/routes/router.dart';
 import 'package:siajad_mobile/util/extensions.dart';
 import 'package:siajad_mobile/widgets/custom_button.dart';
 
@@ -47,7 +49,9 @@ class _ReminderPageState extends State<ReminderPage> {
               child: CustomButton(
                 buttonText: context.l10n.addReminder,
                 minHeight: 48,
-                onPressed: () {},
+                onPressed: () {
+                  context.router.push(const AddReminderRoute());
+                },
               ),
             ),
           ),

@@ -110,3 +110,11 @@ extension LayoutExtension on num {
 
   Widget get horizontal => SizedBox(width: toDouble());
 }
+
+extension TimeOfDayExtension on TimeOfDay {
+  String toFormattedString() {
+    final hour = this.hour.toString().padLeft(2, '0');
+    final minute = this.minute.toString().padLeft(2, '0');
+    return '$hour:$minute';
+  }
+}

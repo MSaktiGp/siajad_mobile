@@ -68,5 +68,10 @@ class AppRouter extends RootStackRouter {
       path: '/add-tasks',
       transitionsBuilder: TransitionsBuilders.fadeIn,
     ),
+    CustomRoute<void>(
+      page: AddReminderRoute.page,
+      path: '/add-reminder',
+      transitionsBuilder: TransitionsBuilders.fadeIn,
+    ),
   ];
 }

@@ -78,5 +78,17 @@
   "dueDateHint": "dd/mm/yyyy",
   "attachFile": "Attach File",
   "chooseFile": "Choose File",
-  "noFileChosen": "No File Chosen"
+  "noFileChosen": "No File Chosen",
+  "lecturer": "Lecturer",
+  "lecturerHint": "Enter lecturer",
+  "place": "Place",
+  "placeHint": "Enter place",
+  "reminderType": "Reminder Type",
+  "reminderTypeHint": "Enter reminder type",
+  "repeat": "Repeat",
+  "repeatHint": "Select repeat",
+  "date": "Date",
+  "dateHint": "dd/mm/yyyy",
+  "time": "Time",
+  "timeHint": "hh:mm"
 }
