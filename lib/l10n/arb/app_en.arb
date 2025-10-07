@@ -58,5 +58,8 @@
   "logout": "Logout",
   "day": "Day",
   "week": "Week",
-  "month": "Month"
+  "month": "Month",
+  "courseSchedule": "Course Schedule",
+  "schedule": "Schedule",
+  "addReminder": "Add Reminder"
 }

@@ -18,6 +18,7 @@ class ColorValues {
   static const base70 = Color(0xFFBABABA);
   static const base60 = Color(0xFFC4C4C4);
   static const base50 = Color(0xFFD9D9D9);
+  static const base40 = Color(0xFFFAF9F9);
 
   static const text50 = Color(0xFF000000);
   static const text20 = Color(0xFFA5A5A5);

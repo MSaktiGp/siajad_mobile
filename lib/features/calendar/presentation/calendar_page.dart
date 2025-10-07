@@ -19,7 +19,6 @@ class _CalendarPageState extends State<CalendarPage> {
   int _selectedTabIndex = 1;
   DateTime _currentMonth = DateTime.now();
   DateTime _selectedDate = DateTime.now();
-  final int _dummyLength = 3;
 
   @override
   Widget build(BuildContext context) {

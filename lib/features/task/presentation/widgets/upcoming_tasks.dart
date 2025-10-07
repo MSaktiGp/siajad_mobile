@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:siajad_mobile/core/color_values.dart';
 import 'package:siajad_mobile/core/styles.dart';
-import 'package:siajad_mobile/features/task/data/task_model.dart';
+import 'package:siajad_mobile/features/task/data/task/task_model.dart';
 import 'package:siajad_mobile/features/task/presentation/widgets/task_card.dart';
 import 'package:siajad_mobile/l10n/l10n.dart';
 import 'package:siajad_mobile/util/extensions.dart';

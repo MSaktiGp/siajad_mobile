@@ -10,4 +10,9 @@ class SharedCode {
     // Example: "March 2025"
     return DateFormat('MMMM yyyy').format(date);
   }
+
+  static String toHHmm(DateTime date) {
+    // Example: "March 2025"
+    return DateFormat('HH:mm').format(date);
+  }
 }
