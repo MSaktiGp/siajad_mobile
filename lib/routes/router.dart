@@ -73,5 +73,10 @@ class AppRouter extends RootStackRouter {
       path: '/add-reminder',
       transitionsBuilder: TransitionsBuilders.fadeIn,
     ),
+    CustomRoute<void>(
+      page: EditProfileRoute.page,
+      path: '/edit-profile',
+      transitionsBuilder: TransitionsBuilders.fadeIn,
+    ),
   ];
 }

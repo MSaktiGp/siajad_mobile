@@ -90,5 +90,16 @@
   "date": "Date",
   "dateHint": "dd/mm/yyyy",
   "time": "Time",
-  "timeHint": "hh:mm"
+  "timeHint": "hh:mm",
+  "editProfileHeading": "Your Personal Information",
+  "editProfileDesc": "Let's complete your personal data to personalize your schedule and study recommendations.",
+  "fullName": "Full Name",
+  "fullNameHint": "Enter full name",
+  "university": "University",
+  "universityHint": "Enter university",
+  "majorDepartment": "Major / Department",
+  "majorDepartmentHint": "Enter major / department",
+  "currentSemester": "Current Semester",
+  "currentSemesterHint": "Select semester",
+  "saveChanges": "Save Changes"
 }

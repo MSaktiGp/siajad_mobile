@@ -1,8 +1,10 @@
 import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:siajad_mobile/core/color_values.dart';
 import 'package:siajad_mobile/core/styles.dart';
 import 'package:siajad_mobile/l10n/l10n.dart';
+import 'package:siajad_mobile/routes/router.dart';
 import 'package:siajad_mobile/util/extensions.dart';
 import 'package:siajad_mobile/widgets/custom_button.dart';
 import 'package:sizer/sizer.dart';
@@ -20,7 +22,7 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Profile'),
+        title: Text(context.l10n.profile),
       ),
       body: CustomScrollView(
         slivers: [
@@ -61,7 +63,9 @@ class _ProfilePageState extends State<ProfilePage> {
           buttonText: context.l10n.editProfile,
           isWrapped: true,
           minHeight: 40,
-          onPressed: () {},
+          onPressed: () {
+            context.router.push(const EditProfileRoute());
+          },
         ),
       ],
     );
