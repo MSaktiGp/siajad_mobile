@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:siajad_mobile/core/color_values.dart';
 import 'package:siajad_mobile/core/shared_code.dart';
 import 'package:siajad_mobile/core/styles.dart';
-import 'package:siajad_mobile/features/task/data/task_model.dart';
+import 'package:siajad_mobile/features/task/data/task/task_model.dart';
 import 'package:siajad_mobile/util/extensions.dart';
 
 class TaskCard extends StatefulWidget {

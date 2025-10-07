@@ -143,7 +143,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
               ? Icon(
                   widget.suffixIcon,
                   size: 16,
-                  color: ColorValues.base100,
+                  color: ColorValues.base60,
                 )
               : widget.isPassword
                   ? GestureDetector(

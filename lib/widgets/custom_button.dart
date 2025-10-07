@@ -80,7 +80,7 @@ class _CustomButtonState extends State<CustomButton> {
                 const SizedBox(width: Styles.xxsSpacing),
               Text(
                 widget.buttonText,
-                style: context.textTheme.headlineSmall?.copyWith(
+                style: context.textTheme.titleLarge?.copyWith(
                       fontSize: widget.fontSize ?? 18,
                       fontWeight: FontWeight.w600,
                       color: widget.textColor ?? (widget.isWhiteButton
