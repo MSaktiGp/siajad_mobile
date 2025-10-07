@@ -1,11 +1,14 @@
 import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:siajad_mobile/core/color_values.dart';
 import 'package:siajad_mobile/core/shared_code.dart';
 import 'package:siajad_mobile/core/styles.dart';
 import 'package:siajad_mobile/features/task/presentation/widgets/upcoming_tasks.dart';
 import 'package:siajad_mobile/l10n/l10n.dart';
+import 'package:siajad_mobile/routes/router.dart';
 import 'package:siajad_mobile/util/extensions.dart';
+import 'package:siajad_mobile/widgets/custom_button.dart';
 
 @RoutePage()
 class CalendarPage extends StatefulWidget {
@@ -26,16 +29,34 @@ class _CalendarPageState extends State<CalendarPage> {
       appBar: AppBar(
         title: Text(context.l10n.calendar),
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(Styles.xlPadding, Styles.smPadding, Styles.xlPadding, Styles.xlPadding),
+      body: Stack(
         children: [
-          _buildTabBar(),
-          const SizedBox(height: Styles.xlSpacing),
-          _buildCalendar(),
-          const SizedBox(height: Styles.xlSpacing),
-          UpcomingTasks(
-            sectionTitle: context.l10n.upcoming,
-            taskLength: 3,
+          ListView(
+            padding: const EdgeInsets.fromLTRB(Styles.xlPadding, Styles.smPadding, Styles.xlPadding, Styles.xlPadding),
+            children: [
+              _buildTabBar(),
+              const SizedBox(height: Styles.xlSpacing),
+              _buildCalendar(),
+              const SizedBox(height: Styles.xlSpacing),
+              UpcomingTasks(
+                sectionTitle: context.l10n.upcoming,
+                taskLength: 3,
+              ),
+              const SizedBox(height: Styles.xxxlSpacing),
+            ],
+          ),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: Styles.smPadding, horizontal: Styles.xlPadding),
+              child: CustomButton(
+                buttonText: context.l10n.addTasks,
+                minHeight: 48,
+                onPressed: () {
+                  context.router.push(const AddTasksRoute());
+                },
+              ),
+            ),
           ),
         ],
       ),

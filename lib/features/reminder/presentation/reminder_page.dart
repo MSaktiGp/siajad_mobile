@@ -29,18 +29,16 @@ class _ReminderPageState extends State<ReminderPage> {
       ),
       body: Stack(
         children: [
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(Styles.xlPadding, Styles.smPadding, Styles.xlPadding, Styles.xlPadding),
-              children: [
-                _buildTabBar(),
-                const SizedBox(height: Styles.xlSpacing),
-                _buildCalendar(),
-                const SizedBox(height: Styles.xlSpacing),
-                CourseSchedule(sectionTitle: context.l10n.schedule, scheduleLength: 4),
-                const SizedBox(height: Styles.xxxlSpacing),
-              ],
-            ),
+          ListView(
+            padding: const EdgeInsets.fromLTRB(Styles.xlPadding, Styles.smPadding, Styles.xlPadding, Styles.xlPadding),
+            children: [
+              _buildTabBar(),
+              const SizedBox(height: Styles.xlSpacing),
+              _buildCalendar(),
+              const SizedBox(height: Styles.xlSpacing),
+              CourseSchedule(sectionTitle: context.l10n.schedule, scheduleLength: 4),
+              const SizedBox(height: Styles.xxxlSpacing),
+            ],
           ),
           Align(
             alignment: Alignment.bottomCenter,

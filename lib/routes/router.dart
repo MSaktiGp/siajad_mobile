@@ -63,5 +63,10 @@ class AppRouter extends RootStackRouter {
               path: 'profile',
               transitionsBuilder: TransitionsBuilders.fadeIn),
         ]),
+    CustomRoute<void>(
+      page: AddTasksRoute.page,
+      path: '/add-tasks',
+      transitionsBuilder: TransitionsBuilders.fadeIn,
+    ),
   ];
 }

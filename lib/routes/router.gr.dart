@@ -11,6 +11,22 @@
 part of 'router.dart';
 
 /// generated route for
+/// [AddTasksPage]
+class AddTasksRoute extends PageRouteInfo<void> {
+  const AddTasksRoute({List<PageRouteInfo>? children})
+    : super(AddTasksRoute.name, initialChildren: children);
+
+  static const String name = 'AddTasksRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const AddTasksPage();
+    },
+  );
+}
+
+/// generated route for
 /// [CalendarPage]
 class CalendarRoute extends PageRouteInfo<void> {
   const CalendarRoute({List<PageRouteInfo>? children})

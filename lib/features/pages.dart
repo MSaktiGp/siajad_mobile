@@ -6,3 +6,4 @@ export 'home/home.dart';
 export 'profile/profile.dart';
 export 'reminder/reminder.dart';
 export 'splash/splash.dart';
+export 'task/task.dart';
