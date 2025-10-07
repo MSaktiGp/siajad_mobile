@@ -23,7 +23,7 @@ TaskModel generateDummyTask() {
     id: '1',
     title: 'Jaringan Komputer',
     desc: 'Laporan Praktikum',
-    progress: 90,
+    progress: 70,
     category: 'Report',
     priority: 'Urgent',
     dueDate: DateTime.now().add(Duration(days: 3)),

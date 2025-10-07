@@ -44,6 +44,7 @@
   "upcomingTask": "Upcoming Task",
   "overdueTask": "Overdue Task",
   "pendingTask": "Pending Task",
+  "upcoming": "Upcoming",
   "upcomingTomorrow": "Upcoming Tomorrow",
   "openTasks": "Open Tasks",
   "urgent": "Urgent",
@@ -54,5 +55,8 @@
   "goalsAndAiPreferences": "Goals and AI Preferences",
   "goalsAndAiPreferencesDesc": "Help SIAJAD understand your goals and how you'd like to be assisted.",
   "changePassword": "Change Password",
-  "logout": "Logout"
+  "logout": "Logout",
+  "day": "Day",
+  "week": "Week",
+  "month": "Month"
 }
