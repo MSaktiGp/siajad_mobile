@@ -58,57 +58,91 @@ class _TaskCardState extends State<TaskCard> {
                     left: BorderSide(color: ColorValues.primary50, width: 3),
                   )
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: Styles.xsSpacing,
+                child: Row(
                   children: [
-                    Row(
-                      spacing: Styles.xxsSpacing,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(vertical: Styles.xxsPadding, horizontal: Styles.xsPadding),
-                          decoration: BoxDecoration(
-                            color: ColorValues.success20,
-                            borderRadius: BorderRadius.circular(Styles.smRadius),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: Styles.xsSpacing,
+                        children: [
+                          Row(
+                            spacing: Styles.xxsSpacing,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(vertical: Styles.xxsPadding, horizontal: Styles.xsPadding),
+                                decoration: BoxDecoration(
+                                  color: ColorValues.success20,
+                                  borderRadius: BorderRadius.circular(Styles.xsRadius),
+                                ),
+                                child: Text(
+                                  widget.task.category,
+                                  style: context.textTheme.labelLarge?.copyWith(
+                                    color: ColorValues.success100,
+                                  ),
+                                ),
+                              ),
+                              Container(
+                                padding: const EdgeInsets.symmetric(vertical: Styles.xxsPadding, horizontal: Styles.xsPadding),
+                                decoration: BoxDecoration(
+                                  color: ColorValues.danger20,
+                                  borderRadius: BorderRadius.circular(Styles.xsRadius),
+                                ),
+                                child: Text(
+                                  widget.task.priority,
+                                  style: context.textTheme.labelLarge?.copyWith(
+                                    color: ColorValues.danger100,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                          child: Text(
-                            widget.task.category,
-                            style: context.textTheme.labelLarge?.copyWith(
-                              color: ColorValues.success100,
+                          Text(
+                            widget.task.title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: context.textTheme.titleLarge?.copyWith(
+                              color: ColorValues.primary50,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
-                        ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(vertical: Styles.xxsPadding, horizontal: Styles.xsPadding),
-                          decoration: BoxDecoration(
-                            color: ColorValues.danger20,
-                            borderRadius: BorderRadius.circular(Styles.smRadius),
-                          ),
-                          child: Text(
-                            widget.task.priority,
+                          if (widget.task.desc != null) Text(
+                            widget.task.desc!,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: context.textTheme.labelLarge?.copyWith(
-                              color: ColorValues.danger100,
+                              color: ColorValues.base90,
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                    Text(
-                      widget.task.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: context.textTheme.titleLarge?.copyWith(
-                        color: ColorValues.primary50,
-                        fontWeight: FontWeight.w600,
+                        ],
                       ),
                     ),
-                    if (widget.task.desc != null) Text(
-                      widget.task.desc!,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: context.textTheme.labelLarge?.copyWith(
-                        color: ColorValues.base90,
+                    SizedBox(
+                      width: 60,
+                      height: 60,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          SizedBox(
+                            width: 48,
+                            height: 48,
+                            child: CircularProgressIndicator(
+                              value: widget.task.progress / 100,
+                              strokeWidth: 8,
+                              strokeCap: StrokeCap.round,
+                              backgroundColor: ColorValues.base50,
+                              valueColor: const AlwaysStoppedAnimation<Color>(
+                                ColorValues.primary70,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            '${widget.task.progress}%',
+                            style: context.textTheme.titleSmall?.copyWith(
+                              fontSize: 10,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
