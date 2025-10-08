@@ -1,6 +1,9 @@
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:siajad_mobile/core/styles.dart';
+import 'package:siajad_mobile/features/focus/presentation/widgets/focus_chart.dart';
+import 'package:siajad_mobile/features/task/presentation/widgets/upcoming_tasks.dart';
+import 'package:siajad_mobile/l10n/l10n.dart';
 import 'package:siajad_mobile/util/extensions.dart';
 
 @RoutePage()
@@ -12,19 +15,68 @@ class FocusPage extends StatefulWidget {
 }
 
 class _FocusPageState extends State<FocusPage> {
+  int _selectedTabIndex = 1;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(Styles.xlPadding),
-          children: [
-            Text(
-              'Focus Page',
+      appBar: AppBar(
+        title: Text(context.l10n.focus),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(Styles.xlPadding, Styles.smPadding, Styles.xlPadding, Styles.xlPadding),
+        children: [
+          _buildTabBar(),
+          const SizedBox(height: Styles.xlSpacing),
+          const FocusChart(),
+          const SizedBox(height: Styles.xlSpacing),
+          UpcomingTasks(
+            sectionTitle: context.l10n.tasks,
+            taskLength: 3,
+          ),
+          const SizedBox(height: Styles.xxxlSpacing),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTabBar() {
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFF2B7A8C),
+        borderRadius: BorderRadius.circular(Styles.mdRadius),
+      ),
+      padding: const EdgeInsets.all(Styles.xxsPadding),
+      child: Row(
+        children: [
+          _buildTabItem(context.l10n.day, 0),
+          _buildTabItem(context.l10n.week, 1),
+          _buildTabItem(context.l10n.month, 2),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTabItem(String title, int index) {
+    final isSelected = _selectedTabIndex == index;
+    return Expanded(
+      child: GestureDetector(
+        onTap: () {
+          setState(() {
+            _selectedTabIndex = index;
+          });
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: Styles.smPadding),
+          decoration: BoxDecoration(
+            color: isSelected ? Colors.white : Colors.transparent,
+            borderRadius: BorderRadius.circular(Styles.smRadius),
+          ),
+          child: Text(
+              title,
               textAlign: TextAlign.center,
-              style: context.textTheme.bodyLarge,
-            ),
-          ],
+              style: context.textTheme.titleLarge
+          ),
         ),
       ),
     );

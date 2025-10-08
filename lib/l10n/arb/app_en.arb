@@ -41,6 +41,7 @@
   "focus": "Focus",
   "profile": "Profile",
   "task": "Task",
+  "tasks": "Tasks",
   "myTask": "My Task",
   "priorityTask": "Priority Task",
   "upcomingTask": "Upcoming Task",
@@ -136,5 +137,7 @@
   "targetGpaHint": "e.g., \"Example: 3.50\"",
   "yourMainGoalForUsingSiajad": "Your main goal for using SIAJAD",
   "desiredAiAssistantStyle": "Desired AI Assistant Style",
-  "onBoardingTnC": "This data will be used to personalize SIAJAD features such as automatic scheduling, task reminders, and the best study time recommendations based on your style."
+  "onBoardingTnC": "This data will be used to personalize SIAJAD features such as automatic scheduling, task reminders, and the best study time recommendations based on your style.",
+  "taskCompleted": "Task Completed",
+  "estimatedTime": "Estimated Time"
 }

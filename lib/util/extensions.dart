@@ -112,9 +112,9 @@ extension LayoutExtension on num {
 }
 
 extension TimeOfDayExtension on TimeOfDay {
-  String toFormattedString() {
+  String toFormattedString({bool hasHM = false}) {
     final hour = this.hour.toString().padLeft(2, '0');
     final minute = this.minute.toString().padLeft(2, '0');
-    return '$hour:$minute';
+    return hasHM ? '$hour"h"$minute"m' : '$hour:$minute';
   }
 }
