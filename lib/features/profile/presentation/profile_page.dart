@@ -79,7 +79,9 @@ class _ProfilePageState extends State<ProfilePage> {
           title: context.l10n.studyHabits,
           desc: context.l10n.studyHabitsDesc,
           icon: Icons.show_chart_rounded,
-          onTap: () {},
+          onTap: () {
+            context.router.push(const StudyPreferencesRoute());
+          },
         ),
         _buildMenuItem(
           title: context.l10n.goalsAndAiPreferences,
@@ -97,54 +99,57 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   Widget _buildMenuItem({required String title, required IconData icon, String? desc, required VoidCallback onTap}){
-    return Container(
-      padding: const EdgeInsets.all(Styles.smPadding),
-      decoration: BoxDecoration(
-        color: ColorValues.white,
-        borderRadius: BorderRadius.circular(Styles.mdRadius),
-        boxShadow: [
-          BoxShadow(
-            color: ColorValues.primary50.withAlpha(15),
-            blurRadius: 10,
-            offset: const Offset(4, 4),
-          )
-        ]
-      ),
-      child: Row(
-        children: [
-          Icon(
-            icon,
-            size: Styles.mdIcon,
-            color: ColorValues.primary50,
-          ),
-          const SizedBox(width: Styles.smSpacing),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: context.textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w600
-                  ),
-                ),
-                if (desc != null)
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(Styles.smPadding),
+        decoration: BoxDecoration(
+          color: ColorValues.white,
+          borderRadius: BorderRadius.circular(Styles.mdRadius),
+          boxShadow: [
+            BoxShadow(
+              color: ColorValues.primary50.withAlpha(15),
+              blurRadius: 10,
+              offset: const Offset(4, 4),
+            )
+          ]
+        ),
+        child: Row(
+          children: [
+            Icon(
+              icon,
+              size: Styles.mdIcon,
+              color: ColorValues.primary50,
+            ),
+            const SizedBox(width: Styles.smSpacing),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                   Text(
-                    desc,
-                    style: context.textTheme.labelSmall?.copyWith(
-                      fontWeight: FontWeight.w500,
+                    title,
+                    style: context.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w600
                     ),
                   ),
-              ],
+                  if (desc != null)
+                    Text(
+                      desc,
+                      style: context.textTheme.labelSmall?.copyWith(
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(width: Styles.xxsSpacing),
-          const Icon(
-            Icons.chevron_right_rounded,
-            size: Styles.xlIcon,
-            color: Colors.black,
-          ),
-        ],
+            const SizedBox(width: Styles.xxsSpacing),
+            const Icon(
+              Icons.chevron_right_rounded,
+              size: Styles.xlIcon,
+              color: Colors.black,
+            ),
+          ],
+        ),
       ),
     );
   }

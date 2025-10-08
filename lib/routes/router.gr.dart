@@ -235,6 +235,22 @@ class SplashRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [StudyPreferencesPage]
+class StudyPreferencesRoute extends PageRouteInfo<void> {
+  const StudyPreferencesRoute({List<PageRouteInfo>? children})
+    : super(StudyPreferencesRoute.name, initialChildren: children);
+
+  static const String name = 'StudyPreferencesRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const StudyPreferencesPage();
+    },
+  );
+}
+
+/// generated route for
 /// [VerificationSuccessPage]
 class VerificationSuccessRoute extends PageRouteInfo<void> {
   const VerificationSuccessRoute({List<PageRouteInfo>? children})
