@@ -10,10 +10,12 @@ class CustomAttachmentField extends StatefulWidget {
     super.key,
     this.label,
     this.isOptional = true,
+    this.message,
     this.onFilePicked,
   });
 
   final String? label;
+  final String? message;
   final bool isOptional;
   final Function(String?)? onFilePicked;
 
@@ -35,6 +37,7 @@ class _CustomAttachmentFieldState extends State<CustomAttachmentField> {
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: Styles.xsSpacing,
       children: [
         RichText(
           text: TextSpan(
@@ -53,7 +56,6 @@ class _CustomAttachmentFieldState extends State<CustomAttachmentField> {
             ],
           ),
         ),
-        const SizedBox(height: Styles.xsSpacing),
         Container(
           height: 56,
           decoration: BoxDecoration(
@@ -107,6 +109,12 @@ class _CustomAttachmentFieldState extends State<CustomAttachmentField> {
               ],
             ),
           ),
+        ),
+        if (widget.message != null) Text(
+          widget.message!,
+          style: context.textTheme.labelLarge?.copyWith(
+            color: ColorValues.base70,
+          )
         ),
       ],
     );
