@@ -93,5 +93,10 @@ class AppRouter extends RootStackRouter {
       path: '/study-preferences',
       transitionsBuilder: TransitionsBuilders.fadeIn,
     ),
+    CustomRoute<void>(
+      page: TimerRoute.page,
+      path: '/timer',
+      transitionsBuilder: TransitionsBuilders.fadeIn,
+    ),
   ];
 }

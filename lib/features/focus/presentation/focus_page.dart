@@ -1,10 +1,13 @@
 import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:siajad_mobile/core/styles.dart';
 import 'package:siajad_mobile/features/focus/presentation/widgets/focus_chart.dart';
 import 'package:siajad_mobile/features/task/presentation/widgets/upcoming_tasks.dart';
 import 'package:siajad_mobile/l10n/l10n.dart';
+import 'package:siajad_mobile/routes/router.dart';
 import 'package:siajad_mobile/util/extensions.dart';
+import 'package:siajad_mobile/widgets/custom_button.dart';
 
 @RoutePage()
 class FocusPage extends StatefulWidget {
@@ -23,18 +26,35 @@ class _FocusPageState extends State<FocusPage> {
       appBar: AppBar(
         title: Text(context.l10n.focus),
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(Styles.xlPadding, Styles.smPadding, Styles.xlPadding, Styles.xlPadding),
+      body: Stack(
         children: [
-          _buildTabBar(),
-          const SizedBox(height: Styles.xlSpacing),
-          const FocusChart(),
-          const SizedBox(height: Styles.xlSpacing),
-          UpcomingTasks(
-            sectionTitle: context.l10n.tasks,
-            taskLength: 3,
+          ListView(
+            padding: const EdgeInsets.fromLTRB(Styles.xlPadding, Styles.smPadding, Styles.xlPadding, Styles.xlPadding),
+            children: [
+              _buildTabBar(),
+              const SizedBox(height: Styles.xlSpacing),
+              const FocusChart(),
+              const SizedBox(height: Styles.xlSpacing),
+              UpcomingTasks(
+                sectionTitle: context.l10n.tasks,
+                taskLength: 3,
+              ),
+              const SizedBox(height: Styles.xxxlSpacing),
+            ],
           ),
-          const SizedBox(height: Styles.xxxlSpacing),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: Styles.smPadding, horizontal: Styles.xlPadding),
+              child: CustomButton(
+                buttonText: 'Go to Timer',
+                minHeight: 48,
+                onPressed: () {
+                  context.router.push(const TimerRoute());
+                },
+              ),
+            ),
+          ),
         ],
       ),
     );

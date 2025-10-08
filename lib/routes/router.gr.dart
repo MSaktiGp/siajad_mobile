@@ -267,6 +267,22 @@ class StudyPreferencesRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [TimerPage]
+class TimerRoute extends PageRouteInfo<void> {
+  const TimerRoute({List<PageRouteInfo>? children})
+    : super(TimerRoute.name, initialChildren: children);
+
+  static const String name = 'TimerRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const TimerPage();
+    },
+  );
+}
+
+/// generated route for
 /// [VerificationSuccessPage]
 class VerificationSuccessRoute extends PageRouteInfo<void> {
   const VerificationSuccessRoute({List<PageRouteInfo>? children})
