@@ -101,5 +101,11 @@
   "majorDepartmentHint": "Enter major / department",
   "currentSemester": "Current Semester",
   "currentSemesterHint": "Select semester",
-  "saveChanges": "Save Changes"
+  "saveChanges": "Save Changes",
+  "pomodoroSessions": "Pomodoro Sessions",
+  "pomodoroSessionsHint": "Select pomodoro sessions",
+  "breakTimePreference": "Break Time Preference",
+  "breakTimePreferenceHint": "Select break time preference",
+  "focusMode": "Focus Mode",
+  "focusModeHint": "Enable Pomodoro for this task"
 }

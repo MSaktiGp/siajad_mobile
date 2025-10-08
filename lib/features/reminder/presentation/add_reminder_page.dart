@@ -5,9 +5,9 @@ import 'package:siajad_mobile/core/styles.dart';
 import 'package:siajad_mobile/l10n/l10n.dart';
 import 'package:siajad_mobile/util/extensions.dart';
 import 'package:siajad_mobile/util/validator.dart';
-import 'package:siajad_mobile/widgets/custom_appbar_divider.dart';
 import 'package:siajad_mobile/widgets/custom_button.dart';
 import 'package:siajad_mobile/widgets/custom_dropdown_field.dart';
+import 'package:siajad_mobile/widgets/custom_step_counter.dart';
 import 'package:siajad_mobile/widgets/custom_text_field.dart';
 
 @RoutePage()
@@ -30,6 +30,7 @@ class _AddReminderPageState extends State<AddReminderPage> {
   String? _selectedRepeat;
   DateTime? _dueDate;
   TimeOfDay? _dueTime;
+  int _completedStep = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +60,7 @@ class _AddReminderPageState extends State<AddReminderPage> {
       ),
       body: Column(
         children: [
-          const CustomAppbarDivider(),
+          CustomStepCounter(stepLength: 2, completedStep: _completedStep),
           Expanded(
             child: Form(
               key: _formKey,
