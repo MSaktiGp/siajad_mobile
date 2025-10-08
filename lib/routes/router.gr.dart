@@ -43,6 +43,22 @@ class AddTasksRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [AiPreferencesPage]
+class AiPreferencesRoute extends PageRouteInfo<void> {
+  const AiPreferencesRoute({List<PageRouteInfo>? children})
+    : super(AiPreferencesRoute.name, initialChildren: children);
+
+  static const String name = 'AiPreferencesRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const AiPreferencesPage();
+    },
+  );
+}
+
+/// generated route for
 /// [CalendarPage]
 class CalendarRoute extends PageRouteInfo<void> {
   const CalendarRoute({List<PageRouteInfo>? children})
@@ -230,6 +246,22 @@ class SplashRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const SplashPage();
+    },
+  );
+}
+
+/// generated route for
+/// [StudyPreferencesPage]
+class StudyPreferencesRoute extends PageRouteInfo<void> {
+  const StudyPreferencesRoute({List<PageRouteInfo>? children})
+    : super(StudyPreferencesRoute.name, initialChildren: children);
+
+  static const String name = 'StudyPreferencesRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const StudyPreferencesPage();
     },
   );
 }

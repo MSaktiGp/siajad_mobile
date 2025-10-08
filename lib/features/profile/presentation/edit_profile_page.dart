@@ -7,7 +7,6 @@ import 'package:siajad_mobile/util/extensions.dart';
 import 'package:siajad_mobile/widgets/custom_button.dart';
 import 'package:siajad_mobile/widgets/custom_dropdown_field.dart';
 import 'package:siajad_mobile/widgets/custom_text_field.dart';
-import 'package:sizer/sizer.dart';
 
 @RoutePage()
 class EditProfilePage extends StatefulWidget {
@@ -136,118 +135,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
           ],
         ),
       ),
-    );
-  }
-
-  Widget _buildProfile() {
-    return Column(
-      spacing: Styles.lgSpacing,
-      children: [
-        Container(
-          width: 36.w,
-          height: 36.w,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: ColorValues.primary50.withAlpha(48),
-            border: Border.all(color: ColorValues.primary70, width: 2)
-          ),
-        ),
-        CustomButton(
-          buttonText: context.l10n.editProfile,
-          isWrapped: true,
-          minHeight: 40,
-          onPressed: () {},
-        ),
-      ],
-    );
-  }
-
-  Widget _buildMenus() {
-    return Column(
-      spacing: Styles.lgSpacing,
-      children: [
-        _buildMenuItem(
-          title: context.l10n.studyHabits,
-          desc: context.l10n.studyHabitsDesc,
-          icon: Icons.show_chart_rounded,
-          onTap: () {},
-        ),
-        _buildMenuItem(
-          title: context.l10n.goalsAndAiPreferences,
-          desc: context.l10n.goalsAndAiPreferencesDesc,
-          icon: Icons.help_outline,
-          onTap: () {},
-        ),
-        _buildMenuItem(
-          title: context.l10n.changePassword,
-          icon: Icons.key,
-          onTap: () {},
-        ),
-      ],
-    );
-  }
-
-  Widget _buildMenuItem({required String title, required IconData icon, String? desc, required VoidCallback onTap}){
-    return Container(
-      padding: const EdgeInsets.all(Styles.smPadding),
-      decoration: BoxDecoration(
-        color: ColorValues.white,
-        borderRadius: BorderRadius.circular(Styles.mdRadius),
-        boxShadow: [
-          BoxShadow(
-            color: ColorValues.primary50.withAlpha(15),
-            blurRadius: 10,
-            offset: const Offset(4, 4),
-          )
-        ]
-      ),
-      child: Row(
-        children: [
-          Icon(
-            icon,
-            size: Styles.mdIcon,
-            color: ColorValues.primary50,
-          ),
-          const SizedBox(width: Styles.smSpacing),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: context.textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w600
-                  ),
-                ),
-                if (desc != null)
-                  Text(
-                    desc,
-                    style: context.textTheme.labelSmall?.copyWith(
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(width: Styles.xxsSpacing),
-          const Icon(
-            Icons.chevron_right_rounded,
-            size: Styles.xlIcon,
-            color: Colors.black,
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildLogout() {
-    return CustomButton(
-      buttonText: context.l10n.logout,
-      isWrapped: true,
-      minHeight: 40,
-      backgroundColor: ColorValues.danger70,
-      borderColor: ColorValues.danger70,
-      onPressed: () {},
     );
   }
 }
