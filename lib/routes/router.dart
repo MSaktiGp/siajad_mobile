@@ -78,5 +78,10 @@ class AppRouter extends RootStackRouter {
       path: '/edit-profile',
       transitionsBuilder: TransitionsBuilders.fadeIn,
     ),
+    CustomRoute<void>(
+      page: OnboardingRoute.page,
+      path: '/onboarding',
+      transitionsBuilder: TransitionsBuilders.fadeIn,
+    ),
   ];
 }
