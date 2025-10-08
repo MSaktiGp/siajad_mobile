@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:siajad_mobile/core/color_values.dart';
 import 'package:siajad_mobile/core/styles.dart';
+import 'package:siajad_mobile/util/extensions.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
 class FocusChart extends StatelessWidget {
@@ -38,35 +39,36 @@ class FocusChart extends StatelessWidget {
           dateFormat: DateFormat('dd/MM'),
           intervalType: DateTimeIntervalType.days,
           interval: 1,
+          labelRotation: -12,
           majorGridLines: const MajorGridLines(width: 0),
           axisLine: const AxisLine(width: 0),
           majorTickLines: const MajorTickLines(size: 0),
-          labelStyle: const TextStyle(
-            color: Color(0xFF9E9E9E),
-            fontSize: 12,
+          labelStyle: context.textTheme.labelLarge?.copyWith(
+            color: ColorValues.base70,
           ),
         ),
         primaryYAxis: NumericAxis(
           minimum: 0,
           maximum: 10,
           interval: 1.5,
-          majorGridLines: const MajorGridLines(
+          majorGridLines: MajorGridLines(
             width: 1,
-            color: Color(0xFFF5F5F5),
+            color: ColorValues.black.withAlpha(5),
           ),
           axisLine: const AxisLine(width: 0),
           majorTickLines: const MajorTickLines(size: 0),
           labelFormat: '{value}h{value}m',
-          labelStyle: const TextStyle(
-            color: Color(0xFF9E9E9E),
-            fontSize: 12,
+          labelStyle: context.textTheme.labelLarge?.copyWith(
+            color: ColorValues.base70,
           ),
           axisLabelFormatter: (AxisLabelRenderDetails args) {
             int hours = args.value.toInt();
             int minutes = ((args.value - hours) * 60).toInt();
             return ChartAxisLabel(
               '${hours}h${minutes.toString().padLeft(2, '0')}m',
-              const TextStyle(color: Color(0xFF9E9E9E), fontSize: 12),
+              context.textTheme.labelLarge?.copyWith(
+                color: ColorValues.base70,
+              ),
             );
           },
         ),
@@ -80,28 +82,15 @@ class FocusChart extends StatelessWidget {
             ],
             xValueMapper: (ChartData data, _) => data.date,
             yValueMapper: (ChartData data, _) => data.value,
-            color: const Color(0xFFD6E9F0),
+            color: ColorValues.primary50.withAlpha(48),
             borderWidth: 0,
           ),
-          // Line series
           LineSeries<ChartData, DateTime>(
             dataSource: chartData,
             xValueMapper: (ChartData data, _) => data.date,
             yValueMapper: (ChartData data, _) => data.value,
-            color: const Color(0xFF1A5F7A),
+            color: ColorValues.primary70,
             width: 3,
-            markerSettings: const MarkerSettings(
-              isVisible: true,
-              shape: DataMarkerType.circle,
-              color: Colors.white,
-              borderColor: Color(0xFF1A5F7A),
-              borderWidth: 3,
-              width: 12,
-              height: 12,
-            ),
-            dataLabelSettings: const DataLabelSettings(
-              isVisible: false,
-            ),
           ),
         ],
       ),
