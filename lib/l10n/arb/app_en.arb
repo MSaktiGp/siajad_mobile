@@ -107,5 +107,11 @@
   "breakTimePreference": "Break Time Preference",
   "breakTimePreferenceHint": "Select break time preference",
   "focusMode": "Focus Mode",
-  "focusModeHint": "Enable Pomodoro for this task"
+  "focusModeHint": "Enable Pomodoro for this task",
+  "pushNotification": "Push Notification",
+  "pushNotificationHint": "Immediately appear on the smartphone screen",
+  "emailReminder": "Email Reminder",
+  "emailReminderHint": "reminders are sent via email to the address associated with the user account.",
+  "soundAlert": "Sound Alert",
+  "soundAlertHint": "Sound notification (short alarm)"
 }

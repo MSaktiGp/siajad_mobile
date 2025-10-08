@@ -8,6 +8,7 @@ import 'package:siajad_mobile/util/validator.dart';
 import 'package:siajad_mobile/widgets/custom_button.dart';
 import 'package:siajad_mobile/widgets/custom_dropdown_field.dart';
 import 'package:siajad_mobile/widgets/custom_step_counter.dart';
+import 'package:siajad_mobile/widgets/custom_switch_card.dart';
 import 'package:siajad_mobile/widgets/custom_text_field.dart';
 
 @RoutePage()
@@ -19,7 +20,8 @@ class AddReminderPage extends StatefulWidget {
 }
 
 class _AddReminderPageState extends State<AddReminderPage> {
-  final _formKey = GlobalKey<FormState>();
+  final _formKey1 = GlobalKey<FormState>();
+  final _formKey2 = GlobalKey<FormState>();
   final TextEditingController _titleController = TextEditingController();
   final TextEditingController _lecturerController = TextEditingController();
   final TextEditingController _placeController = TextEditingController();
@@ -30,6 +32,9 @@ class _AddReminderPageState extends State<AddReminderPage> {
   String? _selectedRepeat;
   DateTime? _dueDate;
   TimeOfDay? _dueTime;
+  bool _hasPushNotification = false;
+  bool _hasEmailReminder = false;
+  bool _hasSoundAlert = false;
   int _completedStep = 0;
 
   @override
@@ -62,14 +67,14 @@ class _AddReminderPageState extends State<AddReminderPage> {
         children: [
           CustomStepCounter(stepLength: 2, completedStep: _completedStep),
           Expanded(
-            child: Form(
-              key: _formKey,
-              child: Stack(
-                children: [
-                  ListView(
-                    padding: const EdgeInsets.all(Styles.xlPadding),
-                    children: [
-                      Column(
+            child: Stack(
+              children: [
+                ListView(
+                  padding: const EdgeInsets.all(Styles.xlPadding),
+                  children: [
+                    if (_completedStep == 0) Form(
+                      key: _formKey1,
+                      child: Column(
                         mainAxisSize: MainAxisSize.min,
                         spacing: Styles.mdSpacing,
                         children: [
@@ -103,22 +108,66 @@ class _AddReminderPageState extends State<AddReminderPage> {
                           _buildTimeField(),
                         ],
                       ),
-                      const SizedBox(height: Styles.xxxlSpacing),
-                    ],
-                  ),
-                  Align(
-                    alignment: Alignment.bottomCenter,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: Styles.smPadding, horizontal: Styles.xlPadding),
-                      child: CustomButton(
-                        buttonText: context.l10n.next,
-                        minHeight: 48,
-                        onPressed: () {},
+                    ) else Form(
+                      key: _formKey2,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: Styles.mdSpacing,
+                        children: [
+                          CustomSwitchCard(
+                            label: context.l10n.pushNotification,
+                            desc: context.l10n.pushNotificationHint,
+                            value: _hasPushNotification,
+                            onChanged: (v) {
+                              setState(() {
+                                _hasPushNotification = v;
+                              });
+                            },
+                          ),
+                          CustomSwitchCard(
+                            label: context.l10n.emailReminder,
+                            desc: context.l10n.emailReminderHint,
+                            value: _hasEmailReminder,
+                            onChanged: (v) {
+                              setState(() {
+                                _hasEmailReminder = v;
+                              });
+                            },
+                          ),
+                          CustomSwitchCard(
+                            label: context.l10n.soundAlert,
+                            desc: context.l10n.soundAlertHint,
+                            value: _hasSoundAlert,
+                            onChanged: (v) {
+                              setState(() {
+                                _hasSoundAlert = v;
+                              });
+                            },
+                          ),
+                        ],
                       ),
                     ),
+                    const SizedBox(height: Styles.xxxlSpacing),
+                  ],
+                ),
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: Styles.smPadding, horizontal: Styles.xlPadding),
+                    child: CustomButton(
+                      buttonText: context.l10n.next,
+                      minHeight: 48,
+                      onPressed: () {
+                        if (_completedStep == 0) {
+                          setState(() {
+                            _completedStep++;
+                          });
+                        }
+                      },
+                    ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ],
