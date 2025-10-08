@@ -2,8 +2,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:siajad_mobile/core/color_values.dart';
 import 'package:siajad_mobile/core/styles.dart';
 
-class CustomAppbarDivider extends StatelessWidget {
-  const CustomAppbarDivider({super.key, this.hasPadding = true});
+class CustomStepCounter extends StatelessWidget {
+  const CustomStepCounter({super.key, this.hasPadding = true, required this.stepLength, required this.completedStep});
+
+  final int stepLength;
+  final int completedStep;
 
   final bool hasPadding;
 
@@ -17,26 +20,18 @@ class CustomAppbarDivider extends StatelessWidget {
       ),
       child: Row(
         spacing: 36,
-        children: [
-          Expanded(
+        children: List.generate(
+          stepLength,
+          (i) => Expanded(
             child: Container(
               height: 4,
               decoration: BoxDecoration(
-                color: ColorValues.base70,
+                color: i < completedStep ? ColorValues.primary70 :  ColorValues.base70,
                 borderRadius: BorderRadius.circular(4),
               ),
             ),
-          ),
-          Expanded(
-            child: Container(
-              height: 4,
-              decoration: BoxDecoration(
-                color: ColorValues.base70,
-                borderRadius: BorderRadius.circular(4),
-              ),
-            ),
-          ),
-        ],
+          )
+        ),
       ),
     );
   }

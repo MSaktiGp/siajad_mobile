@@ -5,10 +5,11 @@ import 'package:siajad_mobile/core/styles.dart';
 import 'package:siajad_mobile/l10n/l10n.dart';
 import 'package:siajad_mobile/util/extensions.dart';
 import 'package:siajad_mobile/util/validator.dart';
-import 'package:siajad_mobile/widgets/custom_appbar_divider.dart';
 import 'package:siajad_mobile/widgets/custom_attachment_field.dart';
 import 'package:siajad_mobile/widgets/custom_button.dart';
 import 'package:siajad_mobile/widgets/custom_dropdown_field.dart';
+import 'package:siajad_mobile/widgets/custom_step_counter.dart';
+import 'package:siajad_mobile/widgets/custom_switch_card.dart';
 import 'package:siajad_mobile/widgets/custom_text_field.dart';
 
 @RoutePage()
@@ -20,15 +21,20 @@ class AddTasksPage extends StatefulWidget {
 }
 
 class _AddTasksPageState extends State<AddTasksPage> {
-  final _formKey = GlobalKey<FormState>();
+  final _formKey1 = GlobalKey<FormState>();
+  final _formKey2 = GlobalKey<FormState>();
   final TextEditingController _titleController = TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
   final TextEditingController _subjectController = TextEditingController();
   final TextEditingController _dateController = TextEditingController();
   List<DropdownMenuItem<String>> _dummyOptions = [];
+  bool _hasPomodoro = false;
   String? _selectedTaskCategory;
   String? _selectedPriorityLevel;
+  String? _selectedPomodoro;
+  String? _selectedBreak;
   DateTime? _dueDate;
+  int _completedStep = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -58,16 +64,16 @@ class _AddTasksPageState extends State<AddTasksPage> {
       ),
       body: Column(
         children: [
-          const CustomAppbarDivider(),
+          CustomStepCounter(stepLength: 2, completedStep: _completedStep),
           Expanded(
-            child: Form(
-              key: _formKey,
-              child: Stack(
-                children: [
-                  ListView(
-                    padding: const EdgeInsets.all(Styles.xlPadding),
-                    children: [
-                      Column(
+            child: Stack(
+              children: [
+                ListView(
+                  padding: const EdgeInsets.all(Styles.xlPadding),
+                  children: [
+                    if (_completedStep == 0) Form(
+                      key: _formKey1,
+                      child: Column(
                         mainAxisSize: MainAxisSize.min,
                         spacing: Styles.mdSpacing,
                         children: [
@@ -99,25 +105,61 @@ class _AddTasksPageState extends State<AddTasksPage> {
                             hint: context.l10n.priorityLevelHint,
                           ),
                           _buildDateField(),
-                          CustomAttachmentField()
+                          const CustomAttachmentField()
                         ],
                       ),
-                      const SizedBox(height: Styles.xxxlSpacing),
-                    ],
-                  ),
-                  Align(
-                    alignment: Alignment.bottomCenter,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: Styles.smPadding, horizontal: Styles.xlPadding),
-                      child: CustomButton(
-                        buttonText: context.l10n.next,
-                        minHeight: 48,
-                        onPressed: () {},
+                    ) else Form(
+                        key: _formKey2,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          spacing: Styles.mdSpacing,
+                          children: [
+                            CustomSwitchCard(
+                              label: context.l10n.focusMode,
+                              desc: context.l10n.focusModeHint,
+                              value: _hasPomodoro,
+                              onChanged: (v) {
+                                setState(() {
+                                  _hasPomodoro = v;
+                                });
+                              },
+                            ),
+                            CustomDropdownField(
+                              items: _dummyOptions,
+                              value: _selectedPomodoro,
+                              label: context.l10n.pomodoroSessions,
+                              hint: context.l10n.pomodoroSessionsHint,
+                            ),
+                            CustomDropdownField(
+                              items: _dummyOptions,
+                              value: _selectedBreak,
+                              label: context.l10n.breakTimePreference,
+                              hint: context.l10n.breakTimePreferenceHint,
+                            ),
+                          ],
+                        ),
                       ),
+                    const SizedBox(height: Styles.xxxlSpacing),
+                  ],
+                ),
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: Styles.smPadding, horizontal: Styles.xlPadding),
+                    child: CustomButton(
+                      buttonText: context.l10n.next,
+                      minHeight: 48,
+                      onPressed: () {
+                        if (_completedStep == 0) {
+                          setState(() {
+                            _completedStep++;
+                          });
+                        }
+                      },
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ],
