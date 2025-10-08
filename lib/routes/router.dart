@@ -88,5 +88,10 @@ class AppRouter extends RootStackRouter {
       path: '/study-preferences',
       transitionsBuilder: TransitionsBuilders.fadeIn,
     ),
+    CustomRoute<void>(
+      page: AiPreferencesRoute.page,
+      path: '/study-preferences',
+      transitionsBuilder: TransitionsBuilders.fadeIn,
+    ),
   ];
 }

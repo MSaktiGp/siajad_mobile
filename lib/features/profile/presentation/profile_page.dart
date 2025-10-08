@@ -87,7 +87,9 @@ class _ProfilePageState extends State<ProfilePage> {
           title: context.l10n.goalsAndAiPreferences,
           desc: context.l10n.goalsAndAiPreferencesDesc,
           icon: Icons.help_outline,
-          onTap: () {},
+          onTap: () {
+            context.router.push(const AiPreferencesRoute());
+          },
         ),
         _buildMenuItem(
           title: context.l10n.changePassword,
@@ -99,7 +101,7 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   Widget _buildMenuItem({required String title, required IconData icon, String? desc, required VoidCallback onTap}){
-    return GestureDetector(
+    return InkWell(
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.all(Styles.smPadding),

@@ -7,8 +7,6 @@ import 'package:siajad_mobile/util/extensions.dart';
 import 'package:siajad_mobile/widgets/custom_attachment_field.dart';
 import 'package:siajad_mobile/widgets/custom_button.dart';
 import 'package:siajad_mobile/widgets/custom_checkbox_list.dart';
-import 'package:siajad_mobile/widgets/custom_dropdown_field.dart';
-import 'package:siajad_mobile/widgets/custom_text_field.dart';
 
 @RoutePage()
 class StudyPreferencesPage extends StatefulWidget {
