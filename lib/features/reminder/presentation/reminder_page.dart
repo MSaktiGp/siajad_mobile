@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:siajad_mobile/core/async_value.dart';
 import 'package:siajad_mobile/core/color_values.dart';
+import 'package:siajad_mobile/core/db_helper.dart';
 import 'package:siajad_mobile/core/shared_code.dart';
 import 'package:siajad_mobile/core/styles.dart';
 import 'package:siajad_mobile/features/reminder/data/schedule/schedule_model.dart';
@@ -27,10 +28,8 @@ class ReminderPage extends StatefulWidget {
 }
 
 class _ReminderPageState extends State<ReminderPage> {
-  int _selectedTabIndex = 1;
-  DateTime _currentMonth = DateTime.now();
-  DateTime _selectedDate = DateTime.now();
   late final ReminderCubit _cubit = context.read<ReminderCubit>();
+  DateTime _currentMonth = DateTime.now();
 
   @override
   void initState() {
@@ -58,7 +57,13 @@ class _ReminderPageState extends State<ReminderPage> {
                 Styles.xlPadding,
               ),
               children: [
-                _buildTabBar(),
+                BlocBuilder<ReminderCubit, ReminderState>(
+                  buildWhen: (prev, curr) =>
+                  prev.calendarType != curr.calendarType,
+                  builder: (context, state) {
+                    return _buildTabBar();
+                  },
+                ),
                 const SizedBox(height: Styles.xlSpacing),
                 _buildCalendar(),
                 const SizedBox(height: Styles.xlSpacing),
@@ -138,13 +143,24 @@ class _ReminderPageState extends State<ReminderPage> {
   }
 
   Widget _buildTabItem(String title, int index) {
-    final isSelected = _selectedTabIndex == index;
+    final calendarType = _cubit.state.calendarType.maybeMap(
+      orElse: () => CalendarType.week,
+      data: (s) => s.data,
+    );
+    final isSelected =
+        (index == 0 && calendarType == CalendarType.day) ||
+            (index == 1 && calendarType == CalendarType.week) ||
+            (index == 2 && calendarType == CalendarType.month);
     return Expanded(
       child: GestureDetector(
         onTap: () {
-          setState(() {
-            _selectedTabIndex = index;
-          });
+          if (index == 0) {
+            _cubit.changeCalendarType(CalendarType.day);
+          } else if (index == 1) {
+            _cubit.changeCalendarType(CalendarType.week);
+          } else if (index == 2) {
+            _cubit.changeCalendarType(CalendarType.month);
+          }
         },
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: Styles.smPadding),
@@ -186,7 +202,17 @@ class _ReminderPageState extends State<ReminderPage> {
                 _currentMonth.year,
                 _currentMonth.month - 1,
               );
+              _cubit.selectedDate = DateTime(
+                _currentMonth.year,
+                _currentMonth.month,
+                _cubit.selectedDate.day,
+              );
             });
+            final calendarType = _cubit.state.calendarType.maybeMap(
+              orElse: () => CalendarType.week,
+              data: (s) => s.data,
+            );
+            _cubit.getReminders(calendarType: calendarType);
           },
         ),
         Text(
@@ -201,7 +227,17 @@ class _ReminderPageState extends State<ReminderPage> {
                 _currentMonth.year,
                 _currentMonth.month + 1,
               );
+              _cubit.selectedDate = DateTime(
+                _currentMonth.year,
+                _currentMonth.month,
+                _cubit.selectedDate.day,
+              );
             });
+            final calendarType = _cubit.state.calendarType.maybeMap(
+              orElse: () => CalendarType.week,
+              data: (s) => s.data,
+            );
+            _cubit.getReminders(calendarType: calendarType);
           },
         ),
       ],
@@ -228,7 +264,8 @@ class _ReminderPageState extends State<ReminderPage> {
   }
 
   Widget _buildWeekDates() {
-    final now = DateTime.now();
+    var now = DateTime.now();
+    now = DateTime(now.year, _currentMonth.month, now.day);
     final startOfWeek = now.subtract(Duration(days: now.weekday % 7));
 
     return Row(

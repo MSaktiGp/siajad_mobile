@@ -144,7 +144,6 @@ class _CalendarPageState extends State<CalendarPage> {
         (index == 0 && calendarType == CalendarType.day) ||
         (index == 1 && calendarType == CalendarType.week) ||
         (index == 2 && calendarType == CalendarType.month);
-    ;
     return Expanded(
       child: GestureDetector(
         onTap: () {
@@ -196,7 +195,19 @@ class _CalendarPageState extends State<CalendarPage> {
                 _currentMonth.year,
                 _currentMonth.month - 1,
               );
+              _cubit.selectedDate = DateTime(
+                _currentMonth.year,
+                _currentMonth.month,
+                _cubit.selectedDate.day,
+              );
             });
+            final calendarType = _cubit.state.calendarType.maybeMap(
+              orElse: () => CalendarType.week,
+              data: (s) => s.data,
+            );
+            _cubit.getMyCurrentTasks(
+              calendarType: calendarType,
+            );
           },
         ),
         Text(
@@ -211,7 +222,19 @@ class _CalendarPageState extends State<CalendarPage> {
                 _currentMonth.year,
                 _currentMonth.month + 1,
               );
+              _cubit.selectedDate = DateTime(
+                _currentMonth.year,
+                _currentMonth.month,
+                _cubit.selectedDate.day,
+              );
             });
+            final calendarType = _cubit.state.calendarType.maybeMap(
+              orElse: () => CalendarType.week,
+              data: (s) => s.data,
+            );
+            _cubit.getMyCurrentTasks(
+              calendarType: calendarType,
+            );
           },
         ),
       ],
@@ -238,7 +261,8 @@ class _CalendarPageState extends State<CalendarPage> {
   }
 
   Widget _buildWeekDates() {
-    final now = DateTime.now();
+    var now = DateTime.now();
+    now = DateTime(now.year, _currentMonth.month, now.day);
     final startOfWeek = now.subtract(Duration(days: now.weekday % 7));
 
     return Row(

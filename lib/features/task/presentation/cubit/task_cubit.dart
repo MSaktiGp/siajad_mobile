@@ -301,6 +301,8 @@ class TaskCubit extends Cubit<TaskState> {
         );
       }
 
+      logger.d('Fetching tasks from $startDate to $endDate (type: $type)');
+
       final querySnapshot = await db
           .collection(DbHelper.tasks)
           .where('dueDate', isGreaterThanOrEqualTo: Timestamp.fromDate(startDate))
