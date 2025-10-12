@@ -158,8 +158,11 @@ class _LoginPageState extends State<LoginPage> {
               ),
               const Spacer(),
               InkWell(
-                onTap: () {
-                  context.router.navigate(const ForgotPasswordRoute());
+                onTap: () async {
+                  final res = await context.router.push(const ForgotPasswordRoute());
+                  if (res is String) {
+                    context.showSnackBar(message: res);
+                  }
                 },
                 child: Text(
                   context.l10n.forgotPassword,

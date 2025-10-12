@@ -174,5 +174,11 @@
   "fillAllRequiredFields": "Please fill all required fields.",
   "profileUpdated": "Profile updated successfully.",
   "studyHabitsUpdated": "Study habits updated successfully.",
-  "goalsAndPreferencesUpdated": "Goals and AI preferences updated successfully."
+  "goalsAndPreferencesUpdated": "Goals and AI preferences updated successfully.",
+  "resetPasswordSuccess": "Password reset link has been sent to your email.",
+  "save": "Save",
+  "taskAdded": "Task added successfully.",
+  "reminderAdded": "Reminder added successfully.",
+  "confirmation": "Confirmation",
+  "logoutConfirmation": "Are you sure you want to logout?"
 }

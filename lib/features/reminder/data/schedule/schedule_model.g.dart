@@ -8,28 +8,32 @@ part of 'schedule_model.dart';
 
 _ScheduleModel _$ScheduleModelFromJson(Map<String, dynamic> json) =>
     _ScheduleModel(
+      title: json['title'] as String,
+      lecturer: json['lecturer'] as String,
+      place: json['place'] as String,
+      reminderType: json['reminderType'] as String,
+      repeat: json['repeat'] as String,
+      startAt: DateTime.parse(json['startAt'] as String),
+      endAt: DateTime.parse(json['endAt'] as String),
+      remindAt: DateTime.parse(json['remindAt'] as String),
       id: json['id'] as String?,
-      subject: json['subject'] as String,
-      lecturer: json['lecturer'] == null
-          ? null
-          : UserModel.fromJson(json['lecturer'] as Map<String, dynamic>),
-      location: json['location'] as String?,
-      reminderType: json['reminderType'] as String?,
-      repeatType: json['repeatType'] as String?,
-      startTime: DateTime.parse(json['startTime'] as String),
-      endTime: json['endTime'] == null
-          ? null
-          : DateTime.parse(json['endTime'] as String),
+      pushNotification: json['pushNotification'] as bool? ?? false,
+      emailReminder: json['emailReminder'] as bool? ?? false,
+      soundAlert: json['soundAlert'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$ScheduleModelToJson(_ScheduleModel instance) =>
     <String, dynamic>{
-      'id': instance.id,
-      'subject': instance.subject,
+      'title': instance.title,
       'lecturer': instance.lecturer,
-      'location': instance.location,
+      'place': instance.place,
       'reminderType': instance.reminderType,
-      'repeatType': instance.repeatType,
-      'startTime': instance.startTime.toIso8601String(),
-      'endTime': instance.endTime?.toIso8601String(),
+      'repeat': instance.repeat,
+      'startAt': instance.startAt.toIso8601String(),
+      'endAt': instance.endAt.toIso8601String(),
+      'remindAt': instance.remindAt.toIso8601String(),
+      'id': instance.id,
+      'pushNotification': instance.pushNotification,
+      'emailReminder': instance.emailReminder,
+      'soundAlert': instance.soundAlert,
     };

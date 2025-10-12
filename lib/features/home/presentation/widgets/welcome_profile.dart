@@ -19,39 +19,52 @@ class WelcomeProfile extends StatefulWidget {
 class _WelcomeProfileState extends State<WelcomeProfile> {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-          vertical: Styles.lgPadding, horizontal: Styles.xlPadding),
-      decoration: BoxDecoration(
-        color: ColorValues.white,
-        borderRadius: const BorderRadius.only(
-          bottomLeft: Radius.circular(Styles.xlRadius),
-          bottomRight: Radius.circular(Styles.xlRadius),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: ColorValues.black.withAlpha(25),
-            blurRadius: 4,
-            offset: const Offset(0, 4),
+    return BlocBuilder<AuthCubit, AuthState>(
+      buildWhen: (prev, curr) => prev.user != curr.user,
+      builder: (context, state) {
+        final user = state.user.maybeMap(
+          orElse: () => null,
+          data: (s) => s.data,
+        );
+        if (user == null) {
+          return const CircularProgressIndicator();
+        }
+        final imageUrl = user.imageUrl;
+        ;
+        return Container(
+          padding: const EdgeInsets.symmetric(
+            vertical: Styles.lgPadding,
+            horizontal: Styles.xlPadding,
           ),
-        ],
-      ),
-      child: Row(
-        spacing: Styles.smSpacing,
-        children: [
-          CircleAvatar(
-            radius: Styles.xxlRadius,
-            backgroundColor: ColorValues.primary50.withAlpha(48),
+          decoration: BoxDecoration(
+            color: ColorValues.white,
+            borderRadius: const BorderRadius.only(
+              bottomLeft: Radius.circular(Styles.xlRadius),
+              bottomRight: Radius.circular(Styles.xlRadius),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: ColorValues.black.withAlpha(25),
+                blurRadius: 4,
+                offset: const Offset(0, 4),
+              ),
+            ],
           ),
-          Expanded(
-            child: BlocBuilder<AuthCubit, AuthState>(
-              buildWhen: (prev, curr) => prev.user != curr.user,
-              builder: (context, state) {
-                final user = state.user.maybeMap(orElse: () => null, data: (s) => s.data);
-                if (user == null) {
-                  return const CircularProgressIndicator();
-                }
-                return Column(
+          child: Row(
+            spacing: Styles.smSpacing,
+            children: [
+              CircleAvatar(
+                radius: Styles.xxlRadius,
+                backgroundColor: ColorValues.primary50.withAlpha(48),
+                backgroundImage: imageUrl != null
+                    ? NetworkImage(imageUrl)
+                    : null,
+                child: imageUrl == null
+                    ? const Icon(Icons.person, color: ColorValues.primary50)
+                    : null,
+              ),
+              Expanded(
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: Styles.xxsSpacing,
                   children: [
@@ -70,20 +83,20 @@ class _WelcomeProfileState extends State<WelcomeProfile> {
                       ),
                     ),
                   ],
-                );
-              },
-            ),
+                ),
+              ),
+              InkWell(
+                onTap: () {},
+                child: const Icon(
+                  IconsaxPlusLinear.notification,
+                  size: Styles.lgIcon,
+                  color: ColorValues.primary50,
+                ),
+              ),
+            ],
           ),
-          InkWell(
-            onTap: () {},
-            child: const Icon(
-              IconsaxPlusLinear.notification,
-              size: Styles.lgIcon,
-              color: ColorValues.primary50,
-            ),
-          )
-        ],
-      ),
+        );
+      },
     );
   }
 }

@@ -4,8 +4,10 @@ import 'dart:developer';
 import 'package:bloc/bloc.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:siajad_mobile/firebase_options.dart';
 import 'package:siajad_mobile/injector/injector.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AppBlocObserver extends BlocObserver {
   const AppBlocObserver();
@@ -36,5 +38,12 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   );
   Injector.init();
   await Injector.instance.allReady();
+  await dotenv.load();
+  final supabaseUrl = dotenv.get('SUPABASE_URL');
+  final supabaseAnon = dotenv.get('SUPABASE_ANON_KEY');
+  await Supabase.initialize(
+    url: supabaseUrl,
+    anonKey: supabaseAnon,
+  );
   runApp(await builder());
 }

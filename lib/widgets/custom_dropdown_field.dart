@@ -124,7 +124,7 @@ class _CustomDropdownFieldState<T> extends State<CustomDropdownField<T>> {
               fontWeight: FontWeight.w500,
             ),
             filled: true,
-            fillColor: Colors.white,
+            fillColor: widget.readOnly ? ColorValues.base50 : Colors.white,
             border: _getBorder(),
             isDense: widget.isDense,
             focusedBorder: _getBorder(color: ColorValues.primary50),

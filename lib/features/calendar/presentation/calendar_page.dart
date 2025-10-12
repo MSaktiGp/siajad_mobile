@@ -52,8 +52,11 @@ class _CalendarPageState extends State<CalendarPage> {
               child: CustomButton(
                 buttonText: context.l10n.addTasks,
                 minHeight: 48,
-                onPressed: () {
-                  context.router.push(const AddTasksRoute());
+                onPressed: () async {
+                  final res = await context.router.push(const AddTasksRoute());
+                  if (res is String) {
+                    context.showSnackBar(message: res);
+                  }
                 },
               ),
             ),

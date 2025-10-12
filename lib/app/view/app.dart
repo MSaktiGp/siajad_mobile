@@ -5,6 +5,7 @@ import 'package:loader_overlay/loader_overlay.dart';
 import 'package:siajad_mobile/core/app_theme_data.dart';
 import 'package:siajad_mobile/core/color_values.dart';
 import 'package:siajad_mobile/features/authentication/presentation/cubit/auth_cubit.dart';
+import 'package:siajad_mobile/features/task/presentation/cubit/task_cubit.dart';
 import 'package:siajad_mobile/injector/injector.dart';
 import 'package:siajad_mobile/l10n/gen/app_localizations.dart';
 import 'package:siajad_mobile/routes/router.dart';
@@ -20,7 +21,6 @@ class App extends StatefulWidget {
 }
 
 class _AppState extends State<App> {
-
   @override
   Widget build(BuildContext context) {
     return Sizer(
@@ -35,6 +35,9 @@ class _AppState extends State<App> {
             providers: [
               BlocProvider(
                 create: (_) => Injector.instance<AuthCubit>(),
+              ),
+              BlocProvider(
+                create: (_) => Injector.instance<TaskCubit>(),
               ),
             ],
             child: MaterialApp.router(

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ScheduleModel {
 
- String? get id; String get subject; UserModel? get lecturer; String? get location; String? get reminderType; String? get repeatType; DateTime get startTime; DateTime? get endTime;
+ String get title; String get lecturer; String get place; String get reminderType; String get repeat; DateTime get startAt; DateTime get endAt; DateTime get remindAt; String? get id; bool get pushNotification; bool get emailReminder; bool get soundAlert;
 /// Create a copy of ScheduleModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $ScheduleModelCopyWith<ScheduleModel> get copyWith => _$ScheduleModelCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ScheduleModel&&(identical(other.id, id) || other.id == id)&&(identical(other.subject, subject) || other.subject == subject)&&(identical(other.lecturer, lecturer) || other.lecturer == lecturer)&&(identical(other.location, location) || other.location == location)&&(identical(other.reminderType, reminderType) || other.reminderType == reminderType)&&(identical(other.repeatType, repeatType) || other.repeatType == repeatType)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ScheduleModel&&(identical(other.title, title) || other.title == title)&&(identical(other.lecturer, lecturer) || other.lecturer == lecturer)&&(identical(other.place, place) || other.place == place)&&(identical(other.reminderType, reminderType) || other.reminderType == reminderType)&&(identical(other.repeat, repeat) || other.repeat == repeat)&&(identical(other.startAt, startAt) || other.startAt == startAt)&&(identical(other.endAt, endAt) || other.endAt == endAt)&&(identical(other.remindAt, remindAt) || other.remindAt == remindAt)&&(identical(other.id, id) || other.id == id)&&(identical(other.pushNotification, pushNotification) || other.pushNotification == pushNotification)&&(identical(other.emailReminder, emailReminder) || other.emailReminder == emailReminder)&&(identical(other.soundAlert, soundAlert) || other.soundAlert == soundAlert));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,subject,lecturer,location,reminderType,repeatType,startTime,endTime);
+int get hashCode => Object.hash(runtimeType,title,lecturer,place,reminderType,repeat,startAt,endAt,remindAt,id,pushNotification,emailReminder,soundAlert);
 
 @override
 String toString() {
-  return 'ScheduleModel(id: $id, subject: $subject, lecturer: $lecturer, location: $location, reminderType: $reminderType, repeatType: $repeatType, startTime: $startTime, endTime: $endTime)';
+  return 'ScheduleModel(title: $title, lecturer: $lecturer, place: $place, reminderType: $reminderType, repeat: $repeat, startAt: $startAt, endAt: $endAt, remindAt: $remindAt, id: $id, pushNotification: $pushNotification, emailReminder: $emailReminder, soundAlert: $soundAlert)';
 }
 
 
@@ -48,11 +48,11 @@ abstract mixin class $ScheduleModelCopyWith<$Res>  {
   factory $ScheduleModelCopyWith(ScheduleModel value, $Res Function(ScheduleModel) _then) = _$ScheduleModelCopyWithImpl;
 @useResult
 $Res call({
- String? id, String subject, UserModel? lecturer, String? location, String? reminderType, String? repeatType, DateTime startTime, DateTime? endTime
+ String title, String lecturer, String place, String reminderType, String repeat, DateTime startAt, DateTime endAt, DateTime remindAt, String? id, bool pushNotification, bool emailReminder, bool soundAlert
 });
 
 
-$UserModelCopyWith<$Res>? get lecturer;
+
 
 }
 /// @nodoc
@@ -65,32 +65,24 @@ class _$ScheduleModelCopyWithImpl<$Res>
 
 /// Create a copy of ScheduleModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? subject = null,Object? lecturer = freezed,Object? location = freezed,Object? reminderType = freezed,Object? repeatType = freezed,Object? startTime = null,Object? endTime = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? title = null,Object? lecturer = null,Object? place = null,Object? reminderType = null,Object? repeat = null,Object? startAt = null,Object? endAt = null,Object? remindAt = null,Object? id = freezed,Object? pushNotification = null,Object? emailReminder = null,Object? soundAlert = null,}) {
   return _then(_self.copyWith(
-id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String?,subject: null == subject ? _self.subject : subject // ignore: cast_nullable_to_non_nullable
-as String,lecturer: freezed == lecturer ? _self.lecturer : lecturer // ignore: cast_nullable_to_non_nullable
-as UserModel?,location: freezed == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
-as String?,reminderType: freezed == reminderType ? _self.reminderType : reminderType // ignore: cast_nullable_to_non_nullable
-as String?,repeatType: freezed == repeatType ? _self.repeatType : repeatType // ignore: cast_nullable_to_non_nullable
-as String?,startTime: null == startTime ? _self.startTime : startTime // ignore: cast_nullable_to_non_nullable
-as DateTime,endTime: freezed == endTime ? _self.endTime : endTime // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,lecturer: null == lecturer ? _self.lecturer : lecturer // ignore: cast_nullable_to_non_nullable
+as String,place: null == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
+as String,reminderType: null == reminderType ? _self.reminderType : reminderType // ignore: cast_nullable_to_non_nullable
+as String,repeat: null == repeat ? _self.repeat : repeat // ignore: cast_nullable_to_non_nullable
+as String,startAt: null == startAt ? _self.startAt : startAt // ignore: cast_nullable_to_non_nullable
+as DateTime,endAt: null == endAt ? _self.endAt : endAt // ignore: cast_nullable_to_non_nullable
+as DateTime,remindAt: null == remindAt ? _self.remindAt : remindAt // ignore: cast_nullable_to_non_nullable
+as DateTime,id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String?,pushNotification: null == pushNotification ? _self.pushNotification : pushNotification // ignore: cast_nullable_to_non_nullable
+as bool,emailReminder: null == emailReminder ? _self.emailReminder : emailReminder // ignore: cast_nullable_to_non_nullable
+as bool,soundAlert: null == soundAlert ? _self.soundAlert : soundAlert // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
-/// Create a copy of ScheduleModel
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$UserModelCopyWith<$Res>? get lecturer {
-    if (_self.lecturer == null) {
-    return null;
-  }
 
-  return $UserModelCopyWith<$Res>(_self.lecturer!, (value) {
-    return _then(_self.copyWith(lecturer: value));
-  });
-}
 }
 
 
@@ -172,10 +164,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? id,  String subject,  UserModel? lecturer,  String? location,  String? reminderType,  String? repeatType,  DateTime startTime,  DateTime? endTime)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String title,  String lecturer,  String place,  String reminderType,  String repeat,  DateTime startAt,  DateTime endAt,  DateTime remindAt,  String? id,  bool pushNotification,  bool emailReminder,  bool soundAlert)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ScheduleModel() when $default != null:
-return $default(_that.id,_that.subject,_that.lecturer,_that.location,_that.reminderType,_that.repeatType,_that.startTime,_that.endTime);case _:
+return $default(_that.title,_that.lecturer,_that.place,_that.reminderType,_that.repeat,_that.startAt,_that.endAt,_that.remindAt,_that.id,_that.pushNotification,_that.emailReminder,_that.soundAlert);case _:
   return orElse();
 
 }
@@ -193,10 +185,10 @@ return $default(_that.id,_that.subject,_that.lecturer,_that.location,_that.remin
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? id,  String subject,  UserModel? lecturer,  String? location,  String? reminderType,  String? repeatType,  DateTime startTime,  DateTime? endTime)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String title,  String lecturer,  String place,  String reminderType,  String repeat,  DateTime startAt,  DateTime endAt,  DateTime remindAt,  String? id,  bool pushNotification,  bool emailReminder,  bool soundAlert)  $default,) {final _that = this;
 switch (_that) {
 case _ScheduleModel():
-return $default(_that.id,_that.subject,_that.lecturer,_that.location,_that.reminderType,_that.repeatType,_that.startTime,_that.endTime);case _:
+return $default(_that.title,_that.lecturer,_that.place,_that.reminderType,_that.repeat,_that.startAt,_that.endAt,_that.remindAt,_that.id,_that.pushNotification,_that.emailReminder,_that.soundAlert);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -213,10 +205,10 @@ return $default(_that.id,_that.subject,_that.lecturer,_that.location,_that.remin
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? id,  String subject,  UserModel? lecturer,  String? location,  String? reminderType,  String? repeatType,  DateTime startTime,  DateTime? endTime)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String title,  String lecturer,  String place,  String reminderType,  String repeat,  DateTime startAt,  DateTime endAt,  DateTime remindAt,  String? id,  bool pushNotification,  bool emailReminder,  bool soundAlert)?  $default,) {final _that = this;
 switch (_that) {
 case _ScheduleModel() when $default != null:
-return $default(_that.id,_that.subject,_that.lecturer,_that.location,_that.reminderType,_that.repeatType,_that.startTime,_that.endTime);case _:
+return $default(_that.title,_that.lecturer,_that.place,_that.reminderType,_that.repeat,_that.startAt,_that.endAt,_that.remindAt,_that.id,_that.pushNotification,_that.emailReminder,_that.soundAlert);case _:
   return null;
 
 }
@@ -228,17 +220,21 @@ return $default(_that.id,_that.subject,_that.lecturer,_that.location,_that.remin
 @JsonSerializable()
 
 class _ScheduleModel implements ScheduleModel {
-  const _ScheduleModel({this.id, required this.subject, this.lecturer, this.location, this.reminderType, this.repeatType, required this.startTime, required this.endTime});
+  const _ScheduleModel({required this.title, required this.lecturer, required this.place, required this.reminderType, required this.repeat, required this.startAt, required this.endAt, required this.remindAt, this.id, this.pushNotification = false, this.emailReminder = false, this.soundAlert = false});
   factory _ScheduleModel.fromJson(Map<String, dynamic> json) => _$ScheduleModelFromJson(json);
 
+@override final  String title;
+@override final  String lecturer;
+@override final  String place;
+@override final  String reminderType;
+@override final  String repeat;
+@override final  DateTime startAt;
+@override final  DateTime endAt;
+@override final  DateTime remindAt;
 @override final  String? id;
-@override final  String subject;
-@override final  UserModel? lecturer;
-@override final  String? location;
-@override final  String? reminderType;
-@override final  String? repeatType;
-@override final  DateTime startTime;
-@override final  DateTime? endTime;
+@override@JsonKey() final  bool pushNotification;
+@override@JsonKey() final  bool emailReminder;
+@override@JsonKey() final  bool soundAlert;
 
 /// Create a copy of ScheduleModel
 /// with the given fields replaced by the non-null parameter values.
@@ -253,16 +249,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ScheduleModel&&(identical(other.id, id) || other.id == id)&&(identical(other.subject, subject) || other.subject == subject)&&(identical(other.lecturer, lecturer) || other.lecturer == lecturer)&&(identical(other.location, location) || other.location == location)&&(identical(other.reminderType, reminderType) || other.reminderType == reminderType)&&(identical(other.repeatType, repeatType) || other.repeatType == repeatType)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ScheduleModel&&(identical(other.title, title) || other.title == title)&&(identical(other.lecturer, lecturer) || other.lecturer == lecturer)&&(identical(other.place, place) || other.place == place)&&(identical(other.reminderType, reminderType) || other.reminderType == reminderType)&&(identical(other.repeat, repeat) || other.repeat == repeat)&&(identical(other.startAt, startAt) || other.startAt == startAt)&&(identical(other.endAt, endAt) || other.endAt == endAt)&&(identical(other.remindAt, remindAt) || other.remindAt == remindAt)&&(identical(other.id, id) || other.id == id)&&(identical(other.pushNotification, pushNotification) || other.pushNotification == pushNotification)&&(identical(other.emailReminder, emailReminder) || other.emailReminder == emailReminder)&&(identical(other.soundAlert, soundAlert) || other.soundAlert == soundAlert));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,subject,lecturer,location,reminderType,repeatType,startTime,endTime);
+int get hashCode => Object.hash(runtimeType,title,lecturer,place,reminderType,repeat,startAt,endAt,remindAt,id,pushNotification,emailReminder,soundAlert);
 
 @override
 String toString() {
-  return 'ScheduleModel(id: $id, subject: $subject, lecturer: $lecturer, location: $location, reminderType: $reminderType, repeatType: $repeatType, startTime: $startTime, endTime: $endTime)';
+  return 'ScheduleModel(title: $title, lecturer: $lecturer, place: $place, reminderType: $reminderType, repeat: $repeat, startAt: $startAt, endAt: $endAt, remindAt: $remindAt, id: $id, pushNotification: $pushNotification, emailReminder: $emailReminder, soundAlert: $soundAlert)';
 }
 
 
@@ -273,11 +269,11 @@ abstract mixin class _$ScheduleModelCopyWith<$Res> implements $ScheduleModelCopy
   factory _$ScheduleModelCopyWith(_ScheduleModel value, $Res Function(_ScheduleModel) _then) = __$ScheduleModelCopyWithImpl;
 @override @useResult
 $Res call({
- String? id, String subject, UserModel? lecturer, String? location, String? reminderType, String? repeatType, DateTime startTime, DateTime? endTime
+ String title, String lecturer, String place, String reminderType, String repeat, DateTime startAt, DateTime endAt, DateTime remindAt, String? id, bool pushNotification, bool emailReminder, bool soundAlert
 });
 
 
-@override $UserModelCopyWith<$Res>? get lecturer;
+
 
 }
 /// @nodoc
@@ -290,33 +286,25 @@ class __$ScheduleModelCopyWithImpl<$Res>
 
 /// Create a copy of ScheduleModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? subject = null,Object? lecturer = freezed,Object? location = freezed,Object? reminderType = freezed,Object? repeatType = freezed,Object? startTime = null,Object? endTime = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? title = null,Object? lecturer = null,Object? place = null,Object? reminderType = null,Object? repeat = null,Object? startAt = null,Object? endAt = null,Object? remindAt = null,Object? id = freezed,Object? pushNotification = null,Object? emailReminder = null,Object? soundAlert = null,}) {
   return _then(_ScheduleModel(
-id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String?,subject: null == subject ? _self.subject : subject // ignore: cast_nullable_to_non_nullable
-as String,lecturer: freezed == lecturer ? _self.lecturer : lecturer // ignore: cast_nullable_to_non_nullable
-as UserModel?,location: freezed == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
-as String?,reminderType: freezed == reminderType ? _self.reminderType : reminderType // ignore: cast_nullable_to_non_nullable
-as String?,repeatType: freezed == repeatType ? _self.repeatType : repeatType // ignore: cast_nullable_to_non_nullable
-as String?,startTime: null == startTime ? _self.startTime : startTime // ignore: cast_nullable_to_non_nullable
-as DateTime,endTime: freezed == endTime ? _self.endTime : endTime // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,lecturer: null == lecturer ? _self.lecturer : lecturer // ignore: cast_nullable_to_non_nullable
+as String,place: null == place ? _self.place : place // ignore: cast_nullable_to_non_nullable
+as String,reminderType: null == reminderType ? _self.reminderType : reminderType // ignore: cast_nullable_to_non_nullable
+as String,repeat: null == repeat ? _self.repeat : repeat // ignore: cast_nullable_to_non_nullable
+as String,startAt: null == startAt ? _self.startAt : startAt // ignore: cast_nullable_to_non_nullable
+as DateTime,endAt: null == endAt ? _self.endAt : endAt // ignore: cast_nullable_to_non_nullable
+as DateTime,remindAt: null == remindAt ? _self.remindAt : remindAt // ignore: cast_nullable_to_non_nullable
+as DateTime,id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String?,pushNotification: null == pushNotification ? _self.pushNotification : pushNotification // ignore: cast_nullable_to_non_nullable
+as bool,emailReminder: null == emailReminder ? _self.emailReminder : emailReminder // ignore: cast_nullable_to_non_nullable
+as bool,soundAlert: null == soundAlert ? _self.soundAlert : soundAlert // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
-/// Create a copy of ScheduleModel
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$UserModelCopyWith<$Res>? get lecturer {
-    if (_self.lecturer == null) {
-    return null;
-  }
 
-  return $UserModelCopyWith<$Res>(_self.lecturer!, (value) {
-    return _then(_self.copyWith(lecturer: value));
-  });
-}
 }
 
 // dart format on

@@ -1,5 +1,7 @@
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:siajad_mobile/core/color_values.dart';
 import 'package:siajad_mobile/core/styles.dart';
 import 'package:siajad_mobile/l10n/l10n.dart';
@@ -17,20 +19,24 @@ class CustomAttachmentField extends StatefulWidget {
   final String? label;
   final String? message;
   final bool isOptional;
-  final Function(String?)? onFilePicked;
+  final void Function(XFile?)? onFilePicked;
 
   @override
   State<CustomAttachmentField> createState() => _CustomAttachmentFieldState();
 }
 
 class _CustomAttachmentFieldState extends State<CustomAttachmentField> {
-  String? _selectedFileName;
+  XFile? _pickedFile;
 
   void _pickFile() {
-    setState(() {
-      _selectedFileName = 'document.pdf';
+    FilePicker.platform.pickFiles().then((result) {
+      if (result != null && result.files.isNotEmpty) {
+        setState(() {
+          _pickedFile = result.xFiles.first;
+        });
+      }
+      widget.onFilePicked?.call(_pickedFile);
     });
-    widget.onFilePicked?.call(_selectedFileName);
   }
 
   @override
@@ -68,7 +74,9 @@ class _CustomAttachmentFieldState extends State<CustomAttachmentField> {
             child: Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: Styles.smPadding),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: Styles.smPadding,
+                  ),
                   height: double.infinity,
                   decoration: BoxDecoration(
                     color: ColorValues.base60.withAlpha(48),
@@ -94,14 +102,18 @@ class _CustomAttachmentFieldState extends State<CustomAttachmentField> {
                 // File Name Display
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: Styles.smPadding),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: Styles.smPadding,
+                    ),
                     child: Text(
-                      _selectedFileName ?? context.l10n.noFileChosen,
+                      _pickedFile?.name ?? context.l10n.noFileChosen,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: context.textTheme.bodySmall?.copyWith(
-                          fontWeight: FontWeight.w500,
-                          color: _selectedFileName == null ? ColorValues.base70 : ColorValues.text50,
+                        fontWeight: FontWeight.w500,
+                        color: _pickedFile?.name == null
+                            ? ColorValues.base70
+                            : ColorValues.text50,
                       ),
                     ),
                   ),
@@ -110,12 +122,13 @@ class _CustomAttachmentFieldState extends State<CustomAttachmentField> {
             ),
           ),
         ),
-        if (widget.message != null) Text(
-          widget.message!,
-          style: context.textTheme.labelLarge?.copyWith(
-            color: ColorValues.base70,
-          )
-        ),
+        if (widget.message != null)
+          Text(
+            widget.message!,
+            style: context.textTheme.labelLarge?.copyWith(
+              color: ColorValues.base70,
+            ),
+          ),
       ],
     );
   }

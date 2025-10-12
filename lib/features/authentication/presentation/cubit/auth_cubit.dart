@@ -1,13 +1,17 @@
+import 'dart:io';
+
 import 'package:bloc/bloc.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:siajad_mobile/core/async_value.dart';
 import 'package:siajad_mobile/core/db_helper.dart';
 import 'package:siajad_mobile/error/exceptions.dart';
 import 'package:siajad_mobile/features/authentication/data/user/user_model.dart';
 import 'package:siajad_mobile/util/error_util.dart';
 import 'package:siajad_mobile/util/logger.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 part 'auth_state.dart';
 
@@ -315,6 +319,58 @@ class AuthCubit extends Cubit<AuthState> {
         throw Failure('No authenticated user');
       }
     } catch (e) {
+      final message = ErrorUtils.getErrorMessage(e);
+      emit(
+        state.copyWith(
+          user: AsyncValue.error(message),
+        ),
+      );
+    }
+  }
+
+  Future<void> updateProfileImage(XFile file) async {
+    try {
+      emit(
+        state.copyWith(
+          user: const AsyncValue.loading(),
+        ),
+      );
+      final currentUser = auth.currentUser;
+      if (currentUser != null) {
+        // Upload to Supabase Storage
+        final fileName = '${currentUser.uid}.png';
+        final response = await DbHelper.supabaseDb.storage
+            .from(DbHelper.profileBucket)
+            .upload(
+              fileName,
+              File(file.path),
+              fileOptions: const FileOptions(upsert: true),
+            );
+        logger.d('Upload response: $response');
+        final imageUrl = '${DbHelper.baseUrl}/${DbHelper.profileBucket}/$fileName';
+        // Update user document
+        await db.collection(DbHelper.users).doc(currentUser.uid).update({
+          'imageUrl': imageUrl,
+        });
+        final user = await _getUserById(currentUser.uid);
+        if (user != null) {
+          emit(
+            state.copyWith(
+              user: AsyncValue.data(
+                user.copyWith(
+                  isEmailVerified: currentUser.emailVerified,
+                ),
+              ),
+            ),
+          );
+        } else {
+          throw Failure('User not found');
+        }
+      } else {
+        throw Failure('No authenticated user');
+      }
+    } catch (e, s) {
+      logger.e('Update profile image error: $e', stackTrace: s);
       final message = ErrorUtils.getErrorMessage(e);
       emit(
         state.copyWith(

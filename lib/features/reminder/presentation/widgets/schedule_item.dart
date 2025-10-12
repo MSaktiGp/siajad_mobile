@@ -7,7 +7,11 @@ import 'package:siajad_mobile/features/reminder/data/schedule/schedule_model.dar
 import 'package:siajad_mobile/util/extensions.dart';
 
 class ScheduleItem extends StatefulWidget {
-  const ScheduleItem({required this.schedule, this.isHighlighted = false, super.key});
+  const ScheduleItem({
+    required this.schedule,
+    this.isHighlighted = false,
+    super.key,
+  });
 
   final ScheduleModel schedule;
   final bool isHighlighted;
@@ -28,7 +32,7 @@ class _ScheduleItemState extends State<ScheduleItem> {
     }
     super.initState();
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -40,49 +44,59 @@ class _ScheduleItemState extends State<ScheduleItem> {
           spacing: Styles.xsSpacing,
           children: [
             Text(
-              SharedCode.toHHmm(widget.schedule.startTime),
+              SharedCode.toHHmm(widget.schedule.startAt),
               style: context.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
             ),
-            if (widget.schedule.endTime != null) Text(
-              SharedCode.toHHmm(widget.schedule.endTime!),
-              style: context.textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w600,
-                color: ColorValues.base60,
+            if (widget.schedule.endAt != null)
+              Text(
+                SharedCode.toHHmm(widget.schedule.endAt!),
+                style: context.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: ColorValues.base60,
+                ),
               ),
-            ),
-          ]
+          ],
         ),
         Expanded(
           child: Container(
-            padding: const EdgeInsets.fromLTRB(Styles.mdPadding, Styles.smPadding, 0, Styles.smPadding),
+            padding: const EdgeInsets.fromLTRB(
+              Styles.mdPadding,
+              Styles.smPadding,
+              0,
+              Styles.smPadding,
+            ),
             decoration: const BoxDecoration(
-                border: Border(
-                    left: BorderSide(
-                      width: 2,
-                      color: ColorValues.base40,
-                    )
-                )
+              border: Border(
+                left: BorderSide(
+                  width: 2,
+                  color: ColorValues.base40,
+                ),
+              ),
             ),
             child: Container(
-              padding: const EdgeInsets.symmetric(vertical: Styles.xsPadding, horizontal: Styles.lgPadding),
+              padding: const EdgeInsets.symmetric(
+                vertical: Styles.xsPadding,
+                horizontal: Styles.lgPadding,
+              ),
               decoration: BoxDecoration(
                 color: _backgroundColor,
                 borderRadius: BorderRadius.circular(Styles.mdRadius),
                 boxShadow: [
-                  if (!widget.isHighlighted) BoxShadow(
-                    color: ColorValues.primary50.withAlpha(15),
-                    blurRadius: 10,
-                    offset: const Offset(4, 4),
-                  )
-                ]
+                  if (!widget.isHighlighted)
+                    BoxShadow(
+                      color: ColorValues.primary50.withAlpha(15),
+                      blurRadius: 10,
+                      offset: const Offset(4, 4),
+                    ),
+                ],
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    widget.schedule.subject,
+                    widget.schedule.title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: context.textTheme.titleSmall?.copyWith(
@@ -91,7 +105,7 @@ class _ScheduleItemState extends State<ScheduleItem> {
                     ),
                   ),
                   const SizedBox(height: Styles.lgSpacing),
-                  if (widget.schedule.location != null) Row(
+                  Row(
                     spacing: Styles.xsSpacing,
                     children: [
                       Icon(
@@ -101,17 +115,16 @@ class _ScheduleItemState extends State<ScheduleItem> {
                       ),
                       Expanded(
                         child: Text(
-                          widget.schedule.location!,
+                          widget.schedule.place,
                           style: context.textTheme.bodySmall?.copyWith(
-                            color: _contentColor
+                            color: _contentColor,
                           ),
                         ),
                       ),
                     ],
                   ),
-                  if (widget.schedule.location != null && widget.schedule.lecturer != null)
-                    const SizedBox(height: Styles.xsSpacing),
-                  if (widget.schedule.lecturer != null) Row(
+                  const SizedBox(height: Styles.xsSpacing),
+                  Row(
                     spacing: Styles.xsSpacing,
                     children: [
                       CircleAvatar(
@@ -120,9 +133,9 @@ class _ScheduleItemState extends State<ScheduleItem> {
                       ),
                       Expanded(
                         child: Text(
-                          widget.schedule.lecturer!.fullName ?? '-',
+                          widget.schedule.lecturer,
                           style: context.textTheme.bodySmall?.copyWith(
-                            color: _contentColor
+                            color: _contentColor,
                           ),
                         ),
                       ),
@@ -132,7 +145,7 @@ class _ScheduleItemState extends State<ScheduleItem> {
               ),
             ),
           ),
-        )
+        ),
       ],
     );
   }
