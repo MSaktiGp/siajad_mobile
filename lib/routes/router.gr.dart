@@ -171,6 +171,22 @@ class LoginRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [NotVerifiedPage]
+class NotVerifiedRoute extends PageRouteInfo<void> {
+  const NotVerifiedRoute({List<PageRouteInfo>? children})
+    : super(NotVerifiedRoute.name, initialChildren: children);
+
+  static const String name = 'NotVerifiedRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const NotVerifiedPage();
+    },
+  );
+}
+
+/// generated route for
 /// [OnboardingPage]
 class OnboardingRoute extends PageRouteInfo<void> {
   const OnboardingRoute({List<PageRouteInfo>? children})

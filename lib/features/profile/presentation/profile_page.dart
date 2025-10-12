@@ -79,16 +79,22 @@ class _ProfilePageState extends State<ProfilePage> {
           title: context.l10n.studyHabits,
           desc: context.l10n.studyHabitsDesc,
           icon: Icons.show_chart_rounded,
-          onTap: () {
-            context.router.push(const StudyPreferencesRoute());
+          onTap: () async {
+            final res = await context.router.push(const StudyPreferencesRoute());
+            if (res is String) {
+              context.showSnackBar(message: res);
+            }
           },
         ),
         _buildMenuItem(
           title: context.l10n.goalsAndAiPreferences,
           desc: context.l10n.goalsAndAiPreferencesDesc,
           icon: Icons.help_outline,
-          onTap: () {
-            context.router.push(const AiPreferencesRoute());
+          onTap: () async {
+            final res = await context.router.push(const AiPreferencesRoute());
+            if (res is String) {
+              context.showSnackBar(message: res);
+            }
           },
         ),
         _buildMenuItem(

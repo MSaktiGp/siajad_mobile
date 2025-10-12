@@ -120,7 +120,7 @@ class _ScheduleItemState extends State<ScheduleItem> {
                       ),
                       Expanded(
                         child: Text(
-                          widget.schedule.lecturer!.name,
+                          widget.schedule.lecturer!.fullName ?? '-',
                           style: context.textTheme.bodySmall?.copyWith(
                             color: _contentColor
                           ),

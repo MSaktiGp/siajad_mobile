@@ -12,8 +12,11 @@ dependencies:
   auto_route: ^10.1.2
   bloc: ^9.0.0
   cached_network_image: ^3.4.1
+  cloud_firestore: ^6.0.2
   dio: ^5.9.0
   easy_debounce: ^2.0.3
+  firebase_auth: ^6.1.0
+  firebase_core: ^4.1.1
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.1
@@ -26,6 +29,7 @@ dependencies:
   freezed_annotation: ^3.1.0
   get_it: ^8.2.0
   google_fonts: ^6.3.1
+  http: ^1.5.0
   iconsax_plus: ^1.0.0
   intl: ^0.20.2
   json_annotation: ^4.9.0
@@ -53,5 +57,4 @@ flutter:
   assets:
     - assets/
     - assets/authentication/
-    - assets/core/
     - assets/timer/

@@ -32,37 +32,48 @@ class AppRouter extends RootStackRouter {
       transitionsBuilder: TransitionsBuilders.fadeIn,
     ),
     CustomRoute<void>(
+      page: NotVerifiedRoute.page,
+      path: '/not-verified',
+      transitionsBuilder: TransitionsBuilders.fadeIn,
+    ),
+    CustomRoute<void>(
       page: ForgotPasswordRoute.page,
       path: '/forgot-password',
       transitionsBuilder: TransitionsBuilders.fadeIn,
     ),
     CustomRoute<void>(
-        page: DashboardRoute.page,
-        path: '/dashboard',
-        transitionsBuilder: TransitionsBuilders.fadeIn,
-        durationInMilliseconds: 300,
-        children: [
-          CustomRoute<void>(
-              page: HomeRoute.page,
-              path: 'home',
-              transitionsBuilder: TransitionsBuilders.fadeIn),
-          CustomRoute<void>(
-              page: CalendarRoute.page,
-              path: 'calendar',
-              transitionsBuilder: TransitionsBuilders.fadeIn),
-          CustomRoute<void>(
-              page: ReminderRoute.page,
-              path: 'reminder',
-              transitionsBuilder: TransitionsBuilders.fadeIn),
-          CustomRoute<void>(
-              page: FocusRoute.page,
-              path: 'focus',
-              transitionsBuilder: TransitionsBuilders.fadeIn),
-          CustomRoute<void>(
-              page: ProfileRoute.page,
-              path: 'profile',
-              transitionsBuilder: TransitionsBuilders.fadeIn),
-        ]),
+      page: DashboardRoute.page,
+      path: '/dashboard',
+      transitionsBuilder: TransitionsBuilders.fadeIn,
+      durationInMilliseconds: 300,
+      children: [
+        CustomRoute<void>(
+          page: HomeRoute.page,
+          path: 'home',
+          transitionsBuilder: TransitionsBuilders.fadeIn,
+        ),
+        CustomRoute<void>(
+          page: CalendarRoute.page,
+          path: 'calendar',
+          transitionsBuilder: TransitionsBuilders.fadeIn,
+        ),
+        CustomRoute<void>(
+          page: ReminderRoute.page,
+          path: 'reminder',
+          transitionsBuilder: TransitionsBuilders.fadeIn,
+        ),
+        CustomRoute<void>(
+          page: FocusRoute.page,
+          path: 'focus',
+          transitionsBuilder: TransitionsBuilders.fadeIn,
+        ),
+        CustomRoute<void>(
+          page: ProfileRoute.page,
+          path: 'profile',
+          transitionsBuilder: TransitionsBuilders.fadeIn,
+        ),
+      ],
+    ),
     CustomRoute<void>(
       page: AddTasksRoute.page,
       path: '/add-tasks',

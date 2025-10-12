@@ -119,7 +119,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
               fontWeight: FontWeight.w500,
           ),
           filled: true,
-          fillColor: widget.fillColor ?? Colors.white,
+          fillColor: widget.readOnly ? ColorValues.base50 : (widget.fillColor ?? Colors.white),
           border: _getBorder(),
           isDense: widget.isDense,
           focusedBorder: _getBorder(
@@ -128,6 +128,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           enabledBorder: _getBorder(),
           disabledBorder: _getBorder(),
           errorBorder: _getBorder(color: ColorValues.danger50),
+          errorMaxLines: 100,
           focusedErrorBorder: _getBorder(color: ColorValues.danger50),
           prefixIcon: widget.icon == null
               ? null

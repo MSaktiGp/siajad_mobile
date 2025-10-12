@@ -1,10 +1,13 @@
-import 'package:siajad_mobile/core/app_theme_data.dart';
-import 'package:siajad_mobile/core/color_values.dart';
-import 'package:siajad_mobile/l10n/gen/app_localizations.dart';
-import 'package:siajad_mobile/routes/router.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:loader_overlay/loader_overlay.dart';
+import 'package:siajad_mobile/core/app_theme_data.dart';
+import 'package:siajad_mobile/core/color_values.dart';
+import 'package:siajad_mobile/features/authentication/presentation/cubit/auth_cubit.dart';
+import 'package:siajad_mobile/injector/injector.dart';
+import 'package:siajad_mobile/l10n/gen/app_localizations.dart';
+import 'package:siajad_mobile/routes/router.dart';
 import 'package:sizer/sizer.dart';
 
 final appRouter = AppRouter();
@@ -28,13 +31,20 @@ class _AppState extends State<App> {
               color: ColorValues.primary50,
             ),
           ),
-          child: MaterialApp.router(
-            theme: AppThemeData.getTheme(context),
-            routerDelegate: appRouter.delegate(),
-            routeInformationParser: appRouter.defaultRouteParser(),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            debugShowCheckedModeBanner: false,
+          child: MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (_) => Injector.instance<AuthCubit>(),
+              ),
+            ],
+            child: MaterialApp.router(
+              theme: AppThemeData.getTheme(context),
+              routerDelegate: appRouter.delegate(),
+              routeInformationParser: appRouter.defaultRouteParser(),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              debugShowCheckedModeBanner: false,
+            ),
           ),
         );
       },

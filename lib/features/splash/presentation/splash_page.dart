@@ -1,6 +1,9 @@
-
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:loader_overlay/loader_overlay.dart';
+import 'package:siajad_mobile/core/async_value.dart';
 import 'package:siajad_mobile/core/styles.dart';
+import 'package:siajad_mobile/features/authentication/presentation/cubit/auth_cubit.dart';
 import 'package:siajad_mobile/routes/router.dart';
 import 'package:siajad_mobile/util/extensions.dart';
 import 'package:flutter/material.dart';
@@ -14,29 +17,57 @@ class SplashPage extends StatefulWidget {
 }
 
 class _SplashPageState extends State<SplashPage> {
+  late final AuthCubit _cubit = context.read<AuthCubit>();
+
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(seconds: 1), () {
-      context.router.replace(const SignUpRoute());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _cubit.checkSession();
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(Styles.mdPadding),
-        child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                'SiAjad',
-                style: context.textTheme.titleLarge,
-                textAlign: TextAlign.center,
-              ),
-            ],
+    return BlocListener<AuthCubit, AuthState>(
+      bloc: _cubit,
+      listenWhen: (prev, curr) => prev.user != curr.user,
+      listener: (context, state) {
+        state.user.maybeMap(
+          orElse: () {},
+          loading: (_) {
+          },
+          error: (e) {
+            context.showSnackBar(message: e.message, isSuccess: false);
+          },
+          data: (s) {
+            final user = s.data;
+            if (user.isEmailVerified != true) {
+              AutoRouter.of(context).replace(const NotVerifiedRoute());
+            } else {
+              if (user.detail == null) {
+                AutoRouter.of(context).replace(const OnboardingRoute());
+              } else {
+                AutoRouter.of(context).replace(const DashboardRoute());
+              }
+            }
+          },
+        );
+      },
+      child: Scaffold(
+        body: Padding(
+          padding: const EdgeInsets.all(Styles.mdPadding),
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  'SiAjad',
+                  style: context.textTheme.titleLarge,
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
           ),
         ),
       ),
