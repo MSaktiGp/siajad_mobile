@@ -1,5 +1,5 @@
 class Styles {
-  static const double xxxlPadding = 48;
+  static const double xxxlPadding = 40;
   static const double xxlPadding = 32;
   static const double xlPadding = 24;
   static const double lgPadding = 20;

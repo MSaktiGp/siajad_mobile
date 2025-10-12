@@ -44,9 +44,9 @@ class _VerificationSuccessPageState extends State<VerificationSuccessPage> {
                     Text(
                       context.l10n.congratulations,
                       textAlign: TextAlign.center,
-                      style: context.textTheme.headlineMedium?.copyWith(
+                      style: context.textTheme.titleLarge?.copyWith(
                         color: ColorValues.primary50,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 20,
                       ),
                     ),
                     const SizedBox(height: Styles.xxsSpacing),

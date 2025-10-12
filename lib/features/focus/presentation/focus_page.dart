@@ -25,6 +25,18 @@ class _FocusPageState extends State<FocusPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(context.l10n.focus),
+        actions: [
+          GestureDetector(
+            onTap: () {
+              context.router.push(const SettingsFocusRoute());
+            },
+            child: const Icon(
+              Icons.settings_outlined,
+              size: Styles.mdIcon,
+            ),
+          ),
+          const SizedBox(width: Styles.xlPadding),
+        ],
       ),
       body: Stack(
         children: [

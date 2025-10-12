@@ -98,5 +98,10 @@ class AppRouter extends RootStackRouter {
       path: '/timer',
       transitionsBuilder: TransitionsBuilders.fadeIn,
     ),
+    CustomRoute<void>(
+      page: SettingsFocusRoute.page,
+      path: '/settings-focus',
+      transitionsBuilder: TransitionsBuilders.fadeIn,
+    ),
   ];
 }
