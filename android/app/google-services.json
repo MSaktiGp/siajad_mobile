@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "523546296181",
+    "project_id": "siajad-254e9",
+    "storage_bucket": "siajad-254e9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:523546296181:android:12041513a004ee62b01d3c",
+        "android_client_info": {
+          "package_name": "com.siajad.app.siajad_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCjXR6r-OeqwN-7jWLih_29TuOQAhZr4d8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

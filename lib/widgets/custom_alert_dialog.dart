@@ -59,14 +59,14 @@ class CustomAlertDialog extends StatelessWidget {
                     textAlign: TextAlign.center,
                   ),
               const SizedBox(
-                height: Styles.bigSpacing,
+                height: Styles.xlSpacing,
               ),
               Row(
                 children: [
                   if (proceedAction != null) Expanded(child: cancelButton),
                   if (proceedAction != null)
                     const SizedBox(
-                      width: Styles.defaultSpacing,
+                      width: Styles.smSpacing,
                     ),
                   Expanded(child: proceedButton),
                 ],

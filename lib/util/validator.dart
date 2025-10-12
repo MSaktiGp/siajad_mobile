@@ -24,6 +24,23 @@ class Validator {
     return null;
   }
 
+  String? passwordValidator(String? password) {
+    if (password == null || password.trim().isEmpty) {
+      return context.l10n.emptyValidatorMessage;
+    }
+    if (password.length < 8) {
+      return context.l10n.passwordTooShort;
+    }
+    // Weak password check: at least one uppercase, one lowercase, one digit,
+    // and one special character
+    const weakPasswordPattern = r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$';
+    final weakPasswordRegExp = RegExp(weakPasswordPattern);
+    if (!weakPasswordRegExp.hasMatch(password)) {
+      return context.l10n.passwordTooWeak;
+    }
+    return null;
+  }
+
   String? passwordConfirmationValidator(
     String? password,
     String? passwordConfirmation,
