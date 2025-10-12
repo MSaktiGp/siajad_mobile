@@ -14,8 +14,10 @@ class DbHelper {
   static const users = 'users';
   static const info = 'info';
   static const detail = 'detail';
+  static const focus = 'focus';
   static const tasks = 'tasks';
   static const schedules = 'schedules';
+  static const sessions = 'sessions';
 
   // Supabase Buckets
   static const profileBucket = 'profile';
@@ -246,16 +248,3 @@ enum CalendarType {
   month;
 }
 
-enum TimerMode {
-  countdown,
-  countingFromZero;
-
-  String get value {
-    switch (this) {
-      case TimerMode.countdown:
-        return 'countdown';
-      case TimerMode.countingFromZero:
-        return 'countingFromZero';
-    }
-  }
-}

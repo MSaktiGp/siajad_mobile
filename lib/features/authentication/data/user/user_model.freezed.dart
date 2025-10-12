@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$UserModel {
 
- String get username; String get email; String? get fullName; String? get id; String? get imageUrl;@JsonKey(includeFromJson: false, includeToJson: false) DetailModel? get detail;@JsonKey(includeFromJson: false, includeToJson: false) bool? get isEmailVerified;
+ String get username; String get email; String? get fullName; String? get id; String? get imageUrl;@JsonKey(includeFromJson: false, includeToJson: false) DetailModel? get detail;@JsonKey(includeFromJson: false, includeToJson: false) FocusModel? get focus;@JsonKey(includeFromJson: false, includeToJson: false) bool? get isEmailVerified;
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $UserModelCopyWith<UserModel> get copyWith => _$UserModelCopyWithImpl<UserModel>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserModel&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.id, id) || other.id == id)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.detail, detail) || other.detail == detail)&&(identical(other.isEmailVerified, isEmailVerified) || other.isEmailVerified == isEmailVerified));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserModel&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.id, id) || other.id == id)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.detail, detail) || other.detail == detail)&&(identical(other.focus, focus) || other.focus == focus)&&(identical(other.isEmailVerified, isEmailVerified) || other.isEmailVerified == isEmailVerified));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,username,email,fullName,id,imageUrl,detail,isEmailVerified);
+int get hashCode => Object.hash(runtimeType,username,email,fullName,id,imageUrl,detail,focus,isEmailVerified);
 
 @override
 String toString() {
-  return 'UserModel(username: $username, email: $email, fullName: $fullName, id: $id, imageUrl: $imageUrl, detail: $detail, isEmailVerified: $isEmailVerified)';
+  return 'UserModel(username: $username, email: $email, fullName: $fullName, id: $id, imageUrl: $imageUrl, detail: $detail, focus: $focus, isEmailVerified: $isEmailVerified)';
 }
 
 
@@ -48,11 +48,11 @@ abstract mixin class $UserModelCopyWith<$Res>  {
   factory $UserModelCopyWith(UserModel value, $Res Function(UserModel) _then) = _$UserModelCopyWithImpl;
 @useResult
 $Res call({
- String username, String email, String? fullName, String? id, String? imageUrl,@JsonKey(includeFromJson: false, includeToJson: false) DetailModel? detail,@JsonKey(includeFromJson: false, includeToJson: false) bool? isEmailVerified
+ String username, String email, String? fullName, String? id, String? imageUrl,@JsonKey(includeFromJson: false, includeToJson: false) DetailModel? detail,@JsonKey(includeFromJson: false, includeToJson: false) FocusModel? focus,@JsonKey(includeFromJson: false, includeToJson: false) bool? isEmailVerified
 });
 
 
-$DetailModelCopyWith<$Res>? get detail;
+$DetailModelCopyWith<$Res>? get detail;$FocusModelCopyWith<$Res>? get focus;
 
 }
 /// @nodoc
@@ -65,7 +65,7 @@ class _$UserModelCopyWithImpl<$Res>
 
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? username = null,Object? email = null,Object? fullName = freezed,Object? id = freezed,Object? imageUrl = freezed,Object? detail = freezed,Object? isEmailVerified = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? username = null,Object? email = null,Object? fullName = freezed,Object? id = freezed,Object? imageUrl = freezed,Object? detail = freezed,Object? focus = freezed,Object? isEmailVerified = freezed,}) {
   return _then(_self.copyWith(
 username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
@@ -73,7 +73,8 @@ as String,fullName: freezed == fullName ? _self.fullName : fullName // ignore: c
 as String?,id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
 as String?,detail: freezed == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
-as DetailModel?,isEmailVerified: freezed == isEmailVerified ? _self.isEmailVerified : isEmailVerified // ignore: cast_nullable_to_non_nullable
+as DetailModel?,focus: freezed == focus ? _self.focus : focus // ignore: cast_nullable_to_non_nullable
+as FocusModel?,isEmailVerified: freezed == isEmailVerified ? _self.isEmailVerified : isEmailVerified // ignore: cast_nullable_to_non_nullable
 as bool?,
   ));
 }
@@ -88,6 +89,18 @@ $DetailModelCopyWith<$Res>? get detail {
 
   return $DetailModelCopyWith<$Res>(_self.detail!, (value) {
     return _then(_self.copyWith(detail: value));
+  });
+}/// Create a copy of UserModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$FocusModelCopyWith<$Res>? get focus {
+    if (_self.focus == null) {
+    return null;
+  }
+
+  return $FocusModelCopyWith<$Res>(_self.focus!, (value) {
+    return _then(_self.copyWith(focus: value));
   });
 }
 }
@@ -171,10 +184,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String username,  String email,  String? fullName,  String? id,  String? imageUrl, @JsonKey(includeFromJson: false, includeToJson: false)  DetailModel? detail, @JsonKey(includeFromJson: false, includeToJson: false)  bool? isEmailVerified)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String username,  String email,  String? fullName,  String? id,  String? imageUrl, @JsonKey(includeFromJson: false, includeToJson: false)  DetailModel? detail, @JsonKey(includeFromJson: false, includeToJson: false)  FocusModel? focus, @JsonKey(includeFromJson: false, includeToJson: false)  bool? isEmailVerified)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserModel() when $default != null:
-return $default(_that.username,_that.email,_that.fullName,_that.id,_that.imageUrl,_that.detail,_that.isEmailVerified);case _:
+return $default(_that.username,_that.email,_that.fullName,_that.id,_that.imageUrl,_that.detail,_that.focus,_that.isEmailVerified);case _:
   return orElse();
 
 }
@@ -192,10 +205,10 @@ return $default(_that.username,_that.email,_that.fullName,_that.id,_that.imageUr
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String username,  String email,  String? fullName,  String? id,  String? imageUrl, @JsonKey(includeFromJson: false, includeToJson: false)  DetailModel? detail, @JsonKey(includeFromJson: false, includeToJson: false)  bool? isEmailVerified)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String username,  String email,  String? fullName,  String? id,  String? imageUrl, @JsonKey(includeFromJson: false, includeToJson: false)  DetailModel? detail, @JsonKey(includeFromJson: false, includeToJson: false)  FocusModel? focus, @JsonKey(includeFromJson: false, includeToJson: false)  bool? isEmailVerified)  $default,) {final _that = this;
 switch (_that) {
 case _UserModel():
-return $default(_that.username,_that.email,_that.fullName,_that.id,_that.imageUrl,_that.detail,_that.isEmailVerified);case _:
+return $default(_that.username,_that.email,_that.fullName,_that.id,_that.imageUrl,_that.detail,_that.focus,_that.isEmailVerified);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -212,10 +225,10 @@ return $default(_that.username,_that.email,_that.fullName,_that.id,_that.imageUr
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String username,  String email,  String? fullName,  String? id,  String? imageUrl, @JsonKey(includeFromJson: false, includeToJson: false)  DetailModel? detail, @JsonKey(includeFromJson: false, includeToJson: false)  bool? isEmailVerified)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String username,  String email,  String? fullName,  String? id,  String? imageUrl, @JsonKey(includeFromJson: false, includeToJson: false)  DetailModel? detail, @JsonKey(includeFromJson: false, includeToJson: false)  FocusModel? focus, @JsonKey(includeFromJson: false, includeToJson: false)  bool? isEmailVerified)?  $default,) {final _that = this;
 switch (_that) {
 case _UserModel() when $default != null:
-return $default(_that.username,_that.email,_that.fullName,_that.id,_that.imageUrl,_that.detail,_that.isEmailVerified);case _:
+return $default(_that.username,_that.email,_that.fullName,_that.id,_that.imageUrl,_that.detail,_that.focus,_that.isEmailVerified);case _:
   return null;
 
 }
@@ -227,7 +240,7 @@ return $default(_that.username,_that.email,_that.fullName,_that.id,_that.imageUr
 @JsonSerializable()
 
 class _UserModel implements UserModel {
-  const _UserModel({required this.username, required this.email, this.fullName, this.id, this.imageUrl, @JsonKey(includeFromJson: false, includeToJson: false) this.detail, @JsonKey(includeFromJson: false, includeToJson: false) this.isEmailVerified});
+  const _UserModel({required this.username, required this.email, this.fullName, this.id, this.imageUrl, @JsonKey(includeFromJson: false, includeToJson: false) this.detail, @JsonKey(includeFromJson: false, includeToJson: false) this.focus, @JsonKey(includeFromJson: false, includeToJson: false) this.isEmailVerified});
   factory _UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);
 
 @override final  String username;
@@ -236,6 +249,7 @@ class _UserModel implements UserModel {
 @override final  String? id;
 @override final  String? imageUrl;
 @override@JsonKey(includeFromJson: false, includeToJson: false) final  DetailModel? detail;
+@override@JsonKey(includeFromJson: false, includeToJson: false) final  FocusModel? focus;
 @override@JsonKey(includeFromJson: false, includeToJson: false) final  bool? isEmailVerified;
 
 /// Create a copy of UserModel
@@ -251,16 +265,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserModel&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.id, id) || other.id == id)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.detail, detail) || other.detail == detail)&&(identical(other.isEmailVerified, isEmailVerified) || other.isEmailVerified == isEmailVerified));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserModel&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.id, id) || other.id == id)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.detail, detail) || other.detail == detail)&&(identical(other.focus, focus) || other.focus == focus)&&(identical(other.isEmailVerified, isEmailVerified) || other.isEmailVerified == isEmailVerified));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,username,email,fullName,id,imageUrl,detail,isEmailVerified);
+int get hashCode => Object.hash(runtimeType,username,email,fullName,id,imageUrl,detail,focus,isEmailVerified);
 
 @override
 String toString() {
-  return 'UserModel(username: $username, email: $email, fullName: $fullName, id: $id, imageUrl: $imageUrl, detail: $detail, isEmailVerified: $isEmailVerified)';
+  return 'UserModel(username: $username, email: $email, fullName: $fullName, id: $id, imageUrl: $imageUrl, detail: $detail, focus: $focus, isEmailVerified: $isEmailVerified)';
 }
 
 
@@ -271,11 +285,11 @@ abstract mixin class _$UserModelCopyWith<$Res> implements $UserModelCopyWith<$Re
   factory _$UserModelCopyWith(_UserModel value, $Res Function(_UserModel) _then) = __$UserModelCopyWithImpl;
 @override @useResult
 $Res call({
- String username, String email, String? fullName, String? id, String? imageUrl,@JsonKey(includeFromJson: false, includeToJson: false) DetailModel? detail,@JsonKey(includeFromJson: false, includeToJson: false) bool? isEmailVerified
+ String username, String email, String? fullName, String? id, String? imageUrl,@JsonKey(includeFromJson: false, includeToJson: false) DetailModel? detail,@JsonKey(includeFromJson: false, includeToJson: false) FocusModel? focus,@JsonKey(includeFromJson: false, includeToJson: false) bool? isEmailVerified
 });
 
 
-@override $DetailModelCopyWith<$Res>? get detail;
+@override $DetailModelCopyWith<$Res>? get detail;@override $FocusModelCopyWith<$Res>? get focus;
 
 }
 /// @nodoc
@@ -288,7 +302,7 @@ class __$UserModelCopyWithImpl<$Res>
 
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? username = null,Object? email = null,Object? fullName = freezed,Object? id = freezed,Object? imageUrl = freezed,Object? detail = freezed,Object? isEmailVerified = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? username = null,Object? email = null,Object? fullName = freezed,Object? id = freezed,Object? imageUrl = freezed,Object? detail = freezed,Object? focus = freezed,Object? isEmailVerified = freezed,}) {
   return _then(_UserModel(
 username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
@@ -296,7 +310,8 @@ as String,fullName: freezed == fullName ? _self.fullName : fullName // ignore: c
 as String?,id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String?,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
 as String?,detail: freezed == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
-as DetailModel?,isEmailVerified: freezed == isEmailVerified ? _self.isEmailVerified : isEmailVerified // ignore: cast_nullable_to_non_nullable
+as DetailModel?,focus: freezed == focus ? _self.focus : focus // ignore: cast_nullable_to_non_nullable
+as FocusModel?,isEmailVerified: freezed == isEmailVerified ? _self.isEmailVerified : isEmailVerified // ignore: cast_nullable_to_non_nullable
 as bool?,
   ));
 }
@@ -312,6 +327,18 @@ $DetailModelCopyWith<$Res>? get detail {
 
   return $DetailModelCopyWith<$Res>(_self.detail!, (value) {
     return _then(_self.copyWith(detail: value));
+  });
+}/// Create a copy of UserModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$FocusModelCopyWith<$Res>? get focus {
+    if (_self.focus == null) {
+    return null;
+  }
+
+  return $FocusModelCopyWith<$Res>(_self.focus!, (value) {
+    return _then(_self.copyWith(focus: value));
   });
 }
 }

@@ -8,6 +8,7 @@ abstract class AuthState with _$AuthState {
     required AsyncValue<bool> logoutStatus,
     required AsyncValue<bool> forgotPasswordStatus,
     required AsyncValue<bool> verifyEmailStatus,
+    required AsyncValue<bool> settingSaveStatus,
     required AsyncValue<UserModel> user,
   }) = _AuthState;
 }

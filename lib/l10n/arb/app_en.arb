@@ -190,5 +190,6 @@
   "progress": "Progress",
   "openFile": "Open File",
   "editTask": "Edit Task",
-  "schedules": "schedules"
+  "schedules": "schedules",
+  "settingFocusUpdated": "Focus settings updated successfully."
 }

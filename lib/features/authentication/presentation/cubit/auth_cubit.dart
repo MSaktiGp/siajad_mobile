@@ -9,6 +9,7 @@ import 'package:siajad_mobile/core/async_value.dart';
 import 'package:siajad_mobile/core/db_helper.dart';
 import 'package:siajad_mobile/error/exceptions.dart';
 import 'package:siajad_mobile/features/authentication/data/user/user_model.dart';
+import 'package:siajad_mobile/features/focus/data/focus_model.dart';
 import 'package:siajad_mobile/util/error_util.dart';
 import 'package:siajad_mobile/util/logger.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -27,6 +28,7 @@ class AuthCubit extends Cubit<AuthState> {
           forgotPasswordStatus: AsyncValue.initial(),
           user: AsyncValue.initial(),
           verifyEmailStatus: AsyncValue.initial(),
+          settingSaveStatus: AsyncValue.initial(),
         ),
       );
 
@@ -262,6 +264,17 @@ class AuthCubit extends Cubit<AuthState> {
       if (detailData.exists) {
         user = user.copyWith(detail: DetailModel.fromJson(detailData.data()!));
       }
+
+      // Get user's focus
+      final focusData = await db
+          .collection(DbHelper.users)
+          .doc(user.id)
+          .collection(DbHelper.info)
+          .doc(DbHelper.focus)
+          .get();
+      if (focusData.exists) {
+        user = user.copyWith(focus: FocusModel.fromJson(focusData.data()!));
+      }
       return user;
     }
     return null;
@@ -280,6 +293,17 @@ class AuthCubit extends Cubit<AuthState> {
           .get();
       if (detailData.exists) {
         user = user.copyWith(detail: DetailModel.fromJson(detailData.data()!));
+      }
+
+      // Get user's focus
+      final focusData = await db
+          .collection(DbHelper.users)
+          .doc(id)
+          .collection(DbHelper.info)
+          .doc(DbHelper.focus)
+          .get();
+      if (focusData.exists) {
+        user = user.copyWith(focus: FocusModel.fromJson(focusData.data()!));
       }
       return user;
     }
@@ -347,7 +371,8 @@ class AuthCubit extends Cubit<AuthState> {
               fileOptions: const FileOptions(upsert: true),
             );
         logger.d('Upload response: $response');
-        final imageUrl = '${DbHelper.baseUrl}/${DbHelper.profileBucket}/$fileName';
+        final imageUrl =
+            '${DbHelper.baseUrl}/${DbHelper.profileBucket}/$fileName';
         // Update user document
         await db.collection(DbHelper.users).doc(currentUser.uid).update({
           'imageUrl': imageUrl,
@@ -375,6 +400,50 @@ class AuthCubit extends Cubit<AuthState> {
       emit(
         state.copyWith(
           user: AsyncValue.error(message),
+        ),
+      );
+    }
+  }
+
+  Future<void> updateUserFocus(FocusModel focus) async {
+    final user = state.user;
+    try {
+      emit(
+        state.copyWith(
+          user: const AsyncValue.loading(),
+          settingSaveStatus: const AsyncValue.loading(),
+        ),
+      );
+      final currentUser = auth.currentUser;
+      if (currentUser != null) {
+        await db
+            .collection(DbHelper.users)
+            .doc(currentUser.uid)
+            .collection(DbHelper.info)
+            .doc(DbHelper.focus)
+            .set(focus.toJson());
+        final user = await _getUserById(currentUser.uid);
+        if (user != null) {
+          emit(
+            state.copyWith(
+              user: AsyncValue.data(
+                user.copyWith(
+                  isEmailVerified: currentUser.emailVerified,
+                ),
+              ),
+              settingSaveStatus: const AsyncValue.data(true),
+            ),
+          );
+        } else {
+          throw Failure('User not found');
+        }
+      }
+    } catch (e, s) {
+      logger.e('Update focus error: $e', stackTrace: s);
+      final message = ErrorUtils.getErrorMessage(e);
+      emit(
+        state.copyWith(
+          settingSaveStatus: AsyncValue.error(message)
         ),
       );
     }

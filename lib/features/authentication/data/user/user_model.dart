@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:siajad_mobile/features/focus/data/focus_model.dart';
 
 part 'user_model.freezed.dart';
 
@@ -14,6 +15,8 @@ abstract class UserModel with _$UserModel {
     String? imageUrl,
     @JsonKey(includeFromJson: false, includeToJson: false)
     DetailModel? detail,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    FocusModel? focus,
     @JsonKey(includeFromJson: false, includeToJson: false)
     bool? isEmailVerified,
   }) = _UserModel;

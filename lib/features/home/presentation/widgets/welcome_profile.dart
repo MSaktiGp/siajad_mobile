@@ -85,14 +85,14 @@ class _WelcomeProfileState extends State<WelcomeProfile> {
                   ],
                 ),
               ),
-              InkWell(
+              /*InkWell(
                 onTap: () {},
                 child: const Icon(
                   IconsaxPlusLinear.notification,
                   size: Styles.lgIcon,
                   color: ColorValues.primary50,
                 ),
-              ),
+              ),*/
             ],
           ),
         );

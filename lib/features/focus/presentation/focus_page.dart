@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:siajad_mobile/core/async_value.dart';
+import 'package:siajad_mobile/core/db_helper.dart';
 import 'package:siajad_mobile/core/styles.dart';
+import 'package:siajad_mobile/features/focus/presentation/cubit/focus_cubit.dart';
 import 'package:siajad_mobile/features/focus/presentation/widgets/focus_chart.dart';
 import 'package:siajad_mobile/features/task/data/task/task_model.dart';
 import 'package:siajad_mobile/features/task/presentation/cubit/task_cubit.dart';
@@ -23,7 +27,13 @@ class FocusPage extends StatefulWidget {
 }
 
 class _FocusPageState extends State<FocusPage> {
-  int _selectedTabIndex = 1;
+  late final FocusCubit _cubit = context.read<FocusCubit>();
+
+  @override
+  void initState() {
+    _cubit.getCurrentSessions();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,8 +42,11 @@ class _FocusPageState extends State<FocusPage> {
         title: Text(context.l10n.focus),
         actions: [
           GestureDetector(
-            onTap: () {
-              context.router.push(const SettingsFocusRoute());
+            onTap: () async {
+              final res = await context.router.push(const SettingsFocusRoute());
+              if (res is String) {
+                context.showSnackBar(message: res);
+              }
             },
             child: const Icon(
               Icons.settings_outlined,
@@ -43,58 +56,77 @@ class _FocusPageState extends State<FocusPage> {
           const SizedBox(width: Styles.xlPadding),
         ],
       ),
-      body: Stack(
-        children: [
-          ListView(
-            padding: const EdgeInsets.fromLTRB(Styles.xlPadding, Styles.smPadding, Styles.xlPadding, Styles.xlPadding),
-            children: [
-              _buildTabBar(),
-              const SizedBox(height: Styles.xlSpacing),
-              const FocusChart(),
-              const SizedBox(height: Styles.xlSpacing),
-              BlocBuilder<TaskCubit, TaskState>(
-                buildWhen: (prev, curr) =>
-                prev.pendingTasks !=
-                    curr.pendingTasks,
-                builder: (context, state) {
-                  var isLoading = true;
-                  final tasks = state.upcomingTomorrowTasks.maybeMap(
-                    orElse: () {
-                      isLoading = true;
-                      return [generateDummyTask()];
-                    },
-                    data: (s) {
-                      isLoading = false;
-                      return s.data;
-                    },
-                  );
-
-                  return Skeletonizer(
-                    enabled: isLoading,
-                    child: UpcomingTasks(
-                      sectionTitle: context.l10n.tasks,
-                      tasks: tasks,
-                    ),
-                  );
-                },
+      body: RefreshIndicator(
+        onRefresh: () async {
+          unawaited(_cubit.getCurrentSessions());
+          unawaited(context.read<TaskCubit>().getMyUpcomingTomorrowTasks());
+        },
+        child: Stack(
+          children: [
+            ListView(
+              padding: const EdgeInsets.fromLTRB(
+                Styles.xlPadding,
+                Styles.smPadding,
+                Styles.xlPadding,
+                Styles.xlPadding,
               ),
-              const SizedBox(height: Styles.xxxlSpacing),
-            ],
-          ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: Styles.smPadding, horizontal: Styles.xlPadding),
-              child: CustomButton(
-                buttonText: 'Go to Timer',
-                minHeight: 48,
-                onPressed: () {
-                  context.router.push(const TimerRoute());
-                },
+              children: [
+                BlocBuilder<FocusCubit, FocusState>(
+                  buildWhen: (prev, curr) =>
+                      prev.calendarType != curr.calendarType,
+                  builder: (context, state) {
+                    return _buildTabBar();
+                  },
+                ),
+                const SizedBox(height: Styles.xlSpacing),
+                const FocusChart(),
+                const SizedBox(height: Styles.xlSpacing),
+                BlocBuilder<TaskCubit, TaskState>(
+                  buildWhen: (prev, curr) =>
+                      prev.pendingTasks != curr.pendingTasks,
+                  builder: (context, state) {
+                    var isLoading = true;
+                    final tasks = state.upcomingTomorrowTasks.maybeMap(
+                      orElse: () {
+                        isLoading = true;
+                        return [generateDummyTask()];
+                      },
+                      data: (s) {
+                        isLoading = false;
+                        return s.data;
+                      },
+                    );
+
+                    return Skeletonizer(
+                      enabled: isLoading,
+                      child: UpcomingTasks(
+                        sectionTitle: context.l10n.tasks,
+                        tasks: tasks,
+                      ),
+                    );
+                  },
+                ),
+                const SizedBox(height: Styles.xxxlSpacing),
+              ],
+            ),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: Styles.smPadding,
+                  horizontal: Styles.xlPadding,
+                ),
+                child: CustomButton(
+                  buttonText: 'Go to Timer',
+                  minHeight: 48,
+                  onPressed: () {
+                    context.router.push(const TimerRoute());
+                  },
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -117,13 +149,23 @@ class _FocusPageState extends State<FocusPage> {
   }
 
   Widget _buildTabItem(String title, int index) {
-    final isSelected = _selectedTabIndex == index;
+    final calendarType = _cubit.state.calendarType.maybeMap(
+      orElse: () => CalendarType.week,
+      data: (s) => s.data,
+    );
+    final isSelected = (index == 0 && calendarType == CalendarType.day) ||
+        (index == 1 && calendarType == CalendarType.week) ||
+        (index == 2 && calendarType == CalendarType.month);
     return Expanded(
       child: GestureDetector(
         onTap: () {
-          setState(() {
-            _selectedTabIndex = index;
-          });
+          if (index == 0) {
+            _cubit.changeCalendarType(CalendarType.day);
+          } else if (index == 1) {
+            _cubit.changeCalendarType(CalendarType.week);
+          } else if (index == 2) {
+            _cubit.changeCalendarType(CalendarType.month);
+          }
         },
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: Styles.smPadding),
@@ -132,9 +174,9 @@ class _FocusPageState extends State<FocusPage> {
             borderRadius: BorderRadius.circular(Styles.smRadius),
           ),
           child: Text(
-              title,
-              textAlign: TextAlign.center,
-              style: context.textTheme.titleLarge
+            title,
+            textAlign: TextAlign.center,
+            style: context.textTheme.titleLarge,
           ),
         ),
       ),

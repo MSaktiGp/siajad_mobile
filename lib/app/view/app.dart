@@ -5,6 +5,7 @@ import 'package:loader_overlay/loader_overlay.dart';
 import 'package:siajad_mobile/core/app_theme_data.dart';
 import 'package:siajad_mobile/core/color_values.dart';
 import 'package:siajad_mobile/features/authentication/presentation/cubit/auth_cubit.dart';
+import 'package:siajad_mobile/features/focus/presentation/cubit/focus_cubit.dart';
 import 'package:siajad_mobile/features/reminder/presentation/cubit/reminder_cubit.dart';
 import 'package:siajad_mobile/features/task/presentation/cubit/task_cubit.dart';
 import 'package:siajad_mobile/injector/injector.dart';
@@ -42,6 +43,9 @@ class _AppState extends State<App> {
               ),
               BlocProvider(
                 create: (_) => Injector.instance<ReminderCubit>(),
+              ),
+              BlocProvider(
+                create: (_) => Injector.instance<FocusCubit>(),
               ),
             ],
             child: MaterialApp.router(

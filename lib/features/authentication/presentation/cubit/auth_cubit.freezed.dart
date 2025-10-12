@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AuthState {
 
- AsyncValue<bool> get loginStatus; AsyncValue<bool> get registerStatus; AsyncValue<bool> get logoutStatus; AsyncValue<bool> get forgotPasswordStatus; AsyncValue<bool> get verifyEmailStatus; AsyncValue<UserModel> get user;
+ AsyncValue<bool> get loginStatus; AsyncValue<bool> get registerStatus; AsyncValue<bool> get logoutStatus; AsyncValue<bool> get forgotPasswordStatus; AsyncValue<bool> get verifyEmailStatus; AsyncValue<bool> get settingSaveStatus; AsyncValue<UserModel> get user;
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $AuthStateCopyWith<AuthState> get copyWith => _$AuthStateCopyWithImpl<AuthState>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthState&&(identical(other.loginStatus, loginStatus) || other.loginStatus == loginStatus)&&(identical(other.registerStatus, registerStatus) || other.registerStatus == registerStatus)&&(identical(other.logoutStatus, logoutStatus) || other.logoutStatus == logoutStatus)&&(identical(other.forgotPasswordStatus, forgotPasswordStatus) || other.forgotPasswordStatus == forgotPasswordStatus)&&(identical(other.verifyEmailStatus, verifyEmailStatus) || other.verifyEmailStatus == verifyEmailStatus)&&(identical(other.user, user) || other.user == user));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthState&&(identical(other.loginStatus, loginStatus) || other.loginStatus == loginStatus)&&(identical(other.registerStatus, registerStatus) || other.registerStatus == registerStatus)&&(identical(other.logoutStatus, logoutStatus) || other.logoutStatus == logoutStatus)&&(identical(other.forgotPasswordStatus, forgotPasswordStatus) || other.forgotPasswordStatus == forgotPasswordStatus)&&(identical(other.verifyEmailStatus, verifyEmailStatus) || other.verifyEmailStatus == verifyEmailStatus)&&(identical(other.settingSaveStatus, settingSaveStatus) || other.settingSaveStatus == settingSaveStatus)&&(identical(other.user, user) || other.user == user));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,loginStatus,registerStatus,logoutStatus,forgotPasswordStatus,verifyEmailStatus,user);
+int get hashCode => Object.hash(runtimeType,loginStatus,registerStatus,logoutStatus,forgotPasswordStatus,verifyEmailStatus,settingSaveStatus,user);
 
 @override
 String toString() {
-  return 'AuthState(loginStatus: $loginStatus, registerStatus: $registerStatus, logoutStatus: $logoutStatus, forgotPasswordStatus: $forgotPasswordStatus, verifyEmailStatus: $verifyEmailStatus, user: $user)';
+  return 'AuthState(loginStatus: $loginStatus, registerStatus: $registerStatus, logoutStatus: $logoutStatus, forgotPasswordStatus: $forgotPasswordStatus, verifyEmailStatus: $verifyEmailStatus, settingSaveStatus: $settingSaveStatus, user: $user)';
 }
 
 
@@ -45,11 +45,11 @@ abstract mixin class $AuthStateCopyWith<$Res>  {
   factory $AuthStateCopyWith(AuthState value, $Res Function(AuthState) _then) = _$AuthStateCopyWithImpl;
 @useResult
 $Res call({
- AsyncValue<bool> loginStatus, AsyncValue<bool> registerStatus, AsyncValue<bool> logoutStatus, AsyncValue<bool> forgotPasswordStatus, AsyncValue<bool> verifyEmailStatus, AsyncValue<UserModel> user
+ AsyncValue<bool> loginStatus, AsyncValue<bool> registerStatus, AsyncValue<bool> logoutStatus, AsyncValue<bool> forgotPasswordStatus, AsyncValue<bool> verifyEmailStatus, AsyncValue<bool> settingSaveStatus, AsyncValue<UserModel> user
 });
 
 
-$AsyncValueCopyWith<bool, $Res> get loginStatus;$AsyncValueCopyWith<bool, $Res> get registerStatus;$AsyncValueCopyWith<bool, $Res> get logoutStatus;$AsyncValueCopyWith<bool, $Res> get forgotPasswordStatus;$AsyncValueCopyWith<bool, $Res> get verifyEmailStatus;$AsyncValueCopyWith<UserModel, $Res> get user;
+$AsyncValueCopyWith<bool, $Res> get loginStatus;$AsyncValueCopyWith<bool, $Res> get registerStatus;$AsyncValueCopyWith<bool, $Res> get logoutStatus;$AsyncValueCopyWith<bool, $Res> get forgotPasswordStatus;$AsyncValueCopyWith<bool, $Res> get verifyEmailStatus;$AsyncValueCopyWith<bool, $Res> get settingSaveStatus;$AsyncValueCopyWith<UserModel, $Res> get user;
 
 }
 /// @nodoc
@@ -62,13 +62,14 @@ class _$AuthStateCopyWithImpl<$Res>
 
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? loginStatus = null,Object? registerStatus = null,Object? logoutStatus = null,Object? forgotPasswordStatus = null,Object? verifyEmailStatus = null,Object? user = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? loginStatus = null,Object? registerStatus = null,Object? logoutStatus = null,Object? forgotPasswordStatus = null,Object? verifyEmailStatus = null,Object? settingSaveStatus = null,Object? user = null,}) {
   return _then(_self.copyWith(
 loginStatus: null == loginStatus ? _self.loginStatus : loginStatus // ignore: cast_nullable_to_non_nullable
 as AsyncValue<bool>,registerStatus: null == registerStatus ? _self.registerStatus : registerStatus // ignore: cast_nullable_to_non_nullable
 as AsyncValue<bool>,logoutStatus: null == logoutStatus ? _self.logoutStatus : logoutStatus // ignore: cast_nullable_to_non_nullable
 as AsyncValue<bool>,forgotPasswordStatus: null == forgotPasswordStatus ? _self.forgotPasswordStatus : forgotPasswordStatus // ignore: cast_nullable_to_non_nullable
 as AsyncValue<bool>,verifyEmailStatus: null == verifyEmailStatus ? _self.verifyEmailStatus : verifyEmailStatus // ignore: cast_nullable_to_non_nullable
+as AsyncValue<bool>,settingSaveStatus: null == settingSaveStatus ? _self.settingSaveStatus : settingSaveStatus // ignore: cast_nullable_to_non_nullable
 as AsyncValue<bool>,user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
 as AsyncValue<UserModel>,
   ));
@@ -117,6 +118,15 @@ $AsyncValueCopyWith<bool, $Res> get verifyEmailStatus {
   
   return $AsyncValueCopyWith<bool, $Res>(_self.verifyEmailStatus, (value) {
     return _then(_self.copyWith(verifyEmailStatus: value));
+  });
+}/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AsyncValueCopyWith<bool, $Res> get settingSaveStatus {
+  
+  return $AsyncValueCopyWith<bool, $Res>(_self.settingSaveStatus, (value) {
+    return _then(_self.copyWith(settingSaveStatus: value));
   });
 }/// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
@@ -209,10 +219,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AsyncValue<bool> loginStatus,  AsyncValue<bool> registerStatus,  AsyncValue<bool> logoutStatus,  AsyncValue<bool> forgotPasswordStatus,  AsyncValue<bool> verifyEmailStatus,  AsyncValue<UserModel> user)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AsyncValue<bool> loginStatus,  AsyncValue<bool> registerStatus,  AsyncValue<bool> logoutStatus,  AsyncValue<bool> forgotPasswordStatus,  AsyncValue<bool> verifyEmailStatus,  AsyncValue<bool> settingSaveStatus,  AsyncValue<UserModel> user)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AuthState() when $default != null:
-return $default(_that.loginStatus,_that.registerStatus,_that.logoutStatus,_that.forgotPasswordStatus,_that.verifyEmailStatus,_that.user);case _:
+return $default(_that.loginStatus,_that.registerStatus,_that.logoutStatus,_that.forgotPasswordStatus,_that.verifyEmailStatus,_that.settingSaveStatus,_that.user);case _:
   return orElse();
 
 }
@@ -230,10 +240,10 @@ return $default(_that.loginStatus,_that.registerStatus,_that.logoutStatus,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AsyncValue<bool> loginStatus,  AsyncValue<bool> registerStatus,  AsyncValue<bool> logoutStatus,  AsyncValue<bool> forgotPasswordStatus,  AsyncValue<bool> verifyEmailStatus,  AsyncValue<UserModel> user)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AsyncValue<bool> loginStatus,  AsyncValue<bool> registerStatus,  AsyncValue<bool> logoutStatus,  AsyncValue<bool> forgotPasswordStatus,  AsyncValue<bool> verifyEmailStatus,  AsyncValue<bool> settingSaveStatus,  AsyncValue<UserModel> user)  $default,) {final _that = this;
 switch (_that) {
 case _AuthState():
-return $default(_that.loginStatus,_that.registerStatus,_that.logoutStatus,_that.forgotPasswordStatus,_that.verifyEmailStatus,_that.user);case _:
+return $default(_that.loginStatus,_that.registerStatus,_that.logoutStatus,_that.forgotPasswordStatus,_that.verifyEmailStatus,_that.settingSaveStatus,_that.user);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -250,10 +260,10 @@ return $default(_that.loginStatus,_that.registerStatus,_that.logoutStatus,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AsyncValue<bool> loginStatus,  AsyncValue<bool> registerStatus,  AsyncValue<bool> logoutStatus,  AsyncValue<bool> forgotPasswordStatus,  AsyncValue<bool> verifyEmailStatus,  AsyncValue<UserModel> user)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AsyncValue<bool> loginStatus,  AsyncValue<bool> registerStatus,  AsyncValue<bool> logoutStatus,  AsyncValue<bool> forgotPasswordStatus,  AsyncValue<bool> verifyEmailStatus,  AsyncValue<bool> settingSaveStatus,  AsyncValue<UserModel> user)?  $default,) {final _that = this;
 switch (_that) {
 case _AuthState() when $default != null:
-return $default(_that.loginStatus,_that.registerStatus,_that.logoutStatus,_that.forgotPasswordStatus,_that.verifyEmailStatus,_that.user);case _:
+return $default(_that.loginStatus,_that.registerStatus,_that.logoutStatus,_that.forgotPasswordStatus,_that.verifyEmailStatus,_that.settingSaveStatus,_that.user);case _:
   return null;
 
 }
@@ -265,7 +275,7 @@ return $default(_that.loginStatus,_that.registerStatus,_that.logoutStatus,_that.
 
 
 class _AuthState implements AuthState {
-  const _AuthState({required this.loginStatus, required this.registerStatus, required this.logoutStatus, required this.forgotPasswordStatus, required this.verifyEmailStatus, required this.user});
+  const _AuthState({required this.loginStatus, required this.registerStatus, required this.logoutStatus, required this.forgotPasswordStatus, required this.verifyEmailStatus, required this.settingSaveStatus, required this.user});
   
 
 @override final  AsyncValue<bool> loginStatus;
@@ -273,6 +283,7 @@ class _AuthState implements AuthState {
 @override final  AsyncValue<bool> logoutStatus;
 @override final  AsyncValue<bool> forgotPasswordStatus;
 @override final  AsyncValue<bool> verifyEmailStatus;
+@override final  AsyncValue<bool> settingSaveStatus;
 @override final  AsyncValue<UserModel> user;
 
 /// Create a copy of AuthState
@@ -285,16 +296,16 @@ _$AuthStateCopyWith<_AuthState> get copyWith => __$AuthStateCopyWithImpl<_AuthSt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthState&&(identical(other.loginStatus, loginStatus) || other.loginStatus == loginStatus)&&(identical(other.registerStatus, registerStatus) || other.registerStatus == registerStatus)&&(identical(other.logoutStatus, logoutStatus) || other.logoutStatus == logoutStatus)&&(identical(other.forgotPasswordStatus, forgotPasswordStatus) || other.forgotPasswordStatus == forgotPasswordStatus)&&(identical(other.verifyEmailStatus, verifyEmailStatus) || other.verifyEmailStatus == verifyEmailStatus)&&(identical(other.user, user) || other.user == user));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthState&&(identical(other.loginStatus, loginStatus) || other.loginStatus == loginStatus)&&(identical(other.registerStatus, registerStatus) || other.registerStatus == registerStatus)&&(identical(other.logoutStatus, logoutStatus) || other.logoutStatus == logoutStatus)&&(identical(other.forgotPasswordStatus, forgotPasswordStatus) || other.forgotPasswordStatus == forgotPasswordStatus)&&(identical(other.verifyEmailStatus, verifyEmailStatus) || other.verifyEmailStatus == verifyEmailStatus)&&(identical(other.settingSaveStatus, settingSaveStatus) || other.settingSaveStatus == settingSaveStatus)&&(identical(other.user, user) || other.user == user));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,loginStatus,registerStatus,logoutStatus,forgotPasswordStatus,verifyEmailStatus,user);
+int get hashCode => Object.hash(runtimeType,loginStatus,registerStatus,logoutStatus,forgotPasswordStatus,verifyEmailStatus,settingSaveStatus,user);
 
 @override
 String toString() {
-  return 'AuthState(loginStatus: $loginStatus, registerStatus: $registerStatus, logoutStatus: $logoutStatus, forgotPasswordStatus: $forgotPasswordStatus, verifyEmailStatus: $verifyEmailStatus, user: $user)';
+  return 'AuthState(loginStatus: $loginStatus, registerStatus: $registerStatus, logoutStatus: $logoutStatus, forgotPasswordStatus: $forgotPasswordStatus, verifyEmailStatus: $verifyEmailStatus, settingSaveStatus: $settingSaveStatus, user: $user)';
 }
 
 
@@ -305,11 +316,11 @@ abstract mixin class _$AuthStateCopyWith<$Res> implements $AuthStateCopyWith<$Re
   factory _$AuthStateCopyWith(_AuthState value, $Res Function(_AuthState) _then) = __$AuthStateCopyWithImpl;
 @override @useResult
 $Res call({
- AsyncValue<bool> loginStatus, AsyncValue<bool> registerStatus, AsyncValue<bool> logoutStatus, AsyncValue<bool> forgotPasswordStatus, AsyncValue<bool> verifyEmailStatus, AsyncValue<UserModel> user
+ AsyncValue<bool> loginStatus, AsyncValue<bool> registerStatus, AsyncValue<bool> logoutStatus, AsyncValue<bool> forgotPasswordStatus, AsyncValue<bool> verifyEmailStatus, AsyncValue<bool> settingSaveStatus, AsyncValue<UserModel> user
 });
 
 
-@override $AsyncValueCopyWith<bool, $Res> get loginStatus;@override $AsyncValueCopyWith<bool, $Res> get registerStatus;@override $AsyncValueCopyWith<bool, $Res> get logoutStatus;@override $AsyncValueCopyWith<bool, $Res> get forgotPasswordStatus;@override $AsyncValueCopyWith<bool, $Res> get verifyEmailStatus;@override $AsyncValueCopyWith<UserModel, $Res> get user;
+@override $AsyncValueCopyWith<bool, $Res> get loginStatus;@override $AsyncValueCopyWith<bool, $Res> get registerStatus;@override $AsyncValueCopyWith<bool, $Res> get logoutStatus;@override $AsyncValueCopyWith<bool, $Res> get forgotPasswordStatus;@override $AsyncValueCopyWith<bool, $Res> get verifyEmailStatus;@override $AsyncValueCopyWith<bool, $Res> get settingSaveStatus;@override $AsyncValueCopyWith<UserModel, $Res> get user;
 
 }
 /// @nodoc
@@ -322,13 +333,14 @@ class __$AuthStateCopyWithImpl<$Res>
 
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? loginStatus = null,Object? registerStatus = null,Object? logoutStatus = null,Object? forgotPasswordStatus = null,Object? verifyEmailStatus = null,Object? user = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? loginStatus = null,Object? registerStatus = null,Object? logoutStatus = null,Object? forgotPasswordStatus = null,Object? verifyEmailStatus = null,Object? settingSaveStatus = null,Object? user = null,}) {
   return _then(_AuthState(
 loginStatus: null == loginStatus ? _self.loginStatus : loginStatus // ignore: cast_nullable_to_non_nullable
 as AsyncValue<bool>,registerStatus: null == registerStatus ? _self.registerStatus : registerStatus // ignore: cast_nullable_to_non_nullable
 as AsyncValue<bool>,logoutStatus: null == logoutStatus ? _self.logoutStatus : logoutStatus // ignore: cast_nullable_to_non_nullable
 as AsyncValue<bool>,forgotPasswordStatus: null == forgotPasswordStatus ? _self.forgotPasswordStatus : forgotPasswordStatus // ignore: cast_nullable_to_non_nullable
 as AsyncValue<bool>,verifyEmailStatus: null == verifyEmailStatus ? _self.verifyEmailStatus : verifyEmailStatus // ignore: cast_nullable_to_non_nullable
+as AsyncValue<bool>,settingSaveStatus: null == settingSaveStatus ? _self.settingSaveStatus : settingSaveStatus // ignore: cast_nullable_to_non_nullable
 as AsyncValue<bool>,user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
 as AsyncValue<UserModel>,
   ));
@@ -378,6 +390,15 @@ $AsyncValueCopyWith<bool, $Res> get verifyEmailStatus {
   
   return $AsyncValueCopyWith<bool, $Res>(_self.verifyEmailStatus, (value) {
     return _then(_self.copyWith(verifyEmailStatus: value));
+  });
+}/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AsyncValueCopyWith<bool, $Res> get settingSaveStatus {
+  
+  return $AsyncValueCopyWith<bool, $Res>(_self.settingSaveStatus, (value) {
+    return _then(_self.copyWith(settingSaveStatus: value));
   });
 }/// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
