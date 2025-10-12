@@ -32,25 +32,41 @@ class _ReminderPageState extends State<ReminderPage> {
       body: Stack(
         children: [
           ListView(
-            padding: const EdgeInsets.fromLTRB(Styles.xlPadding, Styles.smPadding, Styles.xlPadding, Styles.xlPadding),
+            padding: const EdgeInsets.fromLTRB(
+              Styles.xlPadding,
+              Styles.smPadding,
+              Styles.xlPadding,
+              Styles.xlPadding,
+            ),
             children: [
               _buildTabBar(),
               const SizedBox(height: Styles.xlSpacing),
               _buildCalendar(),
               const SizedBox(height: Styles.xlSpacing),
-              CourseSchedule(sectionTitle: context.l10n.schedule, scheduleLength: 4),
+              CourseSchedule(
+                sectionTitle: context.l10n.schedule,
+                scheduleLength: 4,
+              ),
               const SizedBox(height: Styles.xxxlSpacing),
             ],
           ),
           Align(
             alignment: Alignment.bottomCenter,
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: Styles.smPadding, horizontal: Styles.xlPadding),
+              padding: const EdgeInsets.symmetric(
+                vertical: Styles.smPadding,
+                horizontal: Styles.xlPadding,
+              ),
               child: CustomButton(
                 buttonText: context.l10n.addReminder,
                 minHeight: 48,
-                onPressed: () {
-                  context.router.push(const AddReminderRoute());
+                onPressed: () async {
+                  final res = await context.router.push(
+                    const AddReminderRoute(),
+                  );
+                  if (res is String) {
+                    context.showSnackBar(message: res);
+                  }
                 },
               ),
             ),
@@ -93,9 +109,9 @@ class _ReminderPageState extends State<ReminderPage> {
             borderRadius: BorderRadius.circular(Styles.smRadius),
           ),
           child: Text(
-              title,
-              textAlign: TextAlign.center,
-              style: context.textTheme.titleLarge
+            title,
+            textAlign: TextAlign.center,
+            style: context.textTheme.titleLarge,
           ),
         ),
       ),
@@ -130,8 +146,8 @@ class _ReminderPageState extends State<ReminderPage> {
           },
         ),
         Text(
-            SharedCode.toMMMMyyyy(_currentMonth),
-            style: context.textTheme.titleLarge?.copyWith(fontSize: 20)
+          SharedCode.toMMMMyyyy(_currentMonth),
+          style: context.textTheme.titleLarge?.copyWith(fontSize: 20),
         ),
         IconButton(
           icon: const Icon(Icons.chevron_right),
@@ -159,7 +175,7 @@ class _ReminderPageState extends State<ReminderPage> {
             day,
             textAlign: TextAlign.center,
             style: context.textTheme.bodySmall?.copyWith(
-                color: ColorValues.black.withAlpha(50)
+              color: ColorValues.black.withAlpha(50),
             ),
           ),
         );
@@ -175,7 +191,8 @@ class _ReminderPageState extends State<ReminderPage> {
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: List.generate(7, (index) {
         final date = startOfWeek.add(Duration(days: index));
-        final isSelected = date.day == _selectedDate.day &&
+        final isSelected =
+            date.day == _selectedDate.day &&
             date.month == _selectedDate.month &&
             date.year == _selectedDate.year;
         final hasTask = date.day.isEven;
@@ -190,19 +207,29 @@ class _ReminderPageState extends State<ReminderPage> {
             child: Column(
               children: [
                 Container(
-                  margin: EdgeInsets.symmetric(horizontal: isSelected ? 0 : Styles.smPadding),
-                  padding: const EdgeInsets.symmetric(vertical: Styles.smPadding),
+                  margin: EdgeInsets.symmetric(
+                    horizontal: isSelected ? 0 : Styles.smPadding,
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: Styles.smPadding,
+                  ),
                   decoration: BoxDecoration(
-                      color: isSelected ? ColorValues.primary50 : Colors.transparent,
-                      shape: isSelected ? BoxShape.circle : BoxShape.rectangle,
-                      border: !isSelected && hasTask ? const Border(bottom: BorderSide(color: ColorValues.primary50)) : null
+                    color: isSelected
+                        ? ColorValues.primary50
+                        : Colors.transparent,
+                    shape: isSelected ? BoxShape.circle : BoxShape.rectangle,
+                    border: !isSelected && hasTask
+                        ? const Border(
+                            bottom: BorderSide(color: ColorValues.primary50),
+                          )
+                        : null,
                   ),
                   alignment: Alignment.center,
                   child: Text(
                     '${date.day}',
                     style: context.textTheme.bodySmall?.copyWith(
-                        fontWeight: FontWeight.w500,
-                        color: isSelected ? ColorValues.white : ColorValues.black
+                      fontWeight: FontWeight.w500,
+                      color: isSelected ? ColorValues.white : ColorValues.black,
                     ),
                   ),
                 ),

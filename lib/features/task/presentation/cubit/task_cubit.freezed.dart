@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TaskState {
 
- AsyncValue<bool> get saveTaskStatus; AsyncValue<TaskModel> get upcomingTomorrowTasks; AsyncValue<TaskModel> get upcomingTasks; AsyncValue<TaskModel> get priorityTasks; AsyncValue<TaskModel> get pendingTasks; AsyncValue<TaskModel> get overdueTasks;
+ AsyncValue<bool> get saveTaskStatus; AsyncValue<TaskModel> get upcomingTomorrowTasks; AsyncValue<TaskModel> get upcomingTasks; AsyncValue<TaskModel> get priorityTasks; AsyncValue<TaskModel> get pendingTasks; AsyncValue<TaskModel> get overdueTasks; AsyncValue<CalendarType> get calendarType;
 /// Create a copy of TaskState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $TaskStateCopyWith<TaskState> get copyWith => _$TaskStateCopyWithImpl<TaskState>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TaskState&&(identical(other.saveTaskStatus, saveTaskStatus) || other.saveTaskStatus == saveTaskStatus)&&(identical(other.upcomingTomorrowTasks, upcomingTomorrowTasks) || other.upcomingTomorrowTasks == upcomingTomorrowTasks)&&(identical(other.upcomingTasks, upcomingTasks) || other.upcomingTasks == upcomingTasks)&&(identical(other.priorityTasks, priorityTasks) || other.priorityTasks == priorityTasks)&&(identical(other.pendingTasks, pendingTasks) || other.pendingTasks == pendingTasks)&&(identical(other.overdueTasks, overdueTasks) || other.overdueTasks == overdueTasks));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TaskState&&(identical(other.saveTaskStatus, saveTaskStatus) || other.saveTaskStatus == saveTaskStatus)&&(identical(other.upcomingTomorrowTasks, upcomingTomorrowTasks) || other.upcomingTomorrowTasks == upcomingTomorrowTasks)&&(identical(other.upcomingTasks, upcomingTasks) || other.upcomingTasks == upcomingTasks)&&(identical(other.priorityTasks, priorityTasks) || other.priorityTasks == priorityTasks)&&(identical(other.pendingTasks, pendingTasks) || other.pendingTasks == pendingTasks)&&(identical(other.overdueTasks, overdueTasks) || other.overdueTasks == overdueTasks)&&(identical(other.calendarType, calendarType) || other.calendarType == calendarType));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,saveTaskStatus,upcomingTomorrowTasks,upcomingTasks,priorityTasks,pendingTasks,overdueTasks);
+int get hashCode => Object.hash(runtimeType,saveTaskStatus,upcomingTomorrowTasks,upcomingTasks,priorityTasks,pendingTasks,overdueTasks,calendarType);
 
 @override
 String toString() {
-  return 'TaskState(saveTaskStatus: $saveTaskStatus, upcomingTomorrowTasks: $upcomingTomorrowTasks, upcomingTasks: $upcomingTasks, priorityTasks: $priorityTasks, pendingTasks: $pendingTasks, overdueTasks: $overdueTasks)';
+  return 'TaskState(saveTaskStatus: $saveTaskStatus, upcomingTomorrowTasks: $upcomingTomorrowTasks, upcomingTasks: $upcomingTasks, priorityTasks: $priorityTasks, pendingTasks: $pendingTasks, overdueTasks: $overdueTasks, calendarType: $calendarType)';
 }
 
 
@@ -45,11 +45,11 @@ abstract mixin class $TaskStateCopyWith<$Res>  {
   factory $TaskStateCopyWith(TaskState value, $Res Function(TaskState) _then) = _$TaskStateCopyWithImpl;
 @useResult
 $Res call({
- AsyncValue<bool> saveTaskStatus, AsyncValue<TaskModel> upcomingTomorrowTasks, AsyncValue<TaskModel> upcomingTasks, AsyncValue<TaskModel> priorityTasks, AsyncValue<TaskModel> pendingTasks, AsyncValue<TaskModel> overdueTasks
+ AsyncValue<bool> saveTaskStatus, AsyncValue<TaskModel> upcomingTomorrowTasks, AsyncValue<TaskModel> upcomingTasks, AsyncValue<TaskModel> priorityTasks, AsyncValue<TaskModel> pendingTasks, AsyncValue<TaskModel> overdueTasks, AsyncValue<CalendarType> calendarType
 });
 
 
-$AsyncValueCopyWith<bool, $Res> get saveTaskStatus;$AsyncValueCopyWith<TaskModel, $Res> get upcomingTomorrowTasks;$AsyncValueCopyWith<TaskModel, $Res> get upcomingTasks;$AsyncValueCopyWith<TaskModel, $Res> get priorityTasks;$AsyncValueCopyWith<TaskModel, $Res> get pendingTasks;$AsyncValueCopyWith<TaskModel, $Res> get overdueTasks;
+$AsyncValueCopyWith<bool, $Res> get saveTaskStatus;$AsyncValueCopyWith<TaskModel, $Res> get upcomingTomorrowTasks;$AsyncValueCopyWith<TaskModel, $Res> get upcomingTasks;$AsyncValueCopyWith<TaskModel, $Res> get priorityTasks;$AsyncValueCopyWith<TaskModel, $Res> get pendingTasks;$AsyncValueCopyWith<TaskModel, $Res> get overdueTasks;$AsyncValueCopyWith<CalendarType, $Res> get calendarType;
 
 }
 /// @nodoc
@@ -62,7 +62,7 @@ class _$TaskStateCopyWithImpl<$Res>
 
 /// Create a copy of TaskState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? saveTaskStatus = null,Object? upcomingTomorrowTasks = null,Object? upcomingTasks = null,Object? priorityTasks = null,Object? pendingTasks = null,Object? overdueTasks = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? saveTaskStatus = null,Object? upcomingTomorrowTasks = null,Object? upcomingTasks = null,Object? priorityTasks = null,Object? pendingTasks = null,Object? overdueTasks = null,Object? calendarType = null,}) {
   return _then(_self.copyWith(
 saveTaskStatus: null == saveTaskStatus ? _self.saveTaskStatus : saveTaskStatus // ignore: cast_nullable_to_non_nullable
 as AsyncValue<bool>,upcomingTomorrowTasks: null == upcomingTomorrowTasks ? _self.upcomingTomorrowTasks : upcomingTomorrowTasks // ignore: cast_nullable_to_non_nullable
@@ -70,7 +70,8 @@ as AsyncValue<TaskModel>,upcomingTasks: null == upcomingTasks ? _self.upcomingTa
 as AsyncValue<TaskModel>,priorityTasks: null == priorityTasks ? _self.priorityTasks : priorityTasks // ignore: cast_nullable_to_non_nullable
 as AsyncValue<TaskModel>,pendingTasks: null == pendingTasks ? _self.pendingTasks : pendingTasks // ignore: cast_nullable_to_non_nullable
 as AsyncValue<TaskModel>,overdueTasks: null == overdueTasks ? _self.overdueTasks : overdueTasks // ignore: cast_nullable_to_non_nullable
-as AsyncValue<TaskModel>,
+as AsyncValue<TaskModel>,calendarType: null == calendarType ? _self.calendarType : calendarType // ignore: cast_nullable_to_non_nullable
+as AsyncValue<CalendarType>,
   ));
 }
 /// Create a copy of TaskState
@@ -126,6 +127,15 @@ $AsyncValueCopyWith<TaskModel, $Res> get overdueTasks {
   
   return $AsyncValueCopyWith<TaskModel, $Res>(_self.overdueTasks, (value) {
     return _then(_self.copyWith(overdueTasks: value));
+  });
+}/// Create a copy of TaskState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AsyncValueCopyWith<CalendarType, $Res> get calendarType {
+  
+  return $AsyncValueCopyWith<CalendarType, $Res>(_self.calendarType, (value) {
+    return _then(_self.copyWith(calendarType: value));
   });
 }
 }
@@ -209,10 +219,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AsyncValue<bool> saveTaskStatus,  AsyncValue<TaskModel> upcomingTomorrowTasks,  AsyncValue<TaskModel> upcomingTasks,  AsyncValue<TaskModel> priorityTasks,  AsyncValue<TaskModel> pendingTasks,  AsyncValue<TaskModel> overdueTasks)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AsyncValue<bool> saveTaskStatus,  AsyncValue<TaskModel> upcomingTomorrowTasks,  AsyncValue<TaskModel> upcomingTasks,  AsyncValue<TaskModel> priorityTasks,  AsyncValue<TaskModel> pendingTasks,  AsyncValue<TaskModel> overdueTasks,  AsyncValue<CalendarType> calendarType)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TaskState() when $default != null:
-return $default(_that.saveTaskStatus,_that.upcomingTomorrowTasks,_that.upcomingTasks,_that.priorityTasks,_that.pendingTasks,_that.overdueTasks);case _:
+return $default(_that.saveTaskStatus,_that.upcomingTomorrowTasks,_that.upcomingTasks,_that.priorityTasks,_that.pendingTasks,_that.overdueTasks,_that.calendarType);case _:
   return orElse();
 
 }
@@ -230,10 +240,10 @@ return $default(_that.saveTaskStatus,_that.upcomingTomorrowTasks,_that.upcomingT
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AsyncValue<bool> saveTaskStatus,  AsyncValue<TaskModel> upcomingTomorrowTasks,  AsyncValue<TaskModel> upcomingTasks,  AsyncValue<TaskModel> priorityTasks,  AsyncValue<TaskModel> pendingTasks,  AsyncValue<TaskModel> overdueTasks)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AsyncValue<bool> saveTaskStatus,  AsyncValue<TaskModel> upcomingTomorrowTasks,  AsyncValue<TaskModel> upcomingTasks,  AsyncValue<TaskModel> priorityTasks,  AsyncValue<TaskModel> pendingTasks,  AsyncValue<TaskModel> overdueTasks,  AsyncValue<CalendarType> calendarType)  $default,) {final _that = this;
 switch (_that) {
 case _TaskState():
-return $default(_that.saveTaskStatus,_that.upcomingTomorrowTasks,_that.upcomingTasks,_that.priorityTasks,_that.pendingTasks,_that.overdueTasks);case _:
+return $default(_that.saveTaskStatus,_that.upcomingTomorrowTasks,_that.upcomingTasks,_that.priorityTasks,_that.pendingTasks,_that.overdueTasks,_that.calendarType);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -250,10 +260,10 @@ return $default(_that.saveTaskStatus,_that.upcomingTomorrowTasks,_that.upcomingT
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AsyncValue<bool> saveTaskStatus,  AsyncValue<TaskModel> upcomingTomorrowTasks,  AsyncValue<TaskModel> upcomingTasks,  AsyncValue<TaskModel> priorityTasks,  AsyncValue<TaskModel> pendingTasks,  AsyncValue<TaskModel> overdueTasks)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AsyncValue<bool> saveTaskStatus,  AsyncValue<TaskModel> upcomingTomorrowTasks,  AsyncValue<TaskModel> upcomingTasks,  AsyncValue<TaskModel> priorityTasks,  AsyncValue<TaskModel> pendingTasks,  AsyncValue<TaskModel> overdueTasks,  AsyncValue<CalendarType> calendarType)?  $default,) {final _that = this;
 switch (_that) {
 case _TaskState() when $default != null:
-return $default(_that.saveTaskStatus,_that.upcomingTomorrowTasks,_that.upcomingTasks,_that.priorityTasks,_that.pendingTasks,_that.overdueTasks);case _:
+return $default(_that.saveTaskStatus,_that.upcomingTomorrowTasks,_that.upcomingTasks,_that.priorityTasks,_that.pendingTasks,_that.overdueTasks,_that.calendarType);case _:
   return null;
 
 }
@@ -265,7 +275,7 @@ return $default(_that.saveTaskStatus,_that.upcomingTomorrowTasks,_that.upcomingT
 
 
 class _TaskState implements TaskState {
-  const _TaskState({required this.saveTaskStatus, required this.upcomingTomorrowTasks, required this.upcomingTasks, required this.priorityTasks, required this.pendingTasks, required this.overdueTasks});
+  const _TaskState({required this.saveTaskStatus, required this.upcomingTomorrowTasks, required this.upcomingTasks, required this.priorityTasks, required this.pendingTasks, required this.overdueTasks, required this.calendarType});
   
 
 @override final  AsyncValue<bool> saveTaskStatus;
@@ -274,6 +284,7 @@ class _TaskState implements TaskState {
 @override final  AsyncValue<TaskModel> priorityTasks;
 @override final  AsyncValue<TaskModel> pendingTasks;
 @override final  AsyncValue<TaskModel> overdueTasks;
+@override final  AsyncValue<CalendarType> calendarType;
 
 /// Create a copy of TaskState
 /// with the given fields replaced by the non-null parameter values.
@@ -285,16 +296,16 @@ _$TaskStateCopyWith<_TaskState> get copyWith => __$TaskStateCopyWithImpl<_TaskSt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TaskState&&(identical(other.saveTaskStatus, saveTaskStatus) || other.saveTaskStatus == saveTaskStatus)&&(identical(other.upcomingTomorrowTasks, upcomingTomorrowTasks) || other.upcomingTomorrowTasks == upcomingTomorrowTasks)&&(identical(other.upcomingTasks, upcomingTasks) || other.upcomingTasks == upcomingTasks)&&(identical(other.priorityTasks, priorityTasks) || other.priorityTasks == priorityTasks)&&(identical(other.pendingTasks, pendingTasks) || other.pendingTasks == pendingTasks)&&(identical(other.overdueTasks, overdueTasks) || other.overdueTasks == overdueTasks));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TaskState&&(identical(other.saveTaskStatus, saveTaskStatus) || other.saveTaskStatus == saveTaskStatus)&&(identical(other.upcomingTomorrowTasks, upcomingTomorrowTasks) || other.upcomingTomorrowTasks == upcomingTomorrowTasks)&&(identical(other.upcomingTasks, upcomingTasks) || other.upcomingTasks == upcomingTasks)&&(identical(other.priorityTasks, priorityTasks) || other.priorityTasks == priorityTasks)&&(identical(other.pendingTasks, pendingTasks) || other.pendingTasks == pendingTasks)&&(identical(other.overdueTasks, overdueTasks) || other.overdueTasks == overdueTasks)&&(identical(other.calendarType, calendarType) || other.calendarType == calendarType));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,saveTaskStatus,upcomingTomorrowTasks,upcomingTasks,priorityTasks,pendingTasks,overdueTasks);
+int get hashCode => Object.hash(runtimeType,saveTaskStatus,upcomingTomorrowTasks,upcomingTasks,priorityTasks,pendingTasks,overdueTasks,calendarType);
 
 @override
 String toString() {
-  return 'TaskState(saveTaskStatus: $saveTaskStatus, upcomingTomorrowTasks: $upcomingTomorrowTasks, upcomingTasks: $upcomingTasks, priorityTasks: $priorityTasks, pendingTasks: $pendingTasks, overdueTasks: $overdueTasks)';
+  return 'TaskState(saveTaskStatus: $saveTaskStatus, upcomingTomorrowTasks: $upcomingTomorrowTasks, upcomingTasks: $upcomingTasks, priorityTasks: $priorityTasks, pendingTasks: $pendingTasks, overdueTasks: $overdueTasks, calendarType: $calendarType)';
 }
 
 
@@ -305,11 +316,11 @@ abstract mixin class _$TaskStateCopyWith<$Res> implements $TaskStateCopyWith<$Re
   factory _$TaskStateCopyWith(_TaskState value, $Res Function(_TaskState) _then) = __$TaskStateCopyWithImpl;
 @override @useResult
 $Res call({
- AsyncValue<bool> saveTaskStatus, AsyncValue<TaskModel> upcomingTomorrowTasks, AsyncValue<TaskModel> upcomingTasks, AsyncValue<TaskModel> priorityTasks, AsyncValue<TaskModel> pendingTasks, AsyncValue<TaskModel> overdueTasks
+ AsyncValue<bool> saveTaskStatus, AsyncValue<TaskModel> upcomingTomorrowTasks, AsyncValue<TaskModel> upcomingTasks, AsyncValue<TaskModel> priorityTasks, AsyncValue<TaskModel> pendingTasks, AsyncValue<TaskModel> overdueTasks, AsyncValue<CalendarType> calendarType
 });
 
 
-@override $AsyncValueCopyWith<bool, $Res> get saveTaskStatus;@override $AsyncValueCopyWith<TaskModel, $Res> get upcomingTomorrowTasks;@override $AsyncValueCopyWith<TaskModel, $Res> get upcomingTasks;@override $AsyncValueCopyWith<TaskModel, $Res> get priorityTasks;@override $AsyncValueCopyWith<TaskModel, $Res> get pendingTasks;@override $AsyncValueCopyWith<TaskModel, $Res> get overdueTasks;
+@override $AsyncValueCopyWith<bool, $Res> get saveTaskStatus;@override $AsyncValueCopyWith<TaskModel, $Res> get upcomingTomorrowTasks;@override $AsyncValueCopyWith<TaskModel, $Res> get upcomingTasks;@override $AsyncValueCopyWith<TaskModel, $Res> get priorityTasks;@override $AsyncValueCopyWith<TaskModel, $Res> get pendingTasks;@override $AsyncValueCopyWith<TaskModel, $Res> get overdueTasks;@override $AsyncValueCopyWith<CalendarType, $Res> get calendarType;
 
 }
 /// @nodoc
@@ -322,7 +333,7 @@ class __$TaskStateCopyWithImpl<$Res>
 
 /// Create a copy of TaskState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? saveTaskStatus = null,Object? upcomingTomorrowTasks = null,Object? upcomingTasks = null,Object? priorityTasks = null,Object? pendingTasks = null,Object? overdueTasks = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? saveTaskStatus = null,Object? upcomingTomorrowTasks = null,Object? upcomingTasks = null,Object? priorityTasks = null,Object? pendingTasks = null,Object? overdueTasks = null,Object? calendarType = null,}) {
   return _then(_TaskState(
 saveTaskStatus: null == saveTaskStatus ? _self.saveTaskStatus : saveTaskStatus // ignore: cast_nullable_to_non_nullable
 as AsyncValue<bool>,upcomingTomorrowTasks: null == upcomingTomorrowTasks ? _self.upcomingTomorrowTasks : upcomingTomorrowTasks // ignore: cast_nullable_to_non_nullable
@@ -330,7 +341,8 @@ as AsyncValue<TaskModel>,upcomingTasks: null == upcomingTasks ? _self.upcomingTa
 as AsyncValue<TaskModel>,priorityTasks: null == priorityTasks ? _self.priorityTasks : priorityTasks // ignore: cast_nullable_to_non_nullable
 as AsyncValue<TaskModel>,pendingTasks: null == pendingTasks ? _self.pendingTasks : pendingTasks // ignore: cast_nullable_to_non_nullable
 as AsyncValue<TaskModel>,overdueTasks: null == overdueTasks ? _self.overdueTasks : overdueTasks // ignore: cast_nullable_to_non_nullable
-as AsyncValue<TaskModel>,
+as AsyncValue<TaskModel>,calendarType: null == calendarType ? _self.calendarType : calendarType // ignore: cast_nullable_to_non_nullable
+as AsyncValue<CalendarType>,
   ));
 }
 
@@ -387,6 +399,15 @@ $AsyncValueCopyWith<TaskModel, $Res> get overdueTasks {
   
   return $AsyncValueCopyWith<TaskModel, $Res>(_self.overdueTasks, (value) {
     return _then(_self.copyWith(overdueTasks: value));
+  });
+}/// Create a copy of TaskState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AsyncValueCopyWith<CalendarType, $Res> get calendarType {
+  
+  return $AsyncValueCopyWith<CalendarType, $Res>(_self.calendarType, (value) {
+    return _then(_self.copyWith(calendarType: value));
   });
 }
 }

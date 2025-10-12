@@ -9,5 +9,6 @@ abstract class TaskState with _$TaskState {
     required AsyncValue<TaskModel> priorityTasks,
     required AsyncValue<TaskModel> pendingTasks,
     required AsyncValue<TaskModel> overdueTasks,
+    required AsyncValue<CalendarType> calendarType,
   }) = _TaskState;
 }

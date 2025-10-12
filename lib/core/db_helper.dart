@@ -174,28 +174,47 @@ enum BreakTime {
 }
 
 enum RepeatTask {
-  deadline14Days,
-  deadline7Days,
-  deadline5Days,
-  deadline3Days,
-  deadline1Day,
-  deadline,
+  in14Days,
+  in7Days,
+  in5Days,
+  in3Days,
+  in1Day,
+  inDDay,
   custom;
+
+  String get value {
+    switch (this) {
+      case RepeatTask.in14Days:
+        return 'in14Days';
+      case RepeatTask.in7Days:
+        return 'in7Days';
+      case RepeatTask.in5Days:
+        return 'in5Days';
+      case RepeatTask.in3Days:
+        return 'in3Days';
+      case RepeatTask.in1Day:
+        return 'in1Day';
+      case RepeatTask.inDDay:
+        return 'inDDay';
+      case RepeatTask.custom:
+        return 'custom';
+    }
+  }
 
   String get label {
     switch (this) {
-      case RepeatTask.deadline14Days:
-        return '14 days before deadline';
-      case RepeatTask.deadline7Days:
-        return '7 days before deadline';
-      case RepeatTask.deadline5Days:
-        return '5 days before deadline';
-      case RepeatTask.deadline3Days:
-        return '3 days before deadline';
-      case RepeatTask.deadline1Day:
-        return '1 day before deadline';
-      case RepeatTask.deadline:
-        return 'On the day of the deadline';
+      case RepeatTask.in14Days:
+        return '14 days before class starts';
+      case RepeatTask.in7Days:
+        return '7 days before class starts';
+      case RepeatTask.in5Days:
+        return '5 days before class starts';
+      case RepeatTask.in3Days:
+        return '3 days before class starts';
+      case RepeatTask.in1Day:
+        return '1 day before class starts';
+      case RepeatTask.inDDay:
+        return 'On the day of the class';
       case RepeatTask.custom:
         return 'Custom';
     }
@@ -203,17 +222,17 @@ enum RepeatTask {
 
   DateTime getDate(DateTime deadline) {
     switch (this) {
-      case RepeatTask.deadline14Days:
+      case RepeatTask.in14Days:
         return deadline.subtract(const Duration(days: 14));
-      case RepeatTask.deadline7Days:
+      case RepeatTask.in7Days:
         return deadline.subtract(const Duration(days: 7));
-      case RepeatTask.deadline5Days:
+      case RepeatTask.in5Days:
         return deadline.subtract(const Duration(days: 5));
-      case RepeatTask.deadline3Days:
+      case RepeatTask.in3Days:
         return deadline.subtract(const Duration(days: 3));
-      case RepeatTask.deadline1Day:
+      case RepeatTask.in1Day:
         return deadline.subtract(const Duration(days: 1));
-      case RepeatTask.deadline:
+      case RepeatTask.inDDay:
         return deadline;
       case RepeatTask.custom:
         return deadline;
@@ -221,31 +240,8 @@ enum RepeatTask {
   }
 }
 
-enum ReminderOptions {
-  pushNotification,
-  email,
-  sound;
-
-  String get label {
-    switch (this) {
-      case ReminderOptions.pushNotification:
-        return 'Push Notification';
-      case ReminderOptions.email:
-        return 'Email';
-      case ReminderOptions.sound:
-        return 'Sound Alert';
-    }
-  }
-
-  String get description {
-    switch (this) {
-      case ReminderOptions.pushNotification:
-        return 'Immediately appear on smartphone screen.';
-      case ReminderOptions.email:
-        return 'Reminders are sent via email to the address associated with '
-            'the user account.';
-      case ReminderOptions.sound:
-        return 'Sound notification (short alarm).';
-    }
-  }
+enum CalendarType {
+  day,
+  week,
+  month;
 }

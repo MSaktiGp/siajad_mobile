@@ -25,6 +25,7 @@ class TaskCubit extends Cubit<TaskState> {
           priorityTasks: AsyncValue.initial(),
           pendingTasks: AsyncValue.initial(),
           overdueTasks: AsyncValue.initial(),
+          calendarType: AsyncValue.data(CalendarType.week),
         ),
       );
 

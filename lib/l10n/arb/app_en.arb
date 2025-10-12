@@ -180,5 +180,10 @@
   "taskAdded": "Task added successfully.",
   "reminderAdded": "Reminder added successfully.",
   "confirmation": "Confirmation",
-  "logoutConfirmation": "Are you sure you want to logout?"
+  "logoutConfirmation": "Are you sure you want to logout?",
+  "startDate": "Start Date",
+  "remindDate": "Remind Date",
+  "endDate": "End Date",
+  "startDateError": "Start date cannot be after end date.",
+  "endDateError": "End date cannot be before start date."
 }

@@ -1,4 +1,5 @@
 import 'package:siajad_mobile/features/authentication/presentation/cubit/auth_cubit.dart';
+import 'package:siajad_mobile/features/reminder/presentation/cubit/reminder_cubit.dart';
 import 'package:siajad_mobile/features/task/presentation/cubit/task_cubit.dart';
 import 'package:siajad_mobile/injector/injector.dart';
 
@@ -12,6 +13,9 @@ class BlocModule {
       )
       ..registerLazySingleton<TaskCubit>(
         TaskCubit.new,
+      )
+      ..registerLazySingleton<ReminderCubit>(
+        ReminderCubit.new,
       );
   }
 }
