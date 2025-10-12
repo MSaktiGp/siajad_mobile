@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:siajad_mobile/core/async_value.dart';
 import 'package:siajad_mobile/core/color_values.dart';
+import 'package:siajad_mobile/core/db_helper.dart';
 import 'package:siajad_mobile/core/shared_code.dart';
 import 'package:siajad_mobile/core/styles.dart';
 import 'package:siajad_mobile/features/task/data/task/task_model.dart';
@@ -27,8 +28,8 @@ class CalendarPage extends StatefulWidget {
 }
 
 class _CalendarPageState extends State<CalendarPage> {
-  int _selectedTabIndex = 1;
   DateTime _currentMonth = DateTime.now();
+  late final TaskCubit _cubit = context.read<TaskCubit>();
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +51,13 @@ class _CalendarPageState extends State<CalendarPage> {
                 Styles.xlPadding,
               ),
               children: [
-                _buildTabBar(),
+                BlocBuilder<TaskCubit, TaskState>(
+                  buildWhen: (prev, curr) =>
+                      prev.calendarType != curr.calendarType,
+                  builder: (context, state) {
+                    return _buildTabBar();
+                  },
+                ),
                 const SizedBox(height: Styles.xlSpacing),
                 _buildCalendar(),
                 const SizedBox(height: Styles.xlSpacing),
@@ -70,7 +77,9 @@ class _CalendarPageState extends State<CalendarPage> {
                       },
                     );
 
-                    logger.d('Current Tasks: ${tasks.length}, isLoading: $isLoading');
+                    logger.d(
+                      'Current Tasks: ${tasks.length}, isLoading: $isLoading',
+                    );
 
                     return Skeletonizer(
                       enabled: isLoading,
@@ -127,13 +136,25 @@ class _CalendarPageState extends State<CalendarPage> {
   }
 
   Widget _buildTabItem(String title, int index) {
-    final isSelected = _selectedTabIndex == index;
+    final calendarType = _cubit.state.calendarType.maybeMap(
+      orElse: () => CalendarType.week,
+      data: (s) => s.data,
+    );
+    final isSelected =
+        (index == 0 && calendarType == CalendarType.day) ||
+        (index == 1 && calendarType == CalendarType.week) ||
+        (index == 2 && calendarType == CalendarType.month);
+    ;
     return Expanded(
       child: GestureDetector(
         onTap: () {
-          setState(() {
-            _selectedTabIndex = index;
-          });
+          if (index == 0) {
+            _cubit.changeCalendarType(CalendarType.day);
+          } else if (index == 1) {
+            _cubit.changeCalendarType(CalendarType.week);
+          } else if (index == 2) {
+            _cubit.changeCalendarType(CalendarType.month);
+          }
         },
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: Styles.smPadding),

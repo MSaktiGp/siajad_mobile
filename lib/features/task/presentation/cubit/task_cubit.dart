@@ -33,6 +33,15 @@ class TaskCubit extends Cubit<TaskState> {
   final SupabaseClient supabaseDb = DbHelper.supabaseDb;
   DateTime selectedDate = DateTime.now();
 
+  void changeCalendarType(CalendarType type) {
+    emit(state.copyWith(calendarType: AsyncValue.data(type)));
+
+    // Calendar type = day => Fetch tasks for today
+    // Calendar type = week => Fetch tasks for this week
+    // Calendar type = month => Fetch tasks for this month
+    getMyCurrentTasks(calendarType: type);
+  }
+
   void getAllData() {
     logger.d('Getting all task data');
     getMyUpcomingTomorrowTasks();
@@ -229,44 +238,87 @@ class TaskCubit extends Cubit<TaskState> {
   }
 
   /// ===============================
-  /// 📆 Current Tasks (dueDate == currentDate)
+  /// 📆 Current Tasks (filtered by selectedDate & calendarType)
   /// ===============================
-  Future<void> getMyCurrentTasks() async {
+  Future<void> getMyCurrentTasks({CalendarType? calendarType}) async {
     emit(state.copyWith(currentTasks: const AsyncValue.loading()));
+
     try {
-      final startOfDay = Timestamp.fromDate(
-        DateTime(
+      final type = calendarType ??
+          state.calendarType.maybeMap(
+            orElse: () => CalendarType.day,
+            data: (s) => s.data,
+          );
+
+      DateTime startDate;
+      DateTime endDate;
+
+      if (type == CalendarType.day) {
+        // 🔸 Selected date only
+        startDate = DateTime(
           selectedDate.year,
           selectedDate.month,
           selectedDate.day,
           0,
           0,
           0,
-        ),
-      );
-      final endOfDay = Timestamp.fromDate(
-        DateTime(
+        );
+        endDate = DateTime(
           selectedDate.year,
           selectedDate.month,
           selectedDate.day,
           23,
           59,
           59,
-        ),
-      );
+        );
+      } else if (type == CalendarType.week) {
+        // 🔸 Week range (start from Sunday)
+        startDate = selectedDate.subtract(
+          Duration(days: selectedDate.weekday % 7),
+        );
+        endDate = startDate.add(const Duration(days: 7));
+      } else if (type == CalendarType.month) {
+        // 🔸 Whole month
+        startDate = DateTime(selectedDate.year, selectedDate.month, 1);
+        endDate = DateTime(selectedDate.year, selectedDate.month + 1, 1);
+      } else {
+        // fallback (day)
+        startDate = DateTime(
+          selectedDate.year,
+          selectedDate.month,
+          selectedDate.day,
+          0,
+          0,
+          0,
+        );
+        endDate = DateTime(
+          selectedDate.year,
+          selectedDate.month,
+          selectedDate.day,
+          23,
+          59,
+          59,
+        );
+      }
 
       final querySnapshot = await db
           .collection(DbHelper.tasks)
-          .where('dueDate', isGreaterThanOrEqualTo: startOfDay)
-          .where('dueDate', isLessThanOrEqualTo: endOfDay)
+          .where('dueDate', isGreaterThanOrEqualTo: Timestamp.fromDate(startDate))
+          .where('dueDate', isLessThanOrEqualTo: Timestamp.fromDate(endDate))
+          .orderBy('dueDate')
           .get();
 
       final tasks = querySnapshot.docs
           .map((doc) => TaskModel.fromJson(doc.data()))
           .toList();
 
+      logger.d(
+        'Fetched ${tasks.length} tasks from $startDate to $endDate (type: $type)',
+      );
+
       emit(state.copyWith(currentTasks: AsyncValue.data(tasks)));
-    } catch (e) {
+    } catch (e, st) {
+      logger.e('Error fetching current tasks $e', stackTrace: st);
       emit(state.copyWith(currentTasks: AsyncValue.error(e.toString())));
     }
   }
