@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TaskModel {
 
- String get title; String get desc; int get progress; String get category; String get priority; DateTime get dueDate; bool get enablePomodoro; String get uid; int? get pomodoroSessions; int? get breakTimePreference; String? get id; String? get taskUrl;
+ String get title; String get desc; String get subject; int get progress; String get category; String get priority;@TimestampConverter() DateTime get dueDate; bool get enablePomodoro; String get uid; int? get pomodoroSessions; int? get breakTimePreference; String? get id; String? get taskUrl;
 /// Create a copy of TaskModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $TaskModelCopyWith<TaskModel> get copyWith => _$TaskModelCopyWithImpl<TaskModel>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TaskModel&&(identical(other.title, title) || other.title == title)&&(identical(other.desc, desc) || other.desc == desc)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.category, category) || other.category == category)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.dueDate, dueDate) || other.dueDate == dueDate)&&(identical(other.enablePomodoro, enablePomodoro) || other.enablePomodoro == enablePomodoro)&&(identical(other.uid, uid) || other.uid == uid)&&(identical(other.pomodoroSessions, pomodoroSessions) || other.pomodoroSessions == pomodoroSessions)&&(identical(other.breakTimePreference, breakTimePreference) || other.breakTimePreference == breakTimePreference)&&(identical(other.id, id) || other.id == id)&&(identical(other.taskUrl, taskUrl) || other.taskUrl == taskUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TaskModel&&(identical(other.title, title) || other.title == title)&&(identical(other.desc, desc) || other.desc == desc)&&(identical(other.subject, subject) || other.subject == subject)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.category, category) || other.category == category)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.dueDate, dueDate) || other.dueDate == dueDate)&&(identical(other.enablePomodoro, enablePomodoro) || other.enablePomodoro == enablePomodoro)&&(identical(other.uid, uid) || other.uid == uid)&&(identical(other.pomodoroSessions, pomodoroSessions) || other.pomodoroSessions == pomodoroSessions)&&(identical(other.breakTimePreference, breakTimePreference) || other.breakTimePreference == breakTimePreference)&&(identical(other.id, id) || other.id == id)&&(identical(other.taskUrl, taskUrl) || other.taskUrl == taskUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,title,desc,progress,category,priority,dueDate,enablePomodoro,uid,pomodoroSessions,breakTimePreference,id,taskUrl);
+int get hashCode => Object.hash(runtimeType,title,desc,subject,progress,category,priority,dueDate,enablePomodoro,uid,pomodoroSessions,breakTimePreference,id,taskUrl);
 
 @override
 String toString() {
-  return 'TaskModel(title: $title, desc: $desc, progress: $progress, category: $category, priority: $priority, dueDate: $dueDate, enablePomodoro: $enablePomodoro, uid: $uid, pomodoroSessions: $pomodoroSessions, breakTimePreference: $breakTimePreference, id: $id, taskUrl: $taskUrl)';
+  return 'TaskModel(title: $title, desc: $desc, subject: $subject, progress: $progress, category: $category, priority: $priority, dueDate: $dueDate, enablePomodoro: $enablePomodoro, uid: $uid, pomodoroSessions: $pomodoroSessions, breakTimePreference: $breakTimePreference, id: $id, taskUrl: $taskUrl)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $TaskModelCopyWith<$Res>  {
   factory $TaskModelCopyWith(TaskModel value, $Res Function(TaskModel) _then) = _$TaskModelCopyWithImpl;
 @useResult
 $Res call({
- String title, String desc, int progress, String category, String priority, DateTime dueDate, bool enablePomodoro, String uid, int? pomodoroSessions, int? breakTimePreference, String? id, String? taskUrl
+ String title, String desc, String subject, int progress, String category, String priority,@TimestampConverter() DateTime dueDate, bool enablePomodoro, String uid, int? pomodoroSessions, int? breakTimePreference, String? id, String? taskUrl
 });
 
 
@@ -65,10 +65,11 @@ class _$TaskModelCopyWithImpl<$Res>
 
 /// Create a copy of TaskModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? title = null,Object? desc = null,Object? progress = null,Object? category = null,Object? priority = null,Object? dueDate = null,Object? enablePomodoro = null,Object? uid = null,Object? pomodoroSessions = freezed,Object? breakTimePreference = freezed,Object? id = freezed,Object? taskUrl = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? title = null,Object? desc = null,Object? subject = null,Object? progress = null,Object? category = null,Object? priority = null,Object? dueDate = null,Object? enablePomodoro = null,Object? uid = null,Object? pomodoroSessions = freezed,Object? breakTimePreference = freezed,Object? id = freezed,Object? taskUrl = freezed,}) {
   return _then(_self.copyWith(
 title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,desc: null == desc ? _self.desc : desc // ignore: cast_nullable_to_non_nullable
+as String,subject: null == subject ? _self.subject : subject // ignore: cast_nullable_to_non_nullable
 as String,progress: null == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
 as int,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
 as String,priority: null == priority ? _self.priority : priority // ignore: cast_nullable_to_non_nullable
@@ -164,10 +165,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String title,  String desc,  int progress,  String category,  String priority,  DateTime dueDate,  bool enablePomodoro,  String uid,  int? pomodoroSessions,  int? breakTimePreference,  String? id,  String? taskUrl)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String title,  String desc,  String subject,  int progress,  String category,  String priority, @TimestampConverter()  DateTime dueDate,  bool enablePomodoro,  String uid,  int? pomodoroSessions,  int? breakTimePreference,  String? id,  String? taskUrl)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TaskModel() when $default != null:
-return $default(_that.title,_that.desc,_that.progress,_that.category,_that.priority,_that.dueDate,_that.enablePomodoro,_that.uid,_that.pomodoroSessions,_that.breakTimePreference,_that.id,_that.taskUrl);case _:
+return $default(_that.title,_that.desc,_that.subject,_that.progress,_that.category,_that.priority,_that.dueDate,_that.enablePomodoro,_that.uid,_that.pomodoroSessions,_that.breakTimePreference,_that.id,_that.taskUrl);case _:
   return orElse();
 
 }
@@ -185,10 +186,10 @@ return $default(_that.title,_that.desc,_that.progress,_that.category,_that.prior
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String title,  String desc,  int progress,  String category,  String priority,  DateTime dueDate,  bool enablePomodoro,  String uid,  int? pomodoroSessions,  int? breakTimePreference,  String? id,  String? taskUrl)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String title,  String desc,  String subject,  int progress,  String category,  String priority, @TimestampConverter()  DateTime dueDate,  bool enablePomodoro,  String uid,  int? pomodoroSessions,  int? breakTimePreference,  String? id,  String? taskUrl)  $default,) {final _that = this;
 switch (_that) {
 case _TaskModel():
-return $default(_that.title,_that.desc,_that.progress,_that.category,_that.priority,_that.dueDate,_that.enablePomodoro,_that.uid,_that.pomodoroSessions,_that.breakTimePreference,_that.id,_that.taskUrl);case _:
+return $default(_that.title,_that.desc,_that.subject,_that.progress,_that.category,_that.priority,_that.dueDate,_that.enablePomodoro,_that.uid,_that.pomodoroSessions,_that.breakTimePreference,_that.id,_that.taskUrl);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -205,10 +206,10 @@ return $default(_that.title,_that.desc,_that.progress,_that.category,_that.prior
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String title,  String desc,  int progress,  String category,  String priority,  DateTime dueDate,  bool enablePomodoro,  String uid,  int? pomodoroSessions,  int? breakTimePreference,  String? id,  String? taskUrl)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String title,  String desc,  String subject,  int progress,  String category,  String priority, @TimestampConverter()  DateTime dueDate,  bool enablePomodoro,  String uid,  int? pomodoroSessions,  int? breakTimePreference,  String? id,  String? taskUrl)?  $default,) {final _that = this;
 switch (_that) {
 case _TaskModel() when $default != null:
-return $default(_that.title,_that.desc,_that.progress,_that.category,_that.priority,_that.dueDate,_that.enablePomodoro,_that.uid,_that.pomodoroSessions,_that.breakTimePreference,_that.id,_that.taskUrl);case _:
+return $default(_that.title,_that.desc,_that.subject,_that.progress,_that.category,_that.priority,_that.dueDate,_that.enablePomodoro,_that.uid,_that.pomodoroSessions,_that.breakTimePreference,_that.id,_that.taskUrl);case _:
   return null;
 
 }
@@ -220,15 +221,16 @@ return $default(_that.title,_that.desc,_that.progress,_that.category,_that.prior
 @JsonSerializable()
 
 class _TaskModel implements TaskModel {
-  const _TaskModel({required this.title, required this.desc, required this.progress, required this.category, required this.priority, required this.dueDate, required this.enablePomodoro, required this.uid, this.pomodoroSessions, this.breakTimePreference, this.id, this.taskUrl});
+  const _TaskModel({required this.title, required this.desc, required this.subject, required this.progress, required this.category, required this.priority, @TimestampConverter() required this.dueDate, required this.enablePomodoro, required this.uid, this.pomodoroSessions, this.breakTimePreference, this.id, this.taskUrl});
   factory _TaskModel.fromJson(Map<String, dynamic> json) => _$TaskModelFromJson(json);
 
 @override final  String title;
 @override final  String desc;
+@override final  String subject;
 @override final  int progress;
 @override final  String category;
 @override final  String priority;
-@override final  DateTime dueDate;
+@override@TimestampConverter() final  DateTime dueDate;
 @override final  bool enablePomodoro;
 @override final  String uid;
 @override final  int? pomodoroSessions;
@@ -249,16 +251,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TaskModel&&(identical(other.title, title) || other.title == title)&&(identical(other.desc, desc) || other.desc == desc)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.category, category) || other.category == category)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.dueDate, dueDate) || other.dueDate == dueDate)&&(identical(other.enablePomodoro, enablePomodoro) || other.enablePomodoro == enablePomodoro)&&(identical(other.uid, uid) || other.uid == uid)&&(identical(other.pomodoroSessions, pomodoroSessions) || other.pomodoroSessions == pomodoroSessions)&&(identical(other.breakTimePreference, breakTimePreference) || other.breakTimePreference == breakTimePreference)&&(identical(other.id, id) || other.id == id)&&(identical(other.taskUrl, taskUrl) || other.taskUrl == taskUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TaskModel&&(identical(other.title, title) || other.title == title)&&(identical(other.desc, desc) || other.desc == desc)&&(identical(other.subject, subject) || other.subject == subject)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.category, category) || other.category == category)&&(identical(other.priority, priority) || other.priority == priority)&&(identical(other.dueDate, dueDate) || other.dueDate == dueDate)&&(identical(other.enablePomodoro, enablePomodoro) || other.enablePomodoro == enablePomodoro)&&(identical(other.uid, uid) || other.uid == uid)&&(identical(other.pomodoroSessions, pomodoroSessions) || other.pomodoroSessions == pomodoroSessions)&&(identical(other.breakTimePreference, breakTimePreference) || other.breakTimePreference == breakTimePreference)&&(identical(other.id, id) || other.id == id)&&(identical(other.taskUrl, taskUrl) || other.taskUrl == taskUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,title,desc,progress,category,priority,dueDate,enablePomodoro,uid,pomodoroSessions,breakTimePreference,id,taskUrl);
+int get hashCode => Object.hash(runtimeType,title,desc,subject,progress,category,priority,dueDate,enablePomodoro,uid,pomodoroSessions,breakTimePreference,id,taskUrl);
 
 @override
 String toString() {
-  return 'TaskModel(title: $title, desc: $desc, progress: $progress, category: $category, priority: $priority, dueDate: $dueDate, enablePomodoro: $enablePomodoro, uid: $uid, pomodoroSessions: $pomodoroSessions, breakTimePreference: $breakTimePreference, id: $id, taskUrl: $taskUrl)';
+  return 'TaskModel(title: $title, desc: $desc, subject: $subject, progress: $progress, category: $category, priority: $priority, dueDate: $dueDate, enablePomodoro: $enablePomodoro, uid: $uid, pomodoroSessions: $pomodoroSessions, breakTimePreference: $breakTimePreference, id: $id, taskUrl: $taskUrl)';
 }
 
 
@@ -269,7 +271,7 @@ abstract mixin class _$TaskModelCopyWith<$Res> implements $TaskModelCopyWith<$Re
   factory _$TaskModelCopyWith(_TaskModel value, $Res Function(_TaskModel) _then) = __$TaskModelCopyWithImpl;
 @override @useResult
 $Res call({
- String title, String desc, int progress, String category, String priority, DateTime dueDate, bool enablePomodoro, String uid, int? pomodoroSessions, int? breakTimePreference, String? id, String? taskUrl
+ String title, String desc, String subject, int progress, String category, String priority,@TimestampConverter() DateTime dueDate, bool enablePomodoro, String uid, int? pomodoroSessions, int? breakTimePreference, String? id, String? taskUrl
 });
 
 
@@ -286,10 +288,11 @@ class __$TaskModelCopyWithImpl<$Res>
 
 /// Create a copy of TaskModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? title = null,Object? desc = null,Object? progress = null,Object? category = null,Object? priority = null,Object? dueDate = null,Object? enablePomodoro = null,Object? uid = null,Object? pomodoroSessions = freezed,Object? breakTimePreference = freezed,Object? id = freezed,Object? taskUrl = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? title = null,Object? desc = null,Object? subject = null,Object? progress = null,Object? category = null,Object? priority = null,Object? dueDate = null,Object? enablePomodoro = null,Object? uid = null,Object? pomodoroSessions = freezed,Object? breakTimePreference = freezed,Object? id = freezed,Object? taskUrl = freezed,}) {
   return _then(_TaskModel(
 title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,desc: null == desc ? _self.desc : desc // ignore: cast_nullable_to_non_nullable
+as String,subject: null == subject ? _self.subject : subject // ignore: cast_nullable_to_non_nullable
 as String,progress: null == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
 as int,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
 as String,priority: null == priority ? _self.priority : priority // ignore: cast_nullable_to_non_nullable

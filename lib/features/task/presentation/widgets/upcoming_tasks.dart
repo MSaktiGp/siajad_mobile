@@ -7,10 +7,14 @@ import 'package:siajad_mobile/l10n/l10n.dart';
 import 'package:siajad_mobile/util/extensions.dart';
 
 class UpcomingTasks extends StatefulWidget {
-  const UpcomingTasks({super.key, required this.sectionTitle, required this.taskLength});
+  const UpcomingTasks({
+    required this.sectionTitle,
+    required this.tasks,
+    super.key,
+  });
 
   final String sectionTitle;
-  final int taskLength;
+  final List<TaskModel> tasks;
 
   @override
   State<UpcomingTasks> createState() => _UpcomingTasksState();
@@ -19,6 +23,12 @@ class UpcomingTasks extends StatefulWidget {
 class _UpcomingTasksState extends State<UpcomingTasks> {
   @override
   Widget build(BuildContext context) {
+    // Open tasks = progress < 100
+    final openTasks = widget.tasks
+        .where((task) => task.progress < 100)
+        .toList()
+        .length;
+
     return Column(
       spacing: Styles.xlSpacing,
       children: [
@@ -37,22 +47,26 @@ class _UpcomingTasksState extends State<UpcomingTasks> {
             ),
             const Spacer(),
             Text(
-              '${widget.taskLength} ${context.l10n.openTasks.toLowerCase()}',
+              '$openTasks ${context.l10n.openTasks.toLowerCase()}',
               style: context.textTheme.bodySmall?.copyWith(
                 color: ColorValues.base70,
               ),
             ),
           ],
         ),
-        ListView.separated(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: widget.taskLength,
-          separatorBuilder: (context, index) => const SizedBox(height: Styles.xxsSpacing),
-          itemBuilder: (context, index) {
-            return TaskCard(task: generateDummyTask());
-          },
-        ),
+        if (widget.tasks.isEmpty)
+          Text(context.l10n.noDataAvailable)
+        else
+          ListView.separated(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: widget.tasks.length,
+            separatorBuilder: (context, index) =>
+                const SizedBox(height: Styles.xxsSpacing),
+            itemBuilder: (context, index) {
+              return TaskCard(task: widget.tasks[index]);
+            },
+          ),
       ],
     );
   }

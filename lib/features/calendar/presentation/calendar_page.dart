@@ -1,14 +1,22 @@
+import 'dart:async';
+
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:siajad_mobile/core/async_value.dart';
 import 'package:siajad_mobile/core/color_values.dart';
 import 'package:siajad_mobile/core/shared_code.dart';
 import 'package:siajad_mobile/core/styles.dart';
+import 'package:siajad_mobile/features/task/data/task/task_model.dart';
+import 'package:siajad_mobile/features/task/presentation/cubit/task_cubit.dart';
 import 'package:siajad_mobile/features/task/presentation/widgets/upcoming_tasks.dart';
 import 'package:siajad_mobile/l10n/l10n.dart';
 import 'package:siajad_mobile/routes/router.dart';
 import 'package:siajad_mobile/util/extensions.dart';
+import 'package:siajad_mobile/util/logger.dart';
 import 'package:siajad_mobile/widgets/custom_button.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 @RoutePage()
 class CalendarPage extends StatefulWidget {
@@ -21,7 +29,6 @@ class CalendarPage extends StatefulWidget {
 class _CalendarPageState extends State<CalendarPage> {
   int _selectedTabIndex = 1;
   DateTime _currentMonth = DateTime.now();
-  DateTime _selectedDate = DateTime.now();
 
   @override
   Widget build(BuildContext context) {
@@ -29,39 +36,75 @@ class _CalendarPageState extends State<CalendarPage> {
       appBar: AppBar(
         title: Text(context.l10n.calendar),
       ),
-      body: Stack(
-        children: [
-          ListView(
-            padding: const EdgeInsets.fromLTRB(Styles.xlPadding, Styles.smPadding, Styles.xlPadding, Styles.xlPadding),
-            children: [
-              _buildTabBar(),
-              const SizedBox(height: Styles.xlSpacing),
-              _buildCalendar(),
-              const SizedBox(height: Styles.xlSpacing),
-              UpcomingTasks(
-                sectionTitle: context.l10n.upcoming,
-                taskLength: 3,
+      body: RefreshIndicator(
+        onRefresh: () async {
+          unawaited(context.read<TaskCubit>().getMyCurrentTasks());
+        },
+        child: Stack(
+          children: [
+            ListView(
+              padding: const EdgeInsets.fromLTRB(
+                Styles.xlPadding,
+                Styles.smPadding,
+                Styles.xlPadding,
+                Styles.xlPadding,
               ),
-              const SizedBox(height: Styles.xxxlSpacing),
-            ],
-          ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: Styles.smPadding, horizontal: Styles.xlPadding),
-              child: CustomButton(
-                buttonText: context.l10n.addTasks,
-                minHeight: 48,
-                onPressed: () async {
-                  final res = await context.router.push(const AddTasksRoute());
-                  if (res is String) {
-                    context.showSnackBar(message: res);
-                  }
-                },
+              children: [
+                _buildTabBar(),
+                const SizedBox(height: Styles.xlSpacing),
+                _buildCalendar(),
+                const SizedBox(height: Styles.xlSpacing),
+                BlocBuilder<TaskCubit, TaskState>(
+                  buildWhen: (prev, curr) =>
+                      prev.currentTasks != curr.currentTasks,
+                  builder: (context, state) {
+                    var isLoading = true;
+                    final tasks = state.currentTasks.maybeMap(
+                      orElse: () {
+                        isLoading = true;
+                        return [generateDummyTask()];
+                      },
+                      data: (s) {
+                        isLoading = false;
+                        return s.data;
+                      },
+                    );
+
+                    logger.d('Current Tasks: ${tasks.length}, isLoading: $isLoading');
+
+                    return Skeletonizer(
+                      enabled: isLoading,
+                      child: UpcomingTasks(
+                        sectionTitle: context.l10n.tasks,
+                        tasks: tasks,
+                      ),
+                    );
+                  },
+                ),
+                const SizedBox(height: Styles.xxxlSpacing),
+              ],
+            ),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: Styles.smPadding,
+                  horizontal: Styles.xlPadding,
+                ),
+                child: CustomButton(
+                  buttonText: context.l10n.addTasks,
+                  minHeight: 48,
+                  onPressed: () async {
+                    final res = await context.router.push(AddTasksRoute());
+                    if (res is String) {
+                      context.showSnackBar(message: res);
+                    }
+                  },
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -101,7 +144,7 @@ class _CalendarPageState extends State<CalendarPage> {
           child: Text(
             title,
             textAlign: TextAlign.center,
-            style: context.textTheme.titleLarge
+            style: context.textTheme.titleLarge,
           ),
         ),
       ),
@@ -137,7 +180,7 @@ class _CalendarPageState extends State<CalendarPage> {
         ),
         Text(
           SharedCode.toMMMMyyyy(_currentMonth),
-            style: context.textTheme.titleLarge?.copyWith(fontSize: 20)
+          style: context.textTheme.titleLarge?.copyWith(fontSize: 20),
         ),
         IconButton(
           icon: const Icon(Icons.chevron_right),
@@ -165,7 +208,7 @@ class _CalendarPageState extends State<CalendarPage> {
             day,
             textAlign: TextAlign.center,
             style: context.textTheme.bodySmall?.copyWith(
-                color: ColorValues.black.withAlpha(50)
+              color: ColorValues.black.withAlpha(50),
             ),
           ),
         );
@@ -181,34 +224,58 @@ class _CalendarPageState extends State<CalendarPage> {
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: List.generate(7, (index) {
         final date = startOfWeek.add(Duration(days: index));
-        final isSelected = date.day == _selectedDate.day &&
-            date.month == _selectedDate.month &&
-            date.year == _selectedDate.year;
-        final hasTask = date.day.isEven;
+        // Pending tasks
+        final pendingTasks = context
+            .read<TaskCubit>()
+            .state
+            .pendingTasks
+            .maybeMap(orElse: () => <TaskModel>[], data: (s) => s.data);
+        final hasTask = pendingTasks.any(
+          (task) =>
+              task.dueDate.day == date.day &&
+              task.dueDate.month == date.month &&
+              task.dueDate.year == date.year,
+        );
+        final selectedDate = context.read<TaskCubit>().selectedDate;
+        final isSelected =
+            date.day == selectedDate.day &&
+            date.month == selectedDate.month &&
+            date.year == selectedDate.year;
 
         return Expanded(
           child: GestureDetector(
             onTap: () {
               setState(() {
-                _selectedDate = date;
+                context.read<TaskCubit>().selectedDate = date;
               });
+              context.read<TaskCubit>().getMyCurrentTasks();
             },
             child: Column(
               children: [
                 Container(
-                  margin: EdgeInsets.symmetric(horizontal: isSelected ? 0 : Styles.smPadding),
-                  padding: const EdgeInsets.symmetric(vertical: Styles.smPadding),
+                  margin: EdgeInsets.symmetric(
+                    horizontal: isSelected ? 0 : Styles.smPadding,
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: Styles.smPadding,
+                  ),
                   decoration: BoxDecoration(
-                    color: isSelected ? ColorValues.primary50 : Colors.transparent,
+                    color: isSelected
+                        ? ColorValues.primary50
+                        : Colors.transparent,
                     shape: isSelected ? BoxShape.circle : BoxShape.rectangle,
-                    border: !isSelected && hasTask ? const Border(bottom: BorderSide(color: ColorValues.primary50)) : null
+                    border: !isSelected && hasTask
+                        ? const Border(
+                            bottom: BorderSide(color: ColorValues.primary50),
+                          )
+                        : null,
                   ),
                   alignment: Alignment.center,
                   child: Text(
                     '${date.day}',
                     style: context.textTheme.bodySmall?.copyWith(
                       fontWeight: FontWeight.w500,
-                      color: isSelected ? ColorValues.white : ColorValues.black
+                      color: isSelected ? ColorValues.white : ColorValues.black,
                     ),
                   ),
                 ),

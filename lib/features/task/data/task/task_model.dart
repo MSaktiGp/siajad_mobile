@@ -1,4 +1,6 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:siajad_mobile/util/timestamp_converter.dart';
 
 part 'task_model.freezed.dart';
 part 'task_model.g.dart';
@@ -8,10 +10,11 @@ abstract class TaskModel with _$TaskModel {
   const factory TaskModel({
     required String title,
     required String desc,
+    required String subject,
     required int progress,
     required String category,
     required String priority,
-    required DateTime dueDate,
+    @TimestampConverter() required DateTime dueDate,
     required bool enablePomodoro,
     required String uid,
     int? pomodoroSessions,
@@ -28,6 +31,7 @@ TaskModel generateDummyTask() {
     uid: '1',
     id: '1',
     title: 'Jaringan Komputer',
+    subject: 'Jarkom',
     desc: 'Laporan Praktikum',
     progress: 70,
     category: 'Report',

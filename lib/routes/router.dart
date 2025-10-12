@@ -1,5 +1,7 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter/foundation.dart';
 import 'package:siajad_mobile/features/pages.dart';
+import 'package:siajad_mobile/features/task/data/task/task_model.dart';
 
 part 'router.gr.dart';
 
@@ -45,7 +47,6 @@ class AppRouter extends RootStackRouter {
       page: DashboardRoute.page,
       path: '/dashboard',
       transitionsBuilder: TransitionsBuilders.fadeIn,
-      durationInMilliseconds: 300,
       children: [
         CustomRoute<void>(
           page: HomeRoute.page,

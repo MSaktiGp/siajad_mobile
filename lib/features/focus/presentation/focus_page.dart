@@ -1,13 +1,18 @@
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:siajad_mobile/core/async_value.dart';
 import 'package:siajad_mobile/core/styles.dart';
 import 'package:siajad_mobile/features/focus/presentation/widgets/focus_chart.dart';
+import 'package:siajad_mobile/features/task/data/task/task_model.dart';
+import 'package:siajad_mobile/features/task/presentation/cubit/task_cubit.dart';
 import 'package:siajad_mobile/features/task/presentation/widgets/upcoming_tasks.dart';
 import 'package:siajad_mobile/l10n/l10n.dart';
 import 'package:siajad_mobile/routes/router.dart';
 import 'package:siajad_mobile/util/extensions.dart';
 import 'package:siajad_mobile/widgets/custom_button.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 @RoutePage()
 class FocusPage extends StatefulWidget {
@@ -47,9 +52,31 @@ class _FocusPageState extends State<FocusPage> {
               const SizedBox(height: Styles.xlSpacing),
               const FocusChart(),
               const SizedBox(height: Styles.xlSpacing),
-              UpcomingTasks(
-                sectionTitle: context.l10n.tasks,
-                taskLength: 3,
+              BlocBuilder<TaskCubit, TaskState>(
+                buildWhen: (prev, curr) =>
+                prev.pendingTasks !=
+                    curr.pendingTasks,
+                builder: (context, state) {
+                  var isLoading = true;
+                  final tasks = state.upcomingTomorrowTasks.maybeMap(
+                    orElse: () {
+                      isLoading = true;
+                      return [generateDummyTask()];
+                    },
+                    data: (s) {
+                      isLoading = false;
+                      return s.data;
+                    },
+                  );
+
+                  return Skeletonizer(
+                    enabled: isLoading,
+                    child: UpcomingTasks(
+                      sectionTitle: context.l10n.tasks,
+                      tasks: tasks,
+                    ),
+                  );
+                },
               ),
               const SizedBox(height: Styles.xxxlSpacing),
             ],

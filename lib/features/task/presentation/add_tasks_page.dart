@@ -17,13 +17,16 @@ import 'package:siajad_mobile/util/validator.dart';
 import 'package:siajad_mobile/widgets/custom_attachment_field.dart';
 import 'package:siajad_mobile/widgets/custom_button.dart';
 import 'package:siajad_mobile/widgets/custom_dropdown_field.dart';
+import 'package:siajad_mobile/widgets/custom_slider_field.dart';
 import 'package:siajad_mobile/widgets/custom_step_counter.dart';
 import 'package:siajad_mobile/widgets/custom_switch_card.dart';
 import 'package:siajad_mobile/widgets/custom_text_field.dart';
 
 @RoutePage()
 class AddTasksPage extends StatefulWidget {
-  const AddTasksPage({super.key});
+  const AddTasksPage({super.key, this.task});
+
+  final TaskModel? task;
 
   @override
   State<AddTasksPage> createState() => _AddTasksPageState();
@@ -36,63 +39,59 @@ class _AddTasksPageState extends State<AddTasksPage> {
   final TextEditingController _descriptionController = TextEditingController();
   final TextEditingController _subjectController = TextEditingController();
   final TextEditingController _dateController = TextEditingController();
-  final int _progress = 0;
+  int _progress = 0;
   XFile? _attachment;
   late final TaskCubit _cubit = context.read<TaskCubit>();
 
   late final List<DropdownMenuItem<String>> _taskCategoryOptions =
-  DbHelper.generateTaskCategories()
-      .map(
-        (e) =>
-        DropdownMenuItem(
-          value: e,
-          child: Text(
-            e,
-            style: context.textTheme.bodyLarge,
-          ),
-        ),
-  )
-      .toList();
+      DbHelper.generateTaskCategories()
+          .map(
+            (e) => DropdownMenuItem(
+              value: e,
+              child: Text(
+                e,
+                style: context.textTheme.bodyLarge,
+              ),
+            ),
+          )
+          .toList();
 
   late final List<DropdownMenuItem<String>> _priorityLevelOptions =
-  DbHelper.generateTaskPriorities()
-      .map(
-        (e) =>
-        DropdownMenuItem(
-          value: e,
-          child: Text(
-            e,
-            style: context.textTheme.bodyLarge,
-          ),
-        ),
-  )
-      .toList();
+      DbHelper.generateTaskPriorities()
+          .map(
+            (e) => DropdownMenuItem(
+              value: e,
+              child: Text(
+                e,
+                style: context.textTheme.bodyLarge,
+              ),
+            ),
+          )
+          .toList();
 
   late final List<DropdownMenuItem<String>> _pomodoroOptions = PomodoroSession
       .values
       .map(
-        (e) =>
-        DropdownMenuItem(
+        (e) => DropdownMenuItem(
           value: e.sessionCount.toString(),
           child: Text(
             e.label,
             style: context.textTheme.bodyLarge,
           ),
         ),
-  )
+      )
       .toList();
 
   late final List<DropdownMenuItem<String>> _breakOptions = BreakTime.values
       .map(
-        (e) =>
-        DropdownMenuItem(
+        (e) => DropdownMenuItem(
           value: e.minutes.toString(),
           child: Text(
             e.label,
             style: context.textTheme.bodyLarge,
           ),
         ),
-  )
+      )
       .toList();
 
   bool _hasPomodoro = false;
@@ -102,6 +101,26 @@ class _AddTasksPageState extends State<AddTasksPage> {
   String? _selectedBreak;
   DateTime? _dueDate;
   int _completedStep = 0;
+
+  @override
+  void initState() {
+    if (widget.task != null) {
+      _titleController.text = widget.task!.title;
+      _descriptionController.text = widget.task!.desc;
+      _subjectController.text = widget.task!.subject;
+      _selectedTaskCategory = widget.task!.category;
+      _selectedPriorityLevel = widget.task!.priority;
+      _dueDate = widget.task!.dueDate;
+      _dateController.text = SharedCode.toEEdMMM(_dueDate!);
+      _hasPomodoro = widget.task!.enablePomodoro;
+      if (_hasPomodoro) {
+        _selectedPomodoro = widget.task!.pomodoroSessions.toString();
+        _selectedBreak = widget.task!.breakTimePreference.toString();
+      }
+      _progress = widget.task!.progress;
+    }
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -129,7 +148,7 @@ class _AddTasksPageState extends State<AddTasksPage> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(context.l10n.addTasks),
+          title: Text(widget.task != null ? context.l10n.editTask : context.l10n.addTasks),
         ),
         body: Column(
           children: [
@@ -201,11 +220,13 @@ class _AddTasksPageState extends State<AddTasksPage> {
                               ),
                               _buildDateField(),
                               CustomAttachmentField(
+                                url: widget.task?.taskUrl,
                                 onFilePicked: (result) {
                                   _attachment = result;
                                   logger.d('Attachment: $_attachment');
                                 },
                               ),
+                              _buildProgressField(),
                             ],
                           ),
                         )
@@ -232,9 +253,11 @@ class _AddTasksPageState extends State<AddTasksPage> {
                                 value: _selectedPomodoro,
                                 label: context.l10n.pomodoroSessions,
                                 hint: context.l10n.pomodoroSessionsHint,
-                                validator: _hasPomodoro ? Validator(
-                                  context: context,
-                                ).emptyValidator : null,
+                                validator: _hasPomodoro
+                                    ? Validator(
+                                        context: context,
+                                      ).emptyValidator
+                                    : null,
                                 onChanged: (v) {
                                   setState(() {
                                     _selectedPomodoro = v;
@@ -247,9 +270,11 @@ class _AddTasksPageState extends State<AddTasksPage> {
                                 value: _selectedBreak,
                                 label: context.l10n.breakTimePreference,
                                 hint: context.l10n.breakTimePreferenceHint,
-                                validator: _hasPomodoro ? Validator(
-                                  context: context,
-                                ).emptyValidator : null,
+                                validator: _hasPomodoro
+                                    ? Validator(
+                                        context: context,
+                                      ).emptyValidator
+                                    : null,
                                 onChanged: (v) {
                                   setState(() {
                                     _selectedBreak = v;
@@ -288,13 +313,17 @@ class _AddTasksPageState extends State<AddTasksPage> {
 
                             final title = _titleController.text.trim();
                             final desc = _descriptionController.text.trim();
+                            final subject = _subjectController.text.trim();
                             final category = _selectedTaskCategory!;
                             final priority = _selectedPriorityLevel!;
                             final dueDate = _dueDate!;
                             final task = TaskModel(
+                              id: widget.task?.id,
                               uid: DbHelper.auth.currentUser!.uid,
+                              subject: subject,
                               title: title,
                               desc: desc,
+                              taskUrl: widget.task?.taskUrl,
                               progress: _progress,
                               category: category,
                               priority: priority,
@@ -323,6 +352,21 @@ class _AddTasksPageState extends State<AddTasksPage> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildProgressField() {
+    return CustomSliderField(
+      min: 0,
+      max: 100,
+      value: _progress.toDouble(),
+      divisions: 10,
+      label: context.l10n.progress,
+      onChanged: (v) {
+        setState(() {
+          _progress = v.toInt();
+        });
+      },
     );
   }
 

@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
+import 'package:siajad_mobile/core/async_value.dart';
 import 'package:siajad_mobile/core/color_values.dart';
 import 'package:siajad_mobile/core/styles.dart';
+import 'package:siajad_mobile/features/task/presentation/cubit/task_cubit.dart';
 import 'package:siajad_mobile/l10n/l10n.dart';
 import 'package:siajad_mobile/util/extensions.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 enum TaskStatus { priority, upcoming, overdue, pending }
 
@@ -33,17 +37,97 @@ class _MyTaskState extends State<MyTask> {
           mainAxisSpacing: Styles.mdSpacing,
           childAspectRatio: 1.1,
           children: [
-            _buildTaskCard(TaskStatus.priority, 9, 20),
-            _buildTaskCard(TaskStatus.upcoming, 3, 15),
-            _buildTaskCard(TaskStatus.overdue, 1, 20),
-            _buildTaskCard(TaskStatus.pending, 2, 6),
+            BlocBuilder<TaskCubit, TaskState>(
+              buildWhen: (prev, curr) =>
+                  prev.priorityTasks != curr.priorityTasks,
+              builder: (context, state) {
+                var isLoading = false;
+                var length = 0;
+                state.priorityTasks.maybeMap(
+                  orElse: () {
+                    isLoading = true;
+                  },
+                  data: (s) {
+                    length = s.data.length;
+                    isLoading = false;
+                  },
+                );
+                return Skeletonizer(
+                  enabled: isLoading,
+                  child: _buildTaskCard(TaskStatus.priority, length),
+                );
+              },
+            ),
+            BlocBuilder<TaskCubit, TaskState>(
+              buildWhen: (prev, curr) =>
+              prev.upcomingTasks != curr.upcomingTasks,
+              builder: (context, state) {
+                var isLoading = false;
+                var length = 0;
+                state.upcomingTasks.maybeMap(
+                  orElse: () {
+                    isLoading = true;
+                  },
+                  data: (s) {
+                    length = s.data.length;
+                    isLoading = false;
+                  },
+                );
+                return Skeletonizer(
+                  enabled: isLoading,
+                  child: _buildTaskCard(TaskStatus.upcoming, length),
+                );
+              },
+            ),
+            BlocBuilder<TaskCubit, TaskState>(
+              buildWhen: (prev, curr) =>
+              prev.overdueTasks != curr.overdueTasks,
+              builder: (context, state) {
+                var isLoading = false;
+                var length = 0;
+                state.overdueTasks.maybeMap(
+                  orElse: () {
+                    isLoading = true;
+                  },
+                  data: (s) {
+                    length = s.data.length;
+                    isLoading = false;
+                  },
+                );
+                return Skeletonizer(
+                  enabled: isLoading,
+                  child: _buildTaskCard(TaskStatus.overdue, length),
+                );
+              },
+            ),
+            BlocBuilder<TaskCubit, TaskState>(
+              buildWhen: (prev, curr) =>
+              prev.pendingTasks != curr.pendingTasks,
+              builder: (context, state) {
+                var isLoading = false;
+                var length = 0;
+                state.pendingTasks.maybeMap(
+                  orElse: () {
+                    isLoading = true;
+                  },
+                  data: (s) {
+                    length = s.data.length;
+                    isLoading = false;
+                  },
+                );
+                return Skeletonizer(
+                  enabled: isLoading,
+                  child: _buildTaskCard(TaskStatus.pending, length),
+                );
+              },
+            ),
           ],
         ),
       ],
     );
   }
 
-  Widget _buildTaskCard(TaskStatus taskStatus, int completedTask, int totalTask) {
+  Widget _buildTaskCard(TaskStatus taskStatus, int totalTask) {
     late Color color;
     late String title;
     late IconData icon;
@@ -100,7 +184,7 @@ class _MyTaskState extends State<MyTask> {
             ),
           ),
           Text(
-            '$completedTask/$totalTask ${context.l10n.task}',
+            '$totalTask ${context.l10n.task}',
             style: context.textTheme.displaySmall,
           ),
         ],

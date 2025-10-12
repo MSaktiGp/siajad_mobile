@@ -28,18 +28,48 @@ class AddReminderRoute extends PageRouteInfo<void> {
 
 /// generated route for
 /// [AddTasksPage]
-class AddTasksRoute extends PageRouteInfo<void> {
-  const AddTasksRoute({List<PageRouteInfo>? children})
-    : super(AddTasksRoute.name, initialChildren: children);
+class AddTasksRoute extends PageRouteInfo<AddTasksRouteArgs> {
+  AddTasksRoute({Key? key, TaskModel? task, List<PageRouteInfo>? children})
+    : super(
+        AddTasksRoute.name,
+        args: AddTasksRouteArgs(key: key, task: task),
+        initialChildren: children,
+      );
 
   static const String name = 'AddTasksRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return const AddTasksPage();
+      final args = data.argsAs<AddTasksRouteArgs>(
+        orElse: () => const AddTasksRouteArgs(),
+      );
+      return AddTasksPage(key: args.key, task: args.task);
     },
   );
+}
+
+class AddTasksRouteArgs {
+  const AddTasksRouteArgs({this.key, this.task});
+
+  final Key? key;
+
+  final TaskModel? task;
+
+  @override
+  String toString() {
+    return 'AddTasksRouteArgs{key: $key, task: $task}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AddTasksRouteArgs) return false;
+    return key == other.key && task == other.task;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ task.hashCode;
 }
 
 /// generated route for

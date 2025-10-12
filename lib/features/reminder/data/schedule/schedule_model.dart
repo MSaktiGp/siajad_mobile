@@ -1,5 +1,7 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:siajad_mobile/features/authentication/data/user/user_model.dart';
+import 'package:siajad_mobile/util/timestamp_converter.dart';
 
 part 'schedule_model.freezed.dart';
 
@@ -13,9 +15,9 @@ abstract class ScheduleModel with _$ScheduleModel {
     required String place,
     required String reminderType,
     required String repeat,
-    required DateTime startAt,
-    required DateTime endAt,
-    required DateTime remindAt,
+    @TimestampConverter() required DateTime startAt,
+    @TimestampConverter() required DateTime endAt,
+    @TimestampConverter() required DateTime remindAt,
     required String uid,
     String? id,
     @Default(false) bool pushNotification,

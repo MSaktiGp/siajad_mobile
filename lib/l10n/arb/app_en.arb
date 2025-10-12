@@ -185,5 +185,9 @@
   "remindDate": "Remind Date",
   "endDate": "End Date",
   "startDateError": "Start date cannot be after end date.",
-  "endDateError": "End date cannot be before start date."
+  "endDateError": "End date cannot be before start date.",
+  "noDataAvailable": "No data available",
+  "progress": "Progress",
+  "openFile": "Open File",
+  "editTask": "Edit Task"
 }
