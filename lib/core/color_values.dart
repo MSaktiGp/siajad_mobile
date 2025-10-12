@@ -30,7 +30,7 @@ class ColorValues {
   static const danger80 = Color(0xFF5E1610);
   static const danger70 = Color(0xFF800000);
   static const danger60 = Color(0xFFBB2D21);
-  static const danger50 = Color(0xFFEA3829);
+  static const danger50 = Color(0xFFC1512F);
   static const danger40 = Color(0xFFEE6054);
   static const danger30 = Color(0xFFF2887F);
   static const danger20 = Color(0xFFFFEFEF);

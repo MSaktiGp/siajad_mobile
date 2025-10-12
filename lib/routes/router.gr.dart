@@ -219,6 +219,22 @@ class ReminderRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [SettingsFocusPage]
+class SettingsFocusRoute extends PageRouteInfo<void> {
+  const SettingsFocusRoute({List<PageRouteInfo>? children})
+    : super(SettingsFocusRoute.name, initialChildren: children);
+
+  static const String name = 'SettingsFocusRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const SettingsFocusPage();
+    },
+  );
+}
+
+/// generated route for
 /// [SignUpPage]
 class SignUpRoute extends PageRouteInfo<void> {
   const SignUpRoute({List<PageRouteInfo>? children})

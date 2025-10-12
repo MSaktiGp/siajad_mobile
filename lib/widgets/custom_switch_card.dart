@@ -6,12 +6,14 @@ import 'package:siajad_mobile/l10n/l10n.dart';
 import 'package:siajad_mobile/util/extensions.dart';
 
 class CustomSwitchCard extends StatefulWidget {
-  const CustomSwitchCard({required this.label, this.isOptional = false, required this.value, super.key, this.desc, this.onChanged});
+  const CustomSwitchCard({required this.label, this.isOptional = false, required this.value, super.key, this.desc, this.onChanged, this.isSet, this.icon});
 
   final String label;
   final String? desc;
   final bool isOptional;
   final bool value;
+  final bool? isSet;
+  final IconData? icon;
   final Function(bool)? onChanged;
 
   @override
@@ -37,6 +39,11 @@ class _CustomSwitchCardState extends State<CustomSwitchCard> {
       child: Row(
         spacing: Styles.mdSpacing,
         children: [
+          if (widget.icon != null) Icon(
+            widget.icon!,
+            size: Styles.mdIcon,
+            color: ColorValues.primary50,
+          ),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -63,7 +70,14 @@ class _CustomSwitchCardState extends State<CustomSwitchCard> {
                   style: context.textTheme.labelLarge?.copyWith(
                     color: ColorValues.base90,
                   ),
-                )
+                ),
+                if (widget.isSet == true) Text(
+                  context.l10n.set,
+                  style: context.textTheme.labelLarge?.copyWith(
+                    color: ColorValues.danger50,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ],
             ),
           ),
