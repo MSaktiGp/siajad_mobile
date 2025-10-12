@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ReminderState {
 
- AsyncValue<bool> get saveStatus; AsyncValue<CalendarType> get calendarType; AsyncValue<ScheduleModel> get reminders;
+ AsyncValue<bool> get saveStatus; AsyncValue<CalendarType> get calendarType; AsyncValue<List<ScheduleModel>> get reminders;
 /// Create a copy of ReminderState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -45,11 +45,11 @@ abstract mixin class $ReminderStateCopyWith<$Res>  {
   factory $ReminderStateCopyWith(ReminderState value, $Res Function(ReminderState) _then) = _$ReminderStateCopyWithImpl;
 @useResult
 $Res call({
- AsyncValue<bool> saveStatus, AsyncValue<CalendarType> calendarType, AsyncValue<ScheduleModel> reminders
+ AsyncValue<bool> saveStatus, AsyncValue<CalendarType> calendarType, AsyncValue<List<ScheduleModel>> reminders
 });
 
 
-$AsyncValueCopyWith<bool, $Res> get saveStatus;$AsyncValueCopyWith<CalendarType, $Res> get calendarType;$AsyncValueCopyWith<ScheduleModel, $Res> get reminders;
+$AsyncValueCopyWith<bool, $Res> get saveStatus;$AsyncValueCopyWith<CalendarType, $Res> get calendarType;$AsyncValueCopyWith<List<ScheduleModel>, $Res> get reminders;
 
 }
 /// @nodoc
@@ -67,7 +67,7 @@ class _$ReminderStateCopyWithImpl<$Res>
 saveStatus: null == saveStatus ? _self.saveStatus : saveStatus // ignore: cast_nullable_to_non_nullable
 as AsyncValue<bool>,calendarType: null == calendarType ? _self.calendarType : calendarType // ignore: cast_nullable_to_non_nullable
 as AsyncValue<CalendarType>,reminders: null == reminders ? _self.reminders : reminders // ignore: cast_nullable_to_non_nullable
-as AsyncValue<ScheduleModel>,
+as AsyncValue<List<ScheduleModel>>,
   ));
 }
 /// Create a copy of ReminderState
@@ -92,9 +92,9 @@ $AsyncValueCopyWith<CalendarType, $Res> get calendarType {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$AsyncValueCopyWith<ScheduleModel, $Res> get reminders {
+$AsyncValueCopyWith<List<ScheduleModel>, $Res> get reminders {
   
-  return $AsyncValueCopyWith<ScheduleModel, $Res>(_self.reminders, (value) {
+  return $AsyncValueCopyWith<List<ScheduleModel>, $Res>(_self.reminders, (value) {
     return _then(_self.copyWith(reminders: value));
   });
 }
@@ -179,7 +179,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AsyncValue<bool> saveStatus,  AsyncValue<CalendarType> calendarType,  AsyncValue<ScheduleModel> reminders)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AsyncValue<bool> saveStatus,  AsyncValue<CalendarType> calendarType,  AsyncValue<List<ScheduleModel>> reminders)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ReminderState() when $default != null:
 return $default(_that.saveStatus,_that.calendarType,_that.reminders);case _:
@@ -200,7 +200,7 @@ return $default(_that.saveStatus,_that.calendarType,_that.reminders);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AsyncValue<bool> saveStatus,  AsyncValue<CalendarType> calendarType,  AsyncValue<ScheduleModel> reminders)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AsyncValue<bool> saveStatus,  AsyncValue<CalendarType> calendarType,  AsyncValue<List<ScheduleModel>> reminders)  $default,) {final _that = this;
 switch (_that) {
 case _ReminderState():
 return $default(_that.saveStatus,_that.calendarType,_that.reminders);case _:
@@ -220,7 +220,7 @@ return $default(_that.saveStatus,_that.calendarType,_that.reminders);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AsyncValue<bool> saveStatus,  AsyncValue<CalendarType> calendarType,  AsyncValue<ScheduleModel> reminders)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AsyncValue<bool> saveStatus,  AsyncValue<CalendarType> calendarType,  AsyncValue<List<ScheduleModel>> reminders)?  $default,) {final _that = this;
 switch (_that) {
 case _ReminderState() when $default != null:
 return $default(_that.saveStatus,_that.calendarType,_that.reminders);case _:
@@ -240,7 +240,7 @@ class _ReminderState implements ReminderState {
 
 @override final  AsyncValue<bool> saveStatus;
 @override final  AsyncValue<CalendarType> calendarType;
-@override final  AsyncValue<ScheduleModel> reminders;
+@override final  AsyncValue<List<ScheduleModel>> reminders;
 
 /// Create a copy of ReminderState
 /// with the given fields replaced by the non-null parameter values.
@@ -272,11 +272,11 @@ abstract mixin class _$ReminderStateCopyWith<$Res> implements $ReminderStateCopy
   factory _$ReminderStateCopyWith(_ReminderState value, $Res Function(_ReminderState) _then) = __$ReminderStateCopyWithImpl;
 @override @useResult
 $Res call({
- AsyncValue<bool> saveStatus, AsyncValue<CalendarType> calendarType, AsyncValue<ScheduleModel> reminders
+ AsyncValue<bool> saveStatus, AsyncValue<CalendarType> calendarType, AsyncValue<List<ScheduleModel>> reminders
 });
 
 
-@override $AsyncValueCopyWith<bool, $Res> get saveStatus;@override $AsyncValueCopyWith<CalendarType, $Res> get calendarType;@override $AsyncValueCopyWith<ScheduleModel, $Res> get reminders;
+@override $AsyncValueCopyWith<bool, $Res> get saveStatus;@override $AsyncValueCopyWith<CalendarType, $Res> get calendarType;@override $AsyncValueCopyWith<List<ScheduleModel>, $Res> get reminders;
 
 }
 /// @nodoc
@@ -294,7 +294,7 @@ class __$ReminderStateCopyWithImpl<$Res>
 saveStatus: null == saveStatus ? _self.saveStatus : saveStatus // ignore: cast_nullable_to_non_nullable
 as AsyncValue<bool>,calendarType: null == calendarType ? _self.calendarType : calendarType // ignore: cast_nullable_to_non_nullable
 as AsyncValue<CalendarType>,reminders: null == reminders ? _self.reminders : reminders // ignore: cast_nullable_to_non_nullable
-as AsyncValue<ScheduleModel>,
+as AsyncValue<List<ScheduleModel>>,
   ));
 }
 
@@ -320,9 +320,9 @@ $AsyncValueCopyWith<CalendarType, $Res> get calendarType {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$AsyncValueCopyWith<ScheduleModel, $Res> get reminders {
+$AsyncValueCopyWith<List<ScheduleModel>, $Res> get reminders {
   
-  return $AsyncValueCopyWith<ScheduleModel, $Res>(_self.reminders, (value) {
+  return $AsyncValueCopyWith<List<ScheduleModel>, $Res>(_self.reminders, (value) {
     return _then(_self.copyWith(reminders: value));
   });
 }

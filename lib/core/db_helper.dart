@@ -245,3 +245,17 @@ enum CalendarType {
   week,
   month;
 }
+
+enum TimerMode {
+  countdown,
+  countingFromZero;
+
+  String get value {
+    switch (this) {
+      case TimerMode.countdown:
+        return 'countdown';
+      case TimerMode.countingFromZero:
+        return 'countingFromZero';
+    }
+  }
+}

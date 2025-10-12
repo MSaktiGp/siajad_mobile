@@ -7,10 +7,14 @@ import 'package:siajad_mobile/l10n/l10n.dart';
 import 'package:siajad_mobile/util/extensions.dart';
 
 class CourseSchedule extends StatefulWidget {
-  const CourseSchedule({super.key, required this.sectionTitle, required this.scheduleLength});
+  const CourseSchedule({
+    required this.sectionTitle,
+    required this.schedules,
+    super.key,
+  });
 
   final String sectionTitle;
-  final int scheduleLength;
+  final List<ScheduleModel> schedules;
 
   @override
   State<CourseSchedule> createState() => _CourseScheduleState();
@@ -37,24 +41,27 @@ class _CourseScheduleState extends State<CourseSchedule> {
             ),
             const Spacer(),
             Text(
-              '${widget.scheduleLength} ${context.l10n.openTasks.toLowerCase()}',
+              '${widget.schedules.length} ${context.l10n.schedules.toLowerCase()}',
               style: context.textTheme.bodySmall?.copyWith(
                 color: ColorValues.base70,
               ),
             ),
           ],
         ),
-        ListView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: widget.scheduleLength,
-          itemBuilder: (context, index) {
-            return ScheduleItem(
-              schedule: generateDummySchedule(),
-              isHighlighted: index == 0,
-            );
-          },
-        ),
+        if (widget.schedules.isEmpty)
+          Text(context.l10n.noDataAvailable)
+        else
+          ListView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: widget.schedules.length,
+            itemBuilder: (context, index) {
+              return ScheduleItem(
+                schedule: widget.schedules[index],
+                isHighlighted: index == 0,
+              );
+            },
+          ),
       ],
     );
   }

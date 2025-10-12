@@ -1,14 +1,22 @@
+import 'dart:async';
+
 import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:siajad_mobile/core/async_value.dart';
 import 'package:siajad_mobile/core/color_values.dart';
 import 'package:siajad_mobile/core/shared_code.dart';
 import 'package:siajad_mobile/core/styles.dart';
+import 'package:siajad_mobile/features/reminder/data/schedule/schedule_model.dart';
+import 'package:siajad_mobile/features/reminder/presentation/cubit/reminder_cubit.dart';
 import 'package:siajad_mobile/features/reminder/presentation/widgets/course_schedule.dart';
 import 'package:siajad_mobile/l10n/l10n.dart';
 import 'package:siajad_mobile/routes/router.dart';
 import 'package:siajad_mobile/util/extensions.dart';
+import 'package:siajad_mobile/util/logger.dart';
 import 'package:siajad_mobile/widgets/custom_button.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 @RoutePage()
 class ReminderPage extends StatefulWidget {
@@ -22,6 +30,13 @@ class _ReminderPageState extends State<ReminderPage> {
   int _selectedTabIndex = 1;
   DateTime _currentMonth = DateTime.now();
   DateTime _selectedDate = DateTime.now();
+  late final ReminderCubit _cubit = context.read<ReminderCubit>();
+
+  @override
+  void initState() {
+    _cubit.getReminders();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,49 +44,78 @@ class _ReminderPageState extends State<ReminderPage> {
       appBar: AppBar(
         title: Text(context.l10n.reminder),
       ),
-      body: Stack(
-        children: [
-          ListView(
-            padding: const EdgeInsets.fromLTRB(
-              Styles.xlPadding,
-              Styles.smPadding,
-              Styles.xlPadding,
-              Styles.xlPadding,
+      body: RefreshIndicator(
+        onRefresh: () async {
+          unawaited(_cubit.getReminders());
+        },
+        child: Stack(
+          children: [
+            ListView(
+              padding: const EdgeInsets.fromLTRB(
+                Styles.xlPadding,
+                Styles.smPadding,
+                Styles.xlPadding,
+                Styles.xlPadding,
+              ),
+              children: [
+                _buildTabBar(),
+                const SizedBox(height: Styles.xlSpacing),
+                _buildCalendar(),
+                const SizedBox(height: Styles.xlSpacing),
+                BlocBuilder<ReminderCubit, ReminderState>(
+                  bloc: _cubit,
+                  buildWhen: (prev, curr) =>
+                  prev.reminders !=
+                      curr.reminders,
+                  builder: (context, state) {
+                    var isLoading = true;
+                    final schedules = state.reminders.maybeMap(
+                      orElse: () {
+                        isLoading = true;
+                        return [generateDummySchedule()];
+                      },
+                      data: (s) {
+                        isLoading = false;
+                        return s.data;
+                      },
+                    );
+
+                    return Skeletonizer(
+                      enabled: isLoading,
+                      child: CourseSchedule(
+                        sectionTitle: context.l10n.schedule,
+                        schedules: schedules,
+                      ),
+                    );
+                  },
+                ),
+
+                const SizedBox(height: Styles.xxxlSpacing),
+              ],
             ),
-            children: [
-              _buildTabBar(),
-              const SizedBox(height: Styles.xlSpacing),
-              _buildCalendar(),
-              const SizedBox(height: Styles.xlSpacing),
-              CourseSchedule(
-                sectionTitle: context.l10n.schedule,
-                scheduleLength: 4,
-              ),
-              const SizedBox(height: Styles.xxxlSpacing),
-            ],
-          ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                vertical: Styles.smPadding,
-                horizontal: Styles.xlPadding,
-              ),
-              child: CustomButton(
-                buttonText: context.l10n.addReminder,
-                minHeight: 48,
-                onPressed: () async {
-                  final res = await context.router.push(
-                    const AddReminderRoute(),
-                  );
-                  if (res is String) {
-                    context.showSnackBar(message: res);
-                  }
-                },
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: Styles.smPadding,
+                  horizontal: Styles.xlPadding,
+                ),
+                child: CustomButton(
+                  buttonText: context.l10n.addReminder,
+                  minHeight: 48,
+                  onPressed: () async {
+                    final res = await context.router.push(
+                      const AddReminderRoute(),
+                    );
+                    if (res is String) {
+                      context.showSnackBar(message: res);
+                    }
+                  },
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -191,18 +235,32 @@ class _ReminderPageState extends State<ReminderPage> {
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: List.generate(7, (index) {
         final date = startOfWeek.add(Duration(days: index));
+        // Pending tasks
+        final pendingTasks = context
+            .read<ReminderCubit>()
+            .state
+            .reminders
+            .maybeMap(orElse: () => <ScheduleModel>[], data: (s) => s.data);
+        final hasTask = pendingTasks.any(
+              (task) =>
+          task.startAt.day == date.day &&
+              task.startAt.month == date.month &&
+              task.startAt.year == date.year,
+        );
+        final selectedDate = context.read<ReminderCubit>().selectedDate;
         final isSelected =
-            date.day == _selectedDate.day &&
-            date.month == _selectedDate.month &&
-            date.year == _selectedDate.year;
-        final hasTask = date.day.isEven;
+            date.day == selectedDate.day &&
+                date.month == selectedDate.month &&
+                date.year == selectedDate.year;
 
         return Expanded(
           child: GestureDetector(
             onTap: () {
+              logger.d('Selected date: $date');
               setState(() {
-                _selectedDate = date;
+                _cubit.selectedDate = date;
               });
+              _cubit.getReminders();
             },
             child: Column(
               children: [
@@ -220,8 +278,8 @@ class _ReminderPageState extends State<ReminderPage> {
                     shape: isSelected ? BoxShape.circle : BoxShape.rectangle,
                     border: !isSelected && hasTask
                         ? const Border(
-                            bottom: BorderSide(color: ColorValues.primary50),
-                          )
+                      bottom: BorderSide(color: ColorValues.primary50),
+                    )
                         : null,
                   ),
                   alignment: Alignment.center,

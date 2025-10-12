@@ -20,18 +20,56 @@ class ReminderCubit extends Cubit<ReminderState> {
       );
 
   final FirebaseFirestore db = DbHelper.db;
+  DateTime selectedDate = DateTime.now();
 
   Future<void> saveReminder(ScheduleModel reminder) async {
     emit(state.copyWith(saveStatus: const AsyncValue.loading()));
     try {
       final docRef = reminder.id == null
-          ? db.collection('reminders').doc()
-          : db.collection('reminders').doc(reminder.id);
+          ? db.collection(DbHelper.schedules).doc()
+          : db.collection(DbHelper.schedules).doc(reminder.id);
       final newReminder = reminder.copyWith(id: docRef.id);
       await docRef.set(newReminder.toJson());
       emit(state.copyWith(saveStatus: const AsyncValue.data(true)));
+      getReminders();
     } catch (e) {
       emit(state.copyWith(saveStatus: AsyncValue.error(e.toString())));
+    }
+  }
+
+  Future<void> getReminders() async {
+    try {
+      emit(state.copyWith(reminders: const AsyncValue.loading()));
+      final startOfDay = DateTime(
+        selectedDate.year,
+        selectedDate.month,
+        selectedDate.day,
+      );
+      final endOfDay = DateTime(
+        selectedDate.year,
+        selectedDate.month,
+        selectedDate.day,
+        23,
+        59,
+        59,
+      );
+
+      final snapshot = await db
+          .collection(DbHelper.schedules)
+          .where(
+            'startAt',
+            isGreaterThanOrEqualTo: Timestamp.fromDate(startOfDay),
+          )
+          .where('startAt', isLessThanOrEqualTo: Timestamp.fromDate(endOfDay))
+          .get();
+
+      final reminders = snapshot.docs
+          .map((doc) => ScheduleModel.fromJson(doc.data()))
+          .toList();
+
+      emit(state.copyWith(reminders: AsyncValue.data(reminders)));
+    } catch (e) {
+      emit(state.copyWith(reminders: AsyncValue.error(e.toString())));
     }
   }
 }

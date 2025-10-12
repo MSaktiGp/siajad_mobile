@@ -130,6 +130,11 @@ class _ScheduleItemState extends State<ScheduleItem> {
                       CircleAvatar(
                         radius: 12,
                         backgroundColor: _contentColor,
+                        child: Icon(
+                          Icons.person,
+                          size: 16,
+                          color: _backgroundColor,
+                        ),
                       ),
                       Expanded(
                         child: Text(

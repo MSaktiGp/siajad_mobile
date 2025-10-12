@@ -189,5 +189,6 @@
   "noDataAvailable": "No data available",
   "progress": "Progress",
   "openFile": "Open File",
-  "editTask": "Edit Task"
+  "editTask": "Edit Task",
+  "schedules": "schedules"
 }

@@ -146,7 +146,7 @@ class _AddReminderPageState extends State<AddReminderPage> {
                                   });
                                 },
                               ),
-                              if (_selectedRepeat == RepeatTask.custom.label)
+                              if (_selectedRepeat == RepeatTask.custom.value)
                                 _buildRemindDateField(),
                               _buildStartDateField(),
                               _buildEndDateField(),
@@ -231,7 +231,7 @@ class _AddReminderPageState extends State<AddReminderPage> {
                             final endAt = _endDate!;
                             var remindAt = repeatType.getDate(startAt);
 
-                            if (repeat == RepeatTask.custom.label) {
+                            if (repeat == RepeatTask.custom.value) {
                               remindAt = _remindDate!;
                             }
 
@@ -432,7 +432,7 @@ class _AddReminderPageState extends State<AddReminderPage> {
           controller: _remindDateController,
           label: context.l10n.remindDate,
           hint: context.l10n.dateHint,
-          validator: _selectedRepeat == RepeatTask.custom.label
+          validator: _selectedRepeat == RepeatTask.custom.value
               ? Validator(context: context).emptyValidator
               : null,
           suffixIcon: Icons.calendar_today_outlined,
