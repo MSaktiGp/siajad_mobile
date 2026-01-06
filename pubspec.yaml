@@ -16,7 +16,7 @@ dependencies:
   cloud_firestore: ^6.0.2
   dio: ^5.9.0
   easy_debounce: ^2.0.3
-  file_picker: ^10.3.3
+  file_picker: ^10.3.8
   firebase_auth: ^6.1.0
   firebase_core: ^4.1.1
   firebase_storage: ^13.0.2
