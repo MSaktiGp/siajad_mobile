@@ -199,44 +199,44 @@ class _SignUpPageState extends State<SignUpPage> {
               }
             },
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Styles.xlPadding),
-            child: Row(
-              spacing: Styles.smSpacing,
-              children: [
-                const Expanded(
-                  child: Divider(color: ColorValues.text50, thickness: 1),
-                ),
-                Text(
-                  context.l10n.or.toUpperCase(),
-                  style: context.textTheme.headlineMedium,
-                ),
-                const Expanded(
-                  child: Divider(color: ColorValues.text50, thickness: 1),
-                ),
-              ],
-            ),
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            spacing: Styles.xxlSpacing,
-            children: [
-              InkWell(
-                onTap: () {},
-                child: Image.asset(
-                  'assets/authentication/ic_google.png',
-                  width: 8.w,
-                ),
-              ),
-              InkWell(
-                onTap: () {},
-                child: Image.asset(
-                  'assets/authentication/ic_facebook.png',
-                  width: 8.w,
-                ),
-              ),
-            ],
-          ),
+          // Padding(
+          //   padding: const EdgeInsets.symmetric(horizontal: Styles.xlPadding),
+          //   child: Row(
+          //     spacing: Styles.smSpacing,
+          //     children: [
+          //       const Expanded(
+          //         child: Divider(color: ColorValues.text50, thickness: 1),
+          //       ),
+          //       Text(
+          //         context.l10n.or.toUpperCase(),
+          //         style: context.textTheme.headlineMedium,
+          //       ),
+          //       const Expanded(
+          //         child: Divider(color: ColorValues.text50, thickness: 1),
+          //       ),
+          //     ],
+          //   ),
+          // ),
+          // Row(
+          //   mainAxisAlignment: MainAxisAlignment.center,
+          //   spacing: Styles.xxlSpacing,
+          //   children: [
+          //     InkWell(
+          //       onTap: () {},
+          //       child: Image.asset(
+          //         'assets/authentication/ic_google.png',
+          //         width: 8.w,
+          //       ),
+          //     ),
+          //     InkWell(
+          //       onTap: () {},
+          //       child: Image.asset(
+          //         'assets/authentication/ic_facebook.png',
+          //         width: 8.w,
+          //       ),
+          //     ),
+          //   ],
+          // ),
         ],
       ),
     );

@@ -7,6 +7,7 @@ environment:
   sdk: ^3.8.0
 
 dependencies:
+  in_app_purchase: ^3.2.0
   another_flushbar: ^1.12.32
   app_links: ^6.4.1
   auto_route: ^10.1.2
@@ -44,6 +45,7 @@ dependencies:
   supabase_flutter: ^2.10.3
   syncfusion_flutter_charts: ^31.1.19
   url_launcher: ^6.3.2
+  circular_countdown_timer: ^0.2.4
 
 dev_dependencies:
   auto_route_generator: ^10.2.4

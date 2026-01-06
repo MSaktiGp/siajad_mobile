@@ -34,11 +34,21 @@ class _SplashPageState extends State<SplashPage> {
       listenWhen: (prev, curr) => prev.user != curr.user,
       listener: (context, state) {
         state.user.maybeMap(
-          orElse: () {},
+          // KETIKA TIDAK ADA USER (Status Initial), KE LOGIN
+          orElse: () {
+            AutoRouter.of(context).replace(const LoginRoute());
+          },
+          // ATAU JIKA ADA BLOK KHUSUS 'initial':
+          // initial: (_) {
+          //   AutoRouter.of(context).replace(const LoginRoute());
+          // },
           loading: (_) {
+            // Biarkan loading, jangan lakukan apa-apa
           },
           error: (e) {
             context.showSnackBar(message: e.message, isSuccess: false);
+            // Opsional: Jika error koneksi saat cek sesi, mungkin mau diarahkan ke login juga?
+            AutoRouter.of(context).replace(const LoginRoute()); 
           },
           data: (s) {
             final user = s.data;

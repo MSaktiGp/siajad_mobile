@@ -12,6 +12,7 @@ import 'package:siajad_mobile/injector/injector.dart';
 import 'package:siajad_mobile/l10n/gen/app_localizations.dart';
 import 'package:siajad_mobile/routes/router.dart';
 import 'package:sizer/sizer.dart';
+import 'package:siajad_mobile/core/user_status_service.dart';
 
 final appRouter = AppRouter();
 
@@ -47,6 +48,9 @@ class _AppState extends State<App> {
               BlocProvider(
                 create: (_) => Injector.instance<FocusCubit>(),
               ),
+              BlocProvider(
+                create: (context) => UserStatusCubit(), // Tambahkan baris ini
+            ),
             ],
             child: MaterialApp.router(
               theme: AppThemeData.getTheme(context),

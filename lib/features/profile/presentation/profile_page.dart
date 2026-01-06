@@ -173,26 +173,26 @@ class _ProfilePageState extends State<ProfilePage> {
                     ) : null,
                   ),
                 ),
-                Positioned(
-                  top: 1.h,
-                  left: 55.w,
-                  child: GestureDetector(
-                    onTap: () async {
-                      final picker = ImagePicker();
-                      final pickedImage = await picker.pickImage(
-                        source: ImageSource.gallery,
-                      );
-                      if (pickedImage != null) {
-                        // Upload to firebase
-                        await _cubit.updateProfileImage(pickedImage);
-                      }
-                    },
-                    child: const Icon(
-                      Icons.edit,
-                      color: ColorValues.primary50,
-                    ),
-                  ),
-                ),
+                // Positioned(
+                //   top: 1.h,
+                //   left: 55.w,
+                //   child: GestureDetector(
+                //     onTap: () async {
+                //       final picker = ImagePicker();
+                //       final pickedImage = await picker.pickImage(
+                //         source: ImageSource.gallery,
+                //       );
+                //       if (pickedImage != null) {
+                //         // Upload to firebase
+                //         await _cubit.updateProfileImage(pickedImage);
+                //       }
+                //     },
+                //     child: const Icon(
+                //       Icons.edit,
+                //       color: ColorValues.primary50,
+                //     ),
+                //   ),
+                // ),
               ],
             ),
             CustomButton(

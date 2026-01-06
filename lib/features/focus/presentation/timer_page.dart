@@ -234,6 +234,7 @@ class _TimerPageState extends State<TimerPage> {
               spacing: Styles.lgSpacing,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                if (!isBreak)
                 _buildCircleButton(
                   icon: Icons.rotate_left_rounded,
                   onTap: resetTimer,

@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$FocusState {
 
- AsyncValue<List<SessionModel>> get currentSessions; AsyncValue<CalendarType> get calendarType;
+ AsyncValue<List<SessionModel>> get currentSessions; AsyncValue<CalendarType> get calendarType; int get focusDuration; int get shortBreakDuration; int get longBreakDuration; bool get isTimerRunning;
 /// Create a copy of FocusState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $FocusStateCopyWith<FocusState> get copyWith => _$FocusStateCopyWithImpl<FocusSt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FocusState&&(identical(other.currentSessions, currentSessions) || other.currentSessions == currentSessions)&&(identical(other.calendarType, calendarType) || other.calendarType == calendarType));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FocusState&&(identical(other.currentSessions, currentSessions) || other.currentSessions == currentSessions)&&(identical(other.calendarType, calendarType) || other.calendarType == calendarType)&&(identical(other.focusDuration, focusDuration) || other.focusDuration == focusDuration)&&(identical(other.shortBreakDuration, shortBreakDuration) || other.shortBreakDuration == shortBreakDuration)&&(identical(other.longBreakDuration, longBreakDuration) || other.longBreakDuration == longBreakDuration)&&(identical(other.isTimerRunning, isTimerRunning) || other.isTimerRunning == isTimerRunning));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,currentSessions,calendarType);
+int get hashCode => Object.hash(runtimeType,currentSessions,calendarType,focusDuration,shortBreakDuration,longBreakDuration,isTimerRunning);
 
 @override
 String toString() {
-  return 'FocusState(currentSessions: $currentSessions, calendarType: $calendarType)';
+  return 'FocusState(currentSessions: $currentSessions, calendarType: $calendarType, focusDuration: $focusDuration, shortBreakDuration: $shortBreakDuration, longBreakDuration: $longBreakDuration, isTimerRunning: $isTimerRunning)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $FocusStateCopyWith<$Res>  {
   factory $FocusStateCopyWith(FocusState value, $Res Function(FocusState) _then) = _$FocusStateCopyWithImpl;
 @useResult
 $Res call({
- AsyncValue<List<SessionModel>> currentSessions, AsyncValue<CalendarType> calendarType
+ AsyncValue<List<SessionModel>> currentSessions, AsyncValue<CalendarType> calendarType, int focusDuration, int shortBreakDuration, int longBreakDuration, bool isTimerRunning
 });
 
 
@@ -62,11 +62,15 @@ class _$FocusStateCopyWithImpl<$Res>
 
 /// Create a copy of FocusState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? currentSessions = null,Object? calendarType = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? currentSessions = null,Object? calendarType = null,Object? focusDuration = null,Object? shortBreakDuration = null,Object? longBreakDuration = null,Object? isTimerRunning = null,}) {
   return _then(_self.copyWith(
 currentSessions: null == currentSessions ? _self.currentSessions : currentSessions // ignore: cast_nullable_to_non_nullable
 as AsyncValue<List<SessionModel>>,calendarType: null == calendarType ? _self.calendarType : calendarType // ignore: cast_nullable_to_non_nullable
-as AsyncValue<CalendarType>,
+as AsyncValue<CalendarType>,focusDuration: null == focusDuration ? _self.focusDuration : focusDuration // ignore: cast_nullable_to_non_nullable
+as int,shortBreakDuration: null == shortBreakDuration ? _self.shortBreakDuration : shortBreakDuration // ignore: cast_nullable_to_non_nullable
+as int,longBreakDuration: null == longBreakDuration ? _self.longBreakDuration : longBreakDuration // ignore: cast_nullable_to_non_nullable
+as int,isTimerRunning: null == isTimerRunning ? _self.isTimerRunning : isTimerRunning // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 /// Create a copy of FocusState
@@ -169,10 +173,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AsyncValue<List<SessionModel>> currentSessions,  AsyncValue<CalendarType> calendarType)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AsyncValue<List<SessionModel>> currentSessions,  AsyncValue<CalendarType> calendarType,  int focusDuration,  int shortBreakDuration,  int longBreakDuration,  bool isTimerRunning)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _FocusState() when $default != null:
-return $default(_that.currentSessions,_that.calendarType);case _:
+return $default(_that.currentSessions,_that.calendarType,_that.focusDuration,_that.shortBreakDuration,_that.longBreakDuration,_that.isTimerRunning);case _:
   return orElse();
 
 }
@@ -190,10 +194,10 @@ return $default(_that.currentSessions,_that.calendarType);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AsyncValue<List<SessionModel>> currentSessions,  AsyncValue<CalendarType> calendarType)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AsyncValue<List<SessionModel>> currentSessions,  AsyncValue<CalendarType> calendarType,  int focusDuration,  int shortBreakDuration,  int longBreakDuration,  bool isTimerRunning)  $default,) {final _that = this;
 switch (_that) {
 case _FocusState():
-return $default(_that.currentSessions,_that.calendarType);case _:
+return $default(_that.currentSessions,_that.calendarType,_that.focusDuration,_that.shortBreakDuration,_that.longBreakDuration,_that.isTimerRunning);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -210,10 +214,10 @@ return $default(_that.currentSessions,_that.calendarType);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AsyncValue<List<SessionModel>> currentSessions,  AsyncValue<CalendarType> calendarType)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AsyncValue<List<SessionModel>> currentSessions,  AsyncValue<CalendarType> calendarType,  int focusDuration,  int shortBreakDuration,  int longBreakDuration,  bool isTimerRunning)?  $default,) {final _that = this;
 switch (_that) {
 case _FocusState() when $default != null:
-return $default(_that.currentSessions,_that.calendarType);case _:
+return $default(_that.currentSessions,_that.calendarType,_that.focusDuration,_that.shortBreakDuration,_that.longBreakDuration,_that.isTimerRunning);case _:
   return null;
 
 }
@@ -225,11 +229,15 @@ return $default(_that.currentSessions,_that.calendarType);case _:
 
 
 class _FocusState implements FocusState {
-  const _FocusState({required this.currentSessions, required this.calendarType});
+  const _FocusState({required this.currentSessions, required this.calendarType, this.focusDuration = 25, this.shortBreakDuration = 5, this.longBreakDuration = 15, this.isTimerRunning = false});
   
 
 @override final  AsyncValue<List<SessionModel>> currentSessions;
 @override final  AsyncValue<CalendarType> calendarType;
+@override@JsonKey() final  int focusDuration;
+@override@JsonKey() final  int shortBreakDuration;
+@override@JsonKey() final  int longBreakDuration;
+@override@JsonKey() final  bool isTimerRunning;
 
 /// Create a copy of FocusState
 /// with the given fields replaced by the non-null parameter values.
@@ -241,16 +249,16 @@ _$FocusStateCopyWith<_FocusState> get copyWith => __$FocusStateCopyWithImpl<_Foc
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FocusState&&(identical(other.currentSessions, currentSessions) || other.currentSessions == currentSessions)&&(identical(other.calendarType, calendarType) || other.calendarType == calendarType));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FocusState&&(identical(other.currentSessions, currentSessions) || other.currentSessions == currentSessions)&&(identical(other.calendarType, calendarType) || other.calendarType == calendarType)&&(identical(other.focusDuration, focusDuration) || other.focusDuration == focusDuration)&&(identical(other.shortBreakDuration, shortBreakDuration) || other.shortBreakDuration == shortBreakDuration)&&(identical(other.longBreakDuration, longBreakDuration) || other.longBreakDuration == longBreakDuration)&&(identical(other.isTimerRunning, isTimerRunning) || other.isTimerRunning == isTimerRunning));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,currentSessions,calendarType);
+int get hashCode => Object.hash(runtimeType,currentSessions,calendarType,focusDuration,shortBreakDuration,longBreakDuration,isTimerRunning);
 
 @override
 String toString() {
-  return 'FocusState(currentSessions: $currentSessions, calendarType: $calendarType)';
+  return 'FocusState(currentSessions: $currentSessions, calendarType: $calendarType, focusDuration: $focusDuration, shortBreakDuration: $shortBreakDuration, longBreakDuration: $longBreakDuration, isTimerRunning: $isTimerRunning)';
 }
 
 
@@ -261,7 +269,7 @@ abstract mixin class _$FocusStateCopyWith<$Res> implements $FocusStateCopyWith<$
   factory _$FocusStateCopyWith(_FocusState value, $Res Function(_FocusState) _then) = __$FocusStateCopyWithImpl;
 @override @useResult
 $Res call({
- AsyncValue<List<SessionModel>> currentSessions, AsyncValue<CalendarType> calendarType
+ AsyncValue<List<SessionModel>> currentSessions, AsyncValue<CalendarType> calendarType, int focusDuration, int shortBreakDuration, int longBreakDuration, bool isTimerRunning
 });
 
 
@@ -278,11 +286,15 @@ class __$FocusStateCopyWithImpl<$Res>
 
 /// Create a copy of FocusState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? currentSessions = null,Object? calendarType = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? currentSessions = null,Object? calendarType = null,Object? focusDuration = null,Object? shortBreakDuration = null,Object? longBreakDuration = null,Object? isTimerRunning = null,}) {
   return _then(_FocusState(
 currentSessions: null == currentSessions ? _self.currentSessions : currentSessions // ignore: cast_nullable_to_non_nullable
 as AsyncValue<List<SessionModel>>,calendarType: null == calendarType ? _self.calendarType : calendarType // ignore: cast_nullable_to_non_nullable
-as AsyncValue<CalendarType>,
+as AsyncValue<CalendarType>,focusDuration: null == focusDuration ? _self.focusDuration : focusDuration // ignore: cast_nullable_to_non_nullable
+as int,shortBreakDuration: null == shortBreakDuration ? _self.shortBreakDuration : shortBreakDuration // ignore: cast_nullable_to_non_nullable
+as int,longBreakDuration: null == longBreakDuration ? _self.longBreakDuration : longBreakDuration // ignore: cast_nullable_to_non_nullable
+as int,isTimerRunning: null == isTimerRunning ? _self.isTimerRunning : isTimerRunning // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

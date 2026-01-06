@@ -23,9 +23,8 @@ class DbHelper {
   static const profileBucket = 'profile';
   static const scheduleBucket = 'schedule';
 
-  // Generate semester 1 until 16
   static List<String> generateSemesters() {
-    return List<String>.generate(16, (index) => 'Semester ${index + 1}');
+    return List<String>.generate(14, (index) => 'Semester ${index + 1}');
   }
 
   // Generate study sessions options

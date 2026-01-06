@@ -140,6 +140,16 @@ class _NotVerifiedPageState extends State<NotVerifiedPage> {
                           _cubit.resendEmailVerification();
                         },
                       ),
+                      const SizedBox(height: Styles.mdSpacing),
+                      CustomButton(
+                        buttonText: context.l10n.backToSignUp,
+                        isWhiteButton: true,
+                        onPressed: () {
+                          AutoRouter.of(context)
+                              .replace(const SignUpRoute());
+                        },
+                      ),
+                      
                     ],
                   ),
                 ),
